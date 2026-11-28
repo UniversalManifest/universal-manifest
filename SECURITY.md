@@ -16,6 +16,7 @@ Include:
 
 | Version | Status |
 |---------|--------|
+| v0.6    | Released (`v0.6.0`); reports are accepted |
 | v0.5    | Released (`v0.5.0`); reports are accepted |
 | v0.4    | Published; reports are accepted |
 | v0.3    | Previous version |
@@ -28,6 +29,12 @@ A published version's context and schema never change. A correction to a publish
 
 Reports are read and assessed by the maintainers. No fixed response time is promised.
 
+## Known issue in v0.2 to v0.4
+
+The v0.2, v0.3 and v0.4 texts set no Ed25519 public-key strictness rule, and the reference evaluators' paths for those versions accept small-order and non-canonical (y ≥ p) Ed25519 public keys. With such a key, a signature made without any private key verifies, and it can fit many messages. Evaluators of v0.4 and earlier manifests SHOULD reject small-order, mixed-order and non-canonical Ed25519 public keys and SHOULD require S < L. v0.5 Base §1.6.1.1 makes these checks mandatory, and v0.6 keeps them. The published v0.2 to v0.4 texts and fixtures do not change.
+
 ## Cryptographic Profiles
 
 v0.5 Signature Profile A is Ed25519 over the JCS (RFC 8785) canonical form, with canonical prime-order points, a canonical S and the full-challenge equation. Signature Profile B is JCS + ES256. The v0.5 conformance suite in `conformance/v0.5/` exercises both.
+
+v0.6 keeps Signature Profiles A and B and registers an ML-DSA-65 co-signature, `um:profile:signature:jcs-ml-dsa-65`. Every v0.6 encrypted facet and sealed document uses a hybrid P-256 and ML-KEM-768 key agreement. The v0.6 conformance suite is in `conformance/v0.6/`.
