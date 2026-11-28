@@ -4,7 +4,7 @@ A portable, signed context envelope for systems that don't share a backend.
 
 Universal Manifest is a JSON-LD document format that lets two parties exchange verified identity, trust, consent, and capability information in a single handshake. A person walks into a venue, connects to a service, or meets another device. Both sides present a manifest. Both sides verify what the other sent. Both sides produce a receipt recording what they checked, what they accepted, and what they couldn't read. No central server required.
 
-**Latest release: v0.6.0** ([`v0.6.0`](https://github.com/UniversalManifest/universal-manifest/releases/tag/v0.6.0)) | [Read the spec](https://universalmanifest.net/spec/v0.6/) | [universalmanifest.net](https://universalmanifest.net)
+**Latest release: v0.6.1** ([`v0.6.1`](https://github.com/UniversalManifest/universal-manifest/releases/tag/v0.6.1)), a maintenance release of v0.6.0 | [Read the spec](https://universalmanifest.net/spec/v0.6/) | [universalmanifest.net](https://universalmanifest.net)
 
 **Normative source:** the repository files at a release tag, such as `v0.6.0`, are normative, and a tag never changes. `main` is the working copy. The website renders a reading view of each version.
 
@@ -12,7 +12,7 @@ Universal Manifest is a JSON-LD document format that lets two parties exchange v
 
 | Version | Status | Frozen permalink (normative) | Working path |
 |---------|--------|------------------------------|--------------|
-| v0.6 | Released: v0.6.0, 2026-11-27 | [tag `v0.6.0`](https://github.com/UniversalManifest/universal-manifest/tree/v0.6.0/spec/v0.6) | [spec/v0.6/](spec/v0.6/) |
+| v0.6 | Released: v0.6.0, 2026-11-27; maintenance release v0.6.1, 2026-11-27 | [tag `v0.6.0`](https://github.com/UniversalManifest/universal-manifest/tree/v0.6.0/spec/v0.6) | [spec/v0.6/](spec/v0.6/) |
 | v0.5 | Released: v0.5.0, 2026-11-08 | [tag `v0.5.0`](https://github.com/UniversalManifest/universal-manifest/tree/v0.5.0/spec/v0.5) | [spec/v0.5/](spec/v0.5/) |
 | v0.4 | Published | [commit `d797414`](https://github.com/UniversalManifest/universal-manifest/tree/d7974146a2d3da7f095c53edc8d7e05fa4a2b920/spec/v0.4) | [spec/v0.4/](spec/v0.4/) |
 | v0.3 | Previous | [commit `b0b9fbf`](https://github.com/UniversalManifest/universal-manifest/tree/b0b9fbfecbbe73f42b11900c4a22bcf6277140c0/spec/v0.3) | [spec/v0.3/](spec/v0.3/) |
@@ -32,7 +32,7 @@ v0.5 is the first version with a release tag. For v0.1 to v0.4, the frozen perma
 - **Claim profiles, credential currentness and the protected exchange** (EXT-EX).
 - **Release boundary.** v0.6 is a mechanism with reference suppliers. It claims no real-world identity, issuer or revocation result, and conformance level is `none`.
 
-Full notes: [v0.6.0](https://github.com/UniversalManifest/universal-manifest/releases/tag/v0.6.0) and [spec/v0.6/README.md](spec/v0.6/README.md). The v0.5 notes stay at [v0.5.0](https://github.com/UniversalManifest/universal-manifest/releases/tag/v0.5.0).
+Full notes: [v0.6.0](https://github.com/UniversalManifest/universal-manifest/releases/tag/v0.6.0) and [spec/v0.6/README.md](spec/v0.6/README.md). The v0.5 notes stay at [v0.5.0](https://github.com/UniversalManifest/universal-manifest/releases/tag/v0.5.0). The maintenance release [v0.6.1](https://github.com/UniversalManifest/universal-manifest/releases/tag/v0.6.1) changes no wire file: it fixes the TypeScript reference evaluator's Ed25519 key checks on the v0.4-and-earlier paths (see [SECURITY.md](SECURITY.md)).
 
 ## Standards Engagement
 

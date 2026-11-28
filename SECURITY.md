@@ -31,7 +31,7 @@ Reports are read and assessed by the maintainers. No fixed response time is prom
 
 ## Known issue in v0.2 to v0.4
 
-The v0.2, v0.3 and v0.4 texts set no Ed25519 public-key strictness rule, and the reference evaluators' paths for those versions accept small-order and non-canonical (y ≥ p) Ed25519 public keys. With such a key, a signature made without any private key verifies, and it can fit many messages. Evaluators of v0.4 and earlier manifests SHOULD reject small-order, mixed-order and non-canonical Ed25519 public keys and SHOULD require S < L. v0.5 Base §1.6.1.1 makes these checks mandatory, and v0.6 keeps them. The published v0.2 to v0.4 texts and fixtures do not change.
+The v0.2, v0.3 and v0.4 texts set no Ed25519 public-key strictness rule, and the reference evaluators' paths for those versions accept small-order and non-canonical (y ≥ p) Ed25519 public keys. With such a key, a signature made without any private key verifies, and it can fit many messages. Evaluators of v0.4 and earlier manifests SHOULD reject small-order, mixed-order and non-canonical Ed25519 public keys and SHOULD require S < L. v0.5 Base §1.6.1.1 makes these checks mandatory, and v0.6 keeps them. From release v0.6.1 on, the TypeScript reference evaluator in `packages/universal-manifest` rejects small-order, mixed-order and non-canonical Ed25519 public keys on the v0.4-and-earlier paths; the Rust evaluator is not published in this repository. The published v0.2 to v0.4 texts and fixtures do not change.
 
 ## Cryptographic Profiles
 
