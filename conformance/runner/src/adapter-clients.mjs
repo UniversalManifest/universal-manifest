@@ -34,7 +34,7 @@ function recordTransport(result, payloadBytes, contextString) {
 export const ADAPTER_CONTRACT_VERSION = '1.1'
 
 /**
- * Adapter contract `1.2`, sent for the draft v0.6 index only (CONFORMANCE.md Section 5.6):
+ * Adapter contract `1.2`, sent for the v0.6 index only (CONFORMANCE.md Section 5.6):
  * the adapter returns its `receipt` and `executedChecks`, each observation bound to the
  * SHA-256 of the exact payload bytes and of the exact context string it received.
  * Every other version keeps `1.1`.
@@ -81,12 +81,12 @@ export function buildAdapterContext(fixture) {
     context.evaluationContext = fixture.evaluationContext
   }
 
-  // Draft v0.6 sealed documents: the recipient kid and the parsed test key file.
+  // v0.6 sealed documents: the recipient kid and the parsed test key file.
   if (fixture.sealed && typeof fixture.sealed === 'object') {
     context.sealed = fixture.sealed
   }
 
-  // Draft v0.6 facet decryption: the recipient kid and the parsed test key file.
+  // v0.6 facet decryption: the recipient kid and the parsed test key file.
   if (fixture.facetDecryption && typeof fixture.facetDecryption === 'object') {
     context.facetDecryption = fixture.facetDecryption
   }
@@ -97,12 +97,12 @@ export function buildAdapterContext(fixture) {
   // Holder mode: the parsed key files the holder entry names (the holder's own and each party's).
   if (Array.isArray(fixture.holderKeys)) context.holderKeys = fixture.holderKeys
 
-  // Draft v0.6 schema-mode entries: the schema.json definition to validate against.
+  // v0.6 schema-mode entries: the schema.json definition to validate against.
   if (typeof fixture.schemaDefinition === 'string' && fixture.schemaDefinition.length > 0) {
     context.schemaDefinition = fixture.schemaDefinition
   }
 
-  // Draft v0.6 protected encounters: the author key file named in evaluationContext.protectedEncounter.authorKey, parsed.
+  // v0.6 protected encounters: the author key file named in evaluationContext.protectedEncounter.authorKey, parsed.
   if (fixture.protectedEncounterKey && typeof fixture.protectedEncounterKey === 'object') {
     context.protectedEncounterKey = fixture.protectedEncounterKey
   }

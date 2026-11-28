@@ -1,4 +1,4 @@
-// Draft v0.6 holder side for target presentations (Base Sections 2.6 and 3.1.3.1, CONFORMANCE item 15).
+// v0.6 holder side for target presentations (Base Sections 2.6 and 3.1.3.1, CONFORMANCE item 15).
 //
 // The holder accepts a request only under a current pin for the requester, builds one target presentation for it and
 // seals it to that pin, gives every unpaired sender one fixed refusal, writes creation consents, mints stable write

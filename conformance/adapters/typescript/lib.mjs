@@ -147,7 +147,7 @@ function observedLivenessV1(proof, payload, context) {
   return livenessStageOutcomesV1(proof).map(check => ({ ...check, ...hashes }))
 }
 
-// Adapter contract 1.2 check ids for the v0.6 draft index (CONFORMANCE.md Section 5.6).
+// Adapter contract 1.2 check ids for the v0.6 index (CONFORMANCE.md Section 5.6).
 // Each observation is read from what the evaluator itself returned: the refusal step of a
 // sealed document, its receipt fields, and the Arrive refusal message. Expected results are
 // never read. The Base Section 2.5 checks, in the order the evaluator runs them; the same
@@ -1407,7 +1407,7 @@ function runValidation(manifest, mode, context, payload) {
   const declaredVersion = manifest?.manifestVersion
   const suiteVersion = resolveSuiteVersion(manifest, context)
 
-  // Draft v0.6 suite: manifestVersion "0.6" documents, with postQuantumSignature verified by
+  // v0.6 suite: manifestVersion "0.6" documents, with postQuantumSignature verified by
   // default. A sealed entry is opened only with the kid and key file the runner delivered.
   if (suiteVersion === '0.6') {
     if (livenessLaunch !== null) throw new Error('v0.6 draft route has no contextual V1 liveness surface')

@@ -192,7 +192,7 @@ const RECEIPT_ENTRIES = {
   expectedConsentStatus: 'consentStatuses',
   expectedUnprocessedEntry: 'unprocessedEntries',
 }
-// Draft v0.6 third batch (Base Section 3.3.1, EXT-OPT Section O9.2): receiptId freshness, the
+// v0.6 third batch (Base Section 3.3.1, EXT-OPT Section O9.2): receiptId freshness, the
 // facet status count, the receipt signature under the encounter author key, and strings no
 // member name or string value of the receipt may contain. Fixture review: values a top-level
 // receipt member must not take, absent or another value passing (Base Section 3.3.1.1).
@@ -253,10 +253,10 @@ const HOLDER_DETECTION_KINDS = ['responses', 'equalOutbound', 'equalPrompts', 'e
   'provenance']
 const HARNESS_CONTROL_GRADE = 'harness-control'
 const PLANTED_LEAK_CATEGORY = 'planted-leak'
-// Draft v0.6 currentness entries (EXT-OPT Section O2.7.9): the adapter returns
+// v0.6 currentness entries (EXT-OPT Section O2.7.9): the adapter returns
 // `currentness: {reasons, currentEnough, permission?}` and no receipt.
 const CURRENTNESS_ASSERTIONS = ['expectedCurrentnessReasons', 'expectedCurrentEnough', 'expectedPermissionReason']
-// Draft v0.6 claim-profile entries (EXT-T1 Section T1.5.5): the adapter returns
+// v0.6 claim-profile entries (EXT-T1 Section T1.5.5): the adapter returns
 // `claim: {claimOutcome, reasons}` and no receipt.
 const CLAIM_ASSERTIONS = ['expectedClaimOutcome', 'expectedClaimReasons']
 const CLAIM_OUTCOMES = ['met', 'refused']
@@ -324,7 +324,7 @@ function normalizeExpectedEntry(rawEntry, fallbackSpecVersion, index, capability
     // Assertions belong to the runner, never to the implementation under test.
     expectedChecks: normalizeExpectedChecks(rawEntry.expectedChecks),
     expectedBehavior: normalizeEvaluationContext(rawEntry.expectedBehavior),
-    // Draft v0.6 sealed documents: the recipient kid and a key file in the version
+    // v0.6 sealed documents: the recipient kid and a key file in the version
     // package. Like evaluationContext, it is input for the adapter, not an assertion.
     ...(rawEntry.sealed !== undefined ? { sealed: normalizeSealedInput(rawEntry.sealed, filename.trim()) } : {}),
     // A facet decryption key: the recipient kid and a key file, input for the adapter like `sealed`.
@@ -917,7 +917,7 @@ function evaluateCurrentnessAssertion(adapter, fixture) {
   return { failures, actual }
 }
 
-// Draft v0.6 sealed documents (Base Section 2.5): a document that yields no manifest is
+// v0.6 sealed documents (Base Section 2.5): a document that yields no manifest is
 // refused with a reason code and no receipt, so the entry asserts the refusal instead.
 const SEALED_REFUSAL_REASONS = ['um:reason:crypto:no-decryption-key', 'um:reason:crypto:unsupported-jwe-algorithms',
   'um:reason:structure:malformed']

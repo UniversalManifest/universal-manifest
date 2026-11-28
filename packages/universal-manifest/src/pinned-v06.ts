@@ -1,5 +1,5 @@
 /**
- * Draft v0.6 wire batch 4 (WO-0774): pinned key records and pairing (Base Section 2.6), and sealed facets under
+ * v0.6 wire batch 4 (WO-0774): pinned key records and pairing (Base Section 2.6), and sealed facets under
  * `jwe-sealed-facet-v1` (Base Section 2.3.1). The rules the schema cannot express live here: record signatures,
  * key equalities, the pairing checks, the sealed-facet descriptor checks and key authorization under a pin.
  *

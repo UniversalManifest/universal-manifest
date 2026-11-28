@@ -302,9 +302,9 @@ Differences from `spec/v0.5/CONFORMANCE.md` Section 5:
 
 ## Run the v0.5 suite
 
-Both commands use command mode and `--versions 0.5`. Replace the report path as needed. The runner prints the path of the report that it writes. The v0.5 suite has 198 entries, so the summary line shows `total: 198`.
+The command uses command mode and `--versions 0.5`. Replace the report path as needed. The runner prints the path of the report that it writes. The v0.5 suite has 198 entries, so the summary line shows `total: 198`.
 
-TypeScript adapter. From the repository root, build the reference package once:
+TypeScript adapter. From the repository root, build the reference package once. The order matters. First run `npm ci` in `packages/um-holder-bound-bbs`. Then run `npm ci` and `npm run build` in `packages/universal-manifest`. That package links `packages/um-holder-bound-bbs` and does not install its dependencies.
 
 ```bash
 cd packages/um-holder-bound-bbs && npm ci && cd ../universal-manifest && npm ci && npm run build
@@ -321,25 +321,9 @@ node ./cli.mjs \
   --report ./conformance-report-v05-typescript.json
 ```
 
-Rust adapter. From the repository root, build the adapter once:
+Rust adapter. The Rust adapter source is not part of this repository. Commands in this file that name `sdk/` apply only to a checkout that has that folder. Adopters run the published suite with the TypeScript adapter.
 
-```bash
-cd sdk && cargo build --release
-```
-
-This writes `sdk/target/release/adapter`. Then run the suite:
-
-```bash
-cd conformance/runner
-node ./cli.mjs \
-  --mode command \
-  --adapter-command "$(git rev-parse --show-toplevel)/sdk/target/release/adapter" \
-  --versions 0.5 \
-  --report ./conformance-report-v05-rust.json \
-  --impl-name um-core-rust --impl-language rust
-```
-
-The report's `conformanceLevel` is `none` for both runs. See "Pass Criteria (v0.5)" for how to read `pass`.
+The report's `conformanceLevel` is `none` for each run. See "Pass Criteria (v0.5)" for how to read `pass`.
 
 ## v0.6 Index
 

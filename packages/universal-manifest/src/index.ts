@@ -13,7 +13,7 @@ import { parseIJsonDocument } from './ijson.js'
 export { assertNoDuplicateMemberNames, parseIJsonDocument } from './ijson.js'
 import { verifyPostQuantumSignatureV06, type UmPostQuantumSignatureCheck } from './ml-dsa-v06.js'
 export type { UmPostQuantumSignatureCheck } from './ml-dsa-v06.js'
-/** JWE encrypt/decrypt (v0.5 pair, draft v0.6 hybrid) and v0.6 sealed documents. Facet evaluation never decrypts. */
+/** JWE encrypt/decrypt (v0.5 pair, v0.6 hybrid) and v0.6 sealed documents. Facet evaluation never decrypts. */
 export * from './jwe.js'
 import { isRfc3339DateTimeV05 } from './rfc3339.js'
 import { evaluateCurrentnessV06, manifestStatusResolutionPermittedV06, orderedReasonsV06, relyingPolicyErrorV06, REFUTES_FACT_V06, type UmCurrentnessReasonV06,
@@ -597,10 +597,10 @@ function verifySignatureV02(manifest: UniversalManifestV02): void {
     throw new Error('Invalid signature.publicKeySpkiB64 (expected base64 SPKI DER)')
   }
 
-  const ok = verify(
-    null,
+  // Same key and S checks as v0.5 Base Section 1.6.1.1; plain PureEdDSA accepts weak keys (WO-UM-20261118-051).
+  const ok = verifyEd25519V05(
+    Buffer.from(sig.publicKeySpkiB64, 'base64'),
     Buffer.from(payload, 'utf8'),
-    publicKey,
     Buffer.from(sig.value, 'base64url')
   )
 
@@ -1085,10 +1085,10 @@ function verifySignatureV03(manifest: UniversalManifestV03): void {
     throw new Error('Invalid signature.publicKeySpkiB64 (expected base64 SPKI DER)')
   }
 
-  const ok = verify(
-    null,
+  // Same key and S checks as v0.5 Base Section 1.6.1.1; plain PureEdDSA accepts weak keys (WO-UM-20261118-051).
+  const ok = verifyEd25519V05(
+    Buffer.from(sig.publicKeySpkiB64, 'base64'),
     Buffer.from(payload, 'utf8'),
-    publicKey,
     Buffer.from(sig.value, 'base64url')
   )
 
@@ -2313,7 +2313,7 @@ interface UniversalManifestFields<Version extends '0.4' | '0.5' | '0.6'> {
 
 export interface UniversalManifestV04 extends UniversalManifestFields<'0.4'> {}
 export interface UniversalManifestV05 extends UniversalManifestFields<'0.5'> {}
-/** Draft v0.6: the v0.5 fields under the v0.6 context, plus the `postQuantumSignature` co-signature (EXT-T2 Section T2.3). */
+/** v0.6: the v0.5 fields under the v0.6 context, plus the `postQuantumSignature` co-signature (EXT-T2 Section T2.3). */
 export interface UniversalManifestV06 extends UniversalManifestFields<'0.6'> {
   postQuantumSignature?: Record<string, unknown>
 }
@@ -3171,9 +3171,8 @@ function verifySignatureV04(manifest: CurrentManifest, version: CurrentVersion =
     return
   }
 
-  const ok = version !== '0.4'
-    ? verifyEd25519V05(Buffer.from(spki, 'base64'), Buffer.from(payload, 'utf8'), signatureBytes)
-    : verify(suite.digest, Buffer.from(payload, 'utf8'), publicKey, signatureBytes)
+  // v0.4 too: same key and S checks as v0.5 (WO-UM-20261118-051).
+  const ok = verifyEd25519V05(Buffer.from(spki, 'base64'), Buffer.from(payload, 'utf8'), signatureBytes)
 
   if (!ok) throw new Error('Signature verification failed')
 }
@@ -3711,7 +3710,7 @@ export interface UmEvaluationResultV06 {
 }
 
 /**
- * Draft v0.6 evaluation: `manifestVersion: "0.6"` under the pinned v0.6 context, the v0.5
+ * v0.6 evaluation: `manifestVersion: "0.6"` under the pinned v0.6 context, the v0.5
  * stages, and `postQuantumSignature` verified by default, with the same verdicts, receipt
  * field and reason codes as {@link evaluateUniversalManifestV05WithMlDsa}. Facets under
  * `jwe-inline-v1` or `jwe-inline-hybrid-v1` without a key are `opaque`. A v0.5 manifest,
@@ -6042,8 +6041,8 @@ function verifyDidAuthPresentationProof(
   try {
     // v0.6 Signature Profile B: the did-auth signature is ES256 raw R || S over the same concatenation (EXT-T1 Section T1.2).
     if (version === '0.6' && sig.algorithm === 'ES256') return Pinned.profileSignatureVerifiesV06('ES256', spki, payload, proof.proofValue)
-    if (version !== '0.4') return verifyEd25519V05(Buffer.from(spki, 'base64'), payload, Buffer.from(proof.proofValue, 'base64url'))
-    return verify(null, payload, publicKey, Buffer.from(proof.proofValue, 'base64url'))
+    // v0.4 too: same key and S checks as v0.5 (WO-UM-20261118-051).
+    return verifyEd25519V05(Buffer.from(spki, 'base64'), payload, Buffer.from(proof.proofValue, 'base64url'))
   } catch {
     return false
   }
