@@ -1,0 +1,11 @@
+{
+  "warning": "PUBLIC TEST MATERIAL NEVER FOR REAL DATA",
+  "description": "Draft v0.6 wire batch 4 recipient R (Base Section 2.6): Ed25519 signing key, P-256 key-agreement scalar and the 64-byte ML-KEM-768 seed. Published so any adapter can open what is sealed to R. NEVER FOR REAL DATA.",
+  "kid": "did:example:clinic-v06#key-agreement-1",
+  "p256PrivateScalarHex": "48c8ec6e72000b01f60a16a6b12f3329fd4888028ce959851b23004447416896",
+  "p256PublicX963Hex": "04d95f3b30ab95e0b5957f9a3d2a52cbc8e4d8d06192f1fb98af5e5932a697304fefc1184b87e611ad3646c82812961b2795c67e95e0b7fbb82e44a579d45db655",
+  "mlkem768SeedHex": "6dc947d4837f2d4252615b6e91b6869b46e1795536706a71ee2431f0878f3f21ec17dae88b7a3b4f1765336968b7ae3a848e5ac776b5d2d1601634290e1c2ab3",
+  "signingAlgorithm": "Ed25519",
+  "signingPrivateHex": "ceb2ac7c76c574aee7308cda7fe8b0f0dfaac46b1f2f62aec61dcd75c4c2932b",
+  "signingKeySpkiB64": "MCowBQYDK2VwAyEAo6VTebBmo1xYOmNvmUrtV+Z/u3D6WrlpzgDt0VtAgQQ="
+}

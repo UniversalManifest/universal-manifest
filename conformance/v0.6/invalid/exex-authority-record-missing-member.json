@@ -1,0 +1,83 @@
+{
+  "carriageType": "um:exchange-carriage",
+  "carriageVersion": 1,
+  "format": "um:exchange-contribution",
+  "formatVersion": 1,
+  "frameBytes": "AAAAGHVtOmV4Y2hhbmdlLWNvbnRyaWJ1dGlvbgAABah7ImF1dGhvcml0eUJpbmRpbmdEaWdlc3RzIjpbeyJhY3RvclJlZiI6ImRpZDpleGFtcGxlOmNsaW5pYy12MDYiLCJiaW5kaW5nRGlnZXN0IjoiR0txbkNVTExxUEU5OGhMMUdnRmxwb0FLbURWZjlkdU02THlaR0JneWJjWSIsImtleVJlZiI6ImRpZDpleGFtcGxlOmNsaW5pYy12MDYja2V5LTEiLCJyb2xlIjoic2VuZGVyIn1dLCJpbnB1dCI6eyJleGNoYW5nZUJpbmRpbmciOnsiYXVkaWVuY2UiOiJkaWQ6ZXhhbXBsZTpob2xkZXItdjA2IiwiZXhjaGFuZ2VJZCI6ImV4Y2hhbmdlOmV4ZXgtcmVjZWl2ZXIiLCJraW5kIjoicmVxdWVzdCIsIm1lc3NhZ2VJZCI6InJlcXVlc3Q6ZXhleC0xIiwibWV0aG9kIjoidW06dGVzdDplbmNvdW50ZXIiLCJzZW5kZXIiOiJkaWQ6ZXhhbXBsZTpjbGluaWMtdjA2Iiwic2Vzc2lvbklkIjoic2Vzc2lvbjpleGV4LXJlY2VpdmVyIiwidmVyc2lvbiI6MX0sImV4cGlyZXNBdCI6IjIwMjYtMDYtMDFUMDA6MzA6MDAuMDAwWiIsImZvcm1hdCI6InVtOmV4Y2hhbmdlLWNvbnRyaWJ1dGlvbiIsImZvcm1hdFZlcnNpb24iOjEsImlzc3VlZEF0IjoiMjAyNi0wNS0zMVQyMzo1OTowMC4wMDBaIiwicGF5bG9hZCI6eyJraW5kIjoicmVxdWVzdCIsIm9wdGlvbmFsUmVxdWVzdFJlZnMiOltdLCJxdWVyeSI6WyJpdGVtOnZpc2l0LW5vdGVzIl0sInJlcXVpcmVkUm9sZXMiOlsicmVjaXBpZW50Iiwic2VuZGVyIl0sInJlc291cmNlTWFwcGluZ1JlZiI6Im1hcHBpbmc6dmlzaXQtbm90ZXMifSwicGVybWlzc2lvblR1cGxlIjp7ImFjdGlvbiI6InJlYWQiLCJjb25kaXRpb25zIjpbXSwicHVycG9zZSI6InZpc2l0LXByZXBhcmF0aW9uIiwicmVjaXBpZW50IjoiZGlkOmV4YW1wbGU6Y2xpbmljLXYwNiNrZXktYWdyZWVtZW50LTEiLCJyZXNvdXJjZSI6eyJjb250cm9sbGVyUmVmIjoiZGlkOmV4YW1wbGU6aG9sZGVyLXYwNiIsImtpbmQiOiJleHRlcm5hbCIsIm1hcHBpbmdSZWYiOiJtYXBwaW5nOnZpc2l0LW5vdGVzIiwicmVmIjoicmVzb3VyY2U6dmlzaXQtbm90ZXMifSwicmV0ZW50aW9uIjp7InJlY2VpcHRFeHBpcmVzQXQiOiIyMDI2LTA2LTAxVDIzOjU5OjU5LjAwMFoiLCJyZWNvcmRFeHBpcmVzQXQiOiIyMDI2LTA2LTAxVDIzOjU5OjU5LjAwMFoifSwidXNlUG9saWN5Ijoic2luZ2xlLW9wZXJhdGlvbiIsInZhbGlkaXR5Ijp7ImV4cGlyZXNBdCI6IjIwMjYtMDYtMDFUMjM6NTk6NTkuMDAwWiIsIm5vdEJlZm9yZSI6IjIwMjYtMDUtMzFUMjM6MDA6MDAuMDAwWiJ9fX0sInJlcXVpcmVkRXZpZGVuY2VEaWdlc3RzIjpbXSwicmV2aXNpb24iOjEsInNpZ25hdHVyZVByb2ZpbGUiOnsiYWxnb3JpdGhtIjoiRWQyNTUxOSIsImlkIjoidW06ZXhjaGFuZ2Utc2lnbmF0dXJlOmVkMjU1MTkiLCJpbnB1dE1hcHBpbmciOiJwbGFpbi1FZDI1NTE5KGZyYW1lQnl0ZXMpIiwia2V5RW5jb2RpbmciOiJyYXctRWQyNTUxOS0zMiIsInZlcnNpb24iOjF9fQ",
+  "frameHash": "EzSsXu58kE1VyZLwNo8au5xjjpCKUeMTTXefaSpI8Ic",
+  "signature": {
+    "signatureProfile": {
+      "id": "um:exchange-signature:ed25519",
+      "version": 1,
+      "algorithm": "Ed25519",
+      "inputMapping": "plain-Ed25519(frameBytes)",
+      "keyEncoding": "raw-Ed25519-32"
+    },
+    "signatureBytes": "hbiH1lM-lUZZ7pXQM_bDC5_69YG4JL4wKE9pXoFWX50ESdDxKeX0-TQplCOV1QGcMsSPP_YkLPoWlROXHWLCAw",
+    "signerBindingDigest": "GKqnCULLqPE98hL1GgFlpoAKmDVf9duM6LyZGBgybcY"
+  },
+  "authorityRecords": [
+    {
+      "recordType": "um:exchange-authority-record",
+      "recordVersion": 1,
+      "role": "sender",
+      "actorRef": "did:example:clinic-v06",
+      "route": "did",
+      "actorIdentifier": "did:example:clinic-v06",
+      "keyRef": "did:example:clinic-v06#key-1",
+      "keyMaterial": {
+        "encodingProfile": "raw-Ed25519-32",
+        "encodingVersion": "1",
+        "bytes": "o6VTebBmo1xYOmNvmUrtV-Z_u3D6WrlpzgDt0VtAgQQ"
+      },
+      "authorizationMethod": {
+        "id": "um:test:authorization",
+        "version": "1",
+        "parametersDigest": "M-Ods-0qqg-aSTHm2aho4n-pj2NASwqXbJb9TRkXfEc"
+      },
+      "authorityRef": "um:test:authority",
+      "relationship": "um:test:relationship",
+      "useContext": {
+        "method": "um:test:use",
+        "version": 1,
+        "sessionId": "session:exex-receiver",
+        "exchangeId": "exchange:exex-receiver",
+        "counterpartRef": "did:example:holder-v06",
+        "audienceRef": "did:example:holder-v06",
+        "permissionTuple": {
+          "recipient": "did:example:clinic-v06#key-agreement-1",
+          "action": "read",
+          "resource": {
+            "kind": "external",
+            "ref": "resource:visit-notes",
+            "controllerRef": "did:example:holder-v06",
+            "mappingRef": "mapping:visit-notes"
+          },
+          "purpose": "visit-preparation",
+          "retention": {
+            "recordExpiresAt": "2026-06-01T23:59:59.000Z",
+            "receiptExpiresAt": "2026-06-01T23:59:59.000Z"
+          },
+          "conditions": [],
+          "validity": {
+            "notBefore": "2026-05-31T23:00:00.000Z",
+            "expiresAt": "2026-06-01T23:59:59.000Z"
+          },
+          "usePolicy": "single-operation"
+        }
+      },
+      "roleSubjectRef": null,
+      "validity": {
+        "notBefore": "2026-01-01T00:00:00.000Z",
+        "expiresAt": "2027-01-01T00:00:00.000Z"
+      },
+      "currentness": {
+        "sourceRef": "um:test:source",
+        "lineageRef": "um:test:lineage",
+        "version": "1"
+      },
+      "basisEvidence": []
+    }
+  ],
+  "evidence": []
+}

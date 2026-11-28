@@ -1,0 +1,20 @@
+{
+  "recordType": "um:pinned-key-record",
+  "recordVersion": 1,
+  "identifier": "did:example:someone-else-v06",
+  "signingKey": {
+    "algorithm": "Ed25519",
+    "publicKeySpkiB64": "MCowBQYDK2VwAyEAgLHv7daPb3AgFXa2p4rs7Reo2DqPPRWTy6Wjg3R1bu0="
+  },
+  "keyAgreement": {
+    "kid": "did:example:resolver-v06#key-agreement-1",
+    "p256": "BLe6RSvu7ZRnDyWZk9mK3gOOlvMvzlUzD_ZJgcFfA0a6JLklpwjA1sby-5miq0GlsN3M8Hdo7t9MoVTrE5b6hq0",
+    "mlkem768": "-nOUt4tUXnsngVRmZTZbK-Oo7-ZYoZZ2FedP7CsCQBeemTiP65dl5cA7xfrNgZDH5YSz0OlyPmu5ogOlf-F8zlNrcCcwU2tXYQClh0dHBWlU3qVANbOg9qTECIxsSYdOi_WGWsSipWE4RrrC5VV90bSvawUX_EKdpVUkqbEHvMY98LGg0oi9rIE51tNsJYYbs5snuYCQp2W0e6DFdpZLtMx2BovAf1QDtmK9SdSO_WMq1HWda9lqZtQRdubKwkjP3RoSI5uwNGqBxLm_sctobvedauHKx_kU1sJVY7okZtprGXGS43Wfj3tIutwDblcTuXeLnWYmeQBQdDuHD7QHg2t0RYZcliG4dcJGwrJ1iHI0q2WY_usVUcMlKjc-_xZ4ShE8oYxNE9a2wzTMcWWkBeZf6ZB_BdZ4r7xYwaEM0tVLyZQYapByZ0VmjnaFfBmyZXpSVVaUssZ8lBclUJxKrHElWcix2GPFWWhROns-bWIb6uVmCAU7niVQjWCrt0mFwJO2qPm6VyWAe9NDooaIkbQrFkAWaRBenllH0AFTEvd9SFczq-N0UYeVBFdGqSBgcdAfAWQb_Tsvbws8VXuR4qZKteFBY1qLqsyD2FVU2aBvduV9aKCGB0yqPBiBIBVcyHCR4LphHtQ7XltBEzGqr-QG6BmzQvUjdUlolfAd9ytOtkeEzbglAVZl90cAF2vDTTNiyGx64zkCSOeNX3cWcrud5pwJjLhTkVV02Zh8CcCWJQEpKTCYM6Fw-8ZUVMjHyAtpfERy6iZ_mjRDoSNehEELZZSdkudieoNSIAGuiXRPtqKJiUs3VSZ3RelzXXoUbDAsLeZf7GuZzjxmZLOYQhZiKMY8UxsxLPqP4RAnciQterCkCkqF5Xu1l7MKMWIvn7dWYGrMpwE501VTK2MKO5mtOOlJW7mM2tI1q6izEyOKlbVRz4B3wScWariSsRjHv9FzJCExysYX9GpJVODJKZhACXVy-Bkx3YAoLNTEhtN3twaPyuyvVBnAQHbJtllgK0y_JICP6URZP0OX7nmFRvBVivxbUnlzP4opMLoCSqAzAlzJDVtW20bAtLQOzSlsCLarKhpMOjIpwXsY9sBw19YjSRQAg3wsSsASi4NpwbKkWeh2ZsO7q7nCgBSDGSrDsFXNSqC0a1MRuESpYdcaAogyzecjWcEBq8OuQ3qQbfmQLmWXdpK5J4aMH4VgP2Nr9mK1TcYIzGUg-lhYXPqqOamsXGGRyuS3cvob87anq0VGkHKVp6ZfretbCMExQ3WSeuCU26wyMMXPkwRAgLdV0hc03EO8xyR7kiwr3_qISpIDRKNwRRmSBfEwzyGaloln1gDHGzIQuLgqvft3cWShI7aWKncuZPp87vBQN4g3BzPLaIguMwmAwvC6HlYm-SbLc_pPCJqMWYCEopER3cDN-VUi7AjCH8hRv8cc8GmXRwIKs2pATJwQHpC4I9S0SgeHv6BtqXRwOyKyEoKaycPHrLe1JwjGLCqRMUOmovfNcGkVdtZSoelNz3WCHjJ-i3VqzDuDbJtewM2arRhXgVd4u9R21q9JxZChqJg1gfTPDpo"
+  },
+  "issuedAt": "2026-05-01T00:00:00Z",
+  "recordSignature": {
+    "algorithm": "Ed25519",
+    "canonicalization": "JCS-RFC8785",
+    "value": "QcnrnxbvRWPVnyzK2Fy62gHHAo69HgWW-k5g0RRZUzXlhG-FKye_cjT_SDBw_vHAOBmWMoj0KRiDrGVT3rPSAQ"
+  }
+}

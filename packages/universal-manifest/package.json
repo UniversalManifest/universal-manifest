@@ -17,10 +17,11 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/holder-test-mode.*"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "node scripts/build-holder-variants.mjs && tsc -p tsconfig.json",
     "test:jcs": "node scripts/test-jcs-canonicalization.mjs",
     "test:ijson": "node scripts/test-ijson-duplicate-members.mjs",
     "test:liveness": "node scripts/test-required-liveness.mjs",
@@ -42,7 +43,7 @@
     "build:behavioral-fixtures": "node scripts/build-behavioral-fixtures.mjs",
     "build:v04:gap-fixtures": "node scripts/build-v04-gap-fixtures.mjs",
     "test:v04:behavioral": "node scripts/test-v04-behavioral.mjs",
-    "test": "npm run build && npm run test:jcs && npm run test:ijson && npm run test:liveness && npm run test:liveness:v1 && npm run validate:examples && npm run validate:gpc && npm run test:v03:evaluator && npm run test:v03:conformance && npm run test:v04:evaluator && npm run test:v05:created && npm run test:v04:conformance && npm run test:v04:schema && npm run check:v04:contract && npm run check:v04:context && npm run check:v04:smd && npm run test:v04:behavioral && npm run test:v05:conformance && npm run test:v05:schema && npm run test:v05:contract && npm run test:v05:types",
+    "test": "npm run build && npm run test:jcs && npm run test:ijson && npm run test:liveness && npm run test:liveness:v1 && npm run validate:examples && npm run validate:gpc && npm run test:v03:evaluator && npm run test:v03:conformance && npm run test:v04:evaluator && npm run test:v05:created && npm run test:v04:conformance && npm run test:v04:schema && npm run check:v04:contract && npm run check:v04:context && npm run check:v04:smd && npm run test:v04:behavioral && npm run test:v05:conformance && npm run test:v05:schema && npm run test:v05:contract && npm run test:v05:types && npm run test:v06:jwe && npm run test:v06:mldsa && npm run test:v06:wire && npm run test:v06:currentness && npm run test:v06:claims",
     "journeys": "npm run build && node scripts/run-journeys.mjs",
     "check:terminology": "node scripts/check-terminology.mjs",
     "smoke:endpoints:dev": "node scripts/smoke-endpoints.mjs --mode dev",
@@ -55,7 +56,12 @@
     "verify:postdeploy:staging": "node scripts/post-deploy-verify.mjs --mode prod --docs-base https://staging.universalmanifest.net --resolver-base https://staging.myum.net --resolver-www-base https://www.staging.myum.net",
     "verify:postdeploy:prod": "node scripts/post-deploy-verify.mjs --mode prod --docs-base https://universalmanifest.net --resolver-base https://myum.net --resolver-www-base https://www.myum.net",
     "test:v05:conformance": "node scripts/test-v05-conformance.mjs",
-    "test:v05:types": "tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck scripts/test-v05-types.ts"
+    "test:v05:types": "tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck scripts/test-v05-types.ts",
+    "test:v06:jwe": "node scripts/test-v06-jwe.mjs",
+    "test:v06:mldsa": "node scripts/test-v06-ml-dsa.mjs",
+    "test:v06:wire": "node scripts/test-v06-wire.mjs",
+    "test:v06:currentness": "node scripts/test-v06-currentness.mjs",
+    "test:v06:claims": "node scripts/test-v06-claims.mjs"
   },
   "keywords": [
     "universal-manifest",
@@ -81,7 +87,11 @@
     "typescript": "^5.7.3"
   },
   "dependencies": {
+    "@noble/ciphers": "2.4.0",
     "@noble/curves": "2.4.0",
-    "@sd-jwt/core": "0.23.2"
+    "@noble/hashes": "2.4.0",
+    "@noble/post-quantum": "0.7.1",
+    "@sd-jwt/core": "0.23.2",
+    "@universalmanifest/um-holder-bound-bbs": "file:../um-holder-bound-bbs"
   }
 }

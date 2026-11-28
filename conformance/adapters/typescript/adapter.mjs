@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { CONTEXT_ENV_VAR, evaluateFixture, parseConformanceContext } from './lib.mjs'
+import { CONTEXT_ENV_VAR, evaluateFixtureAsync, parseConformanceContext } from './lib.mjs'
 
 async function readStdin() {
   const chunks = []
@@ -16,7 +16,7 @@ async function main() {
   // per-fixture conformance context arrives in the environment.
   const context = parseConformanceContext(process.env[CONTEXT_ENV_VAR])
 
-  const result = evaluateFixture(input, context)
+  const result = await evaluateFixtureAsync(input, context)
   process.stdout.write(`${JSON.stringify(result)}\n`)
 }
 

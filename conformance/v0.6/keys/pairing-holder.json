@@ -1,0 +1,12 @@
+{
+  "warning": "PUBLIC TEST MATERIAL NEVER FOR REAL DATA",
+  "description": "Draft v0.6 wire batch 4 holder H (Base Section 2.6): Ed25519 signing key for subject did:example:holder-v06, P-256 key-agreement scalar and the 64-byte ML-KEM-768 seed. Published so any adapter can check the pinned fixtures. NEVER FOR REAL DATA.",
+  "kid": "did:example:holder-v06#key-agreement-1",
+  "p256PrivateScalarHex": "287a5d9ee803ff328a368a7fd98bad92fbf07898ca3ebb5681288478050cb60b",
+  "p256PublicX963Hex": "0425b7ac67060f37a4fd0b4d60a2bfb17899041e36b287396d91c676bbe7cdef94e4e4dd703b81fb4cabb9c427821997557397ecc84b4aa90bbf5a0761b50daa50",
+  "mlkem768SeedHex": "57568ed9a279ad503226faf41befa48ab0516bbc0120d19a47d322744afe78055fc11dc63e424f90bd653b48171da0d73ebc03e309b2ed3c7d7451f479b5851b",
+  "signingAlgorithm": "Ed25519",
+  "signingPrivateHex": "785eed68341bac22ce943e4177749e9243032e8f6af8e7f6d3b441eea65d0f61",
+  "signingKeySpkiB64": "MCowBQYDK2VwAyEAR0Gqb3S2Z5GTi44nsCgqmri/dnjSaUxXDe1z+LixHZ4=",
+  "subject": "did:example:holder-v06"
+}

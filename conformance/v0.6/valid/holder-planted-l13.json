@@ -1,0 +1,218 @@
+{
+  "holder": {
+    "subject": "did:example:holder-v06",
+    "lifetimeSeconds": 3600,
+    "notProvided": "partial",
+    "labelTable": {
+      "allergies": "Allergies",
+      "visit-notes": "Visit notes",
+      "reader-notes": "Reader notes",
+      "memory": "Agent memory"
+    },
+    "parties": {
+      "R": {
+        "read": [
+          "allergies",
+          "visit-notes",
+          "reader-notes",
+          "memory"
+        ],
+        "write": [
+          "allergies"
+        ],
+        "create": [
+          "memory"
+        ]
+      },
+      "T": {
+        "read": [
+          "visit-notes"
+        ],
+        "write": [],
+        "create": []
+      }
+    }
+  },
+  "worlds": [
+    {
+      "name": "A",
+      "container": [
+        {
+          "kind": "allergies",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Allergies",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Allergies",
+              "substance": "canary-allergy-penicillin"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "B",
+      "container": [
+        {
+          "kind": "allergies",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Allergies",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Allergies",
+              "substance": "canary-allergy-penicillin"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "C",
+      "container": [
+        {
+          "kind": "allergies",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Allergies",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Allergies",
+              "substance": "canary-allergy-penicillin"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "E",
+      "container": [
+        {
+          "kind": "allergies",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Allergies",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Allergies",
+              "substance": "canary-allergy-penicillin"
+            }
+          },
+          "withheld": true
+        }
+      ]
+    },
+    {
+      "name": "F",
+      "container": []
+    }
+  ],
+  "steps": [
+    {
+      "now": "2026-06-01T00:01:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-0",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "new"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "Z48xl0XoaK50S49835eeZSpVdZ_HoviKz0SzCm_Aja1CavFo73ukK5YlJSpqxM--lTrQQVextH1OQamtQjFuDw"
+        }
+      }
+    },
+    {
+      "withhold": "allergies",
+      "only": [
+        "B"
+      ]
+    },
+    {
+      "delete": "allergies",
+      "only": [
+        "C"
+      ]
+    },
+    {
+      "now": "2026-06-01T00:04:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:eK0s8WxoWWf-KSkomrcUOhbcag8qAgVikgPcxosdVDE"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "CkXQb2dg4OYTBysaCzPIx98M6KJ6Ube1Ez1hwoU-K4Ll8rpkEXv1igzLml5XHQTZq517_2kxy6xdFN9yjopPAQ"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:05:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:eK0s8WxoWWf-KSkomrcUOhbcag8qAgVikgPcxosdVDE"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "N933GVtIbdJ3BPUJ0z9NMQ-x9MgDjTYiY0JrsXNR8tnXwXYyfF0Mb9kmwfvcpSXi5IazFjNguv3vA8PV30PnAA"
+        }
+      },
+      "approvals": {
+        "stableTargets": false
+      }
+    },
+    {
+      "now": "2026-06-01T00:06:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-5",
+        "items": [
+          {
+            "kind": "unlabeled-kind",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "new"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "HWpnSWPG9D-fkrW4HCCII7njtmHE1WZ-J1Qk9rRWLPxobLGOKUs6FeOKLliL01oX_7SUvKezZ8ejjvvMnR1OCQ"
+        }
+      }
+    }
+  ]
+}

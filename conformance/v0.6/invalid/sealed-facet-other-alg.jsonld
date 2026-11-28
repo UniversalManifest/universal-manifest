@@ -1,0 +1,44 @@
+{
+  "@context": "https://universalmanifest.net/ns/v0.6",
+  "@id": "urn:uuid:60000001-0000-4000-8000-000000000180",
+  "@type": "um:Manifest",
+  "manifestVersion": "0.6",
+  "subject": "did:example:alice-v05",
+  "issuedAt": "2026-06-01T00:00:00.000Z",
+  "expiresAt": "2030-06-01T00:00:00.000Z",
+  "facets": [
+    {
+      "@id": "tag:universalmanifest.net,2026:h:3JdkRx4_0PvmV-R_m8zyn-y8HnOgKi_vPhL2f6RU_A4",
+      "@type": "um:Facet",
+      "encryptionProfile": "jwe-sealed-facet-v1",
+      "entity": {
+        "protected": "eyJhbGciOiJFQ0RILUVTK0EyNTZLVyIsImVuYyI6IkEyNTZHQ00ifQ",
+        "recipients": [
+          {
+            "header": {
+              "epk": {
+                "crv": "P-256",
+                "kty": "EC",
+                "x": "vAAd8_zFp4O6_qgJLTdAET379ePf8VjPGIPQpZ-gKak",
+                "y": "H3VUVA6L8BhkHOEDr1nwiT571NJ3_iYKPrIBaCjDxOo"
+              },
+              "kid": "did:example:world-v06#key-agreement-1"
+            },
+            "encrypted_key": "7OzImBv8FkhRTwMS5_x0Ef9hTPLGnKcYXSLNX6g2KQ55k8t8-9AQSw"
+          }
+        ],
+        "iv": "iGC5Ug5GsKbYWn6c",
+        "ciphertext": "SQ8Ub2pP5gR-vQclDEGQjFS1AWXdJN169x3OauWhmkz0Ny3WJbH4A25q5dcrnmNqa9NUtwAjF8197LJ_rIzdEUNBmKLBfx0IcHd3w3rPuBVqOWFhYlkljlqP3rnSh2lWTgkc_OirbtLsNx85eKXEI6BJNe1yckc3-fuC3rU4MkTjL8u5aZYKjrb_bsIOTQ7Gl74RcrsYLqjIBNwWBuJfxAFu8hABf6ArCYc4fRf5jHxLdX89ydfElvCUsNQaSAuhgFAcRPVpeCswnZ_yEuLeOMIP2YTYt__6z_vlkNsHGDGyF8_2vM-3W2-yssCk22o60pCNwcZCTwtrvcblvxTjVacMEdt37JvKgp6c9Ardc-JgZAj3axqevdnk38hhdzccrn92ucZZ1DPpInpRPlCZf-oVeG-juZ5eGAV1NvrYoKUF0_2uQZJS3_Z8XsnGmluIA6rDmlAhGZyhGH3Ne3Qv2JOwO3gFCEcct696z5FN7NjNz5aMsYxrIJWjsuW7BBWRRChyYhghR7B87Ey2FUIDS_YmONfRyp_mACRQ-rGE48kt2FdpwPT5Rj4lzSaBTVl579wV00AnNSE-ZtlzTNXFX3V7BqvC20MjrxjTJ3o5Z5AminGQG8Bv9uZLfRxFynRuGDr_EUiJpuXdoabCaMt18Bh-TpeoxsU",
+        "tag": "9y6M52nsg6F1-3L-yx6CYg"
+      }
+    }
+  ],
+  "signature": {
+    "algorithm": "Ed25519",
+    "canonicalization": "JCS-RFC8785",
+    "keyRef": "did:example:alice-v05#keys-1",
+    "created": "2026-06-01T00:00:00.000Z",
+    "publicKeySpkiB64": "MCowBQYDK2VwAyEAvWsBD/ov/5zQwtkxvssqOFz/Ejca8C0NfnAJ9z0iBZY=",
+    "value": "1mJ7nGRJLoGuVQElmiiSm24UZWoV4AGS-lCG9vWMMrn8Gqzs3xxOwXkj4Za1zu0CRpJykUmPnwg7k5CzYAsBCg"
+  }
+}

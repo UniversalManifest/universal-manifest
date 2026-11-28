@@ -3,7 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 
-import { ADAPTER_CONTRACT_VERSION, createAdapterInvoker } from './adapter-clients.mjs'
+import { ADAPTER_CONTRACT_VERSION, ADAPTER_CONTRACT_VERSION_V06, createAdapterInvoker } from './adapter-clients.mjs'
 import { SUPPORTED_SPEC_VERSIONS, normalizeSpecVersion, runConformanceSuite, writeReport } from './core.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -148,7 +148,7 @@ export async function runCli(argv) {
   const outputPath = await writeReport(report, reportPath)
 
   process.stdout.write(`Conformance report written: ${outputPath}\n`)
-  process.stdout.write(`Adapter contract: ${ADAPTER_CONTRACT_VERSION}\n`)
+  process.stdout.write(`Adapter contract: ${ADAPTER_CONTRACT_VERSION}${versions.includes('0.6') ? ` (v0.6: ${ADAPTER_CONTRACT_VERSION_V06})` : ''}\n`)
   if (values.baseline) {
     process.stdout.write('Fixture selection: baseline-only\n')
   }
@@ -158,7 +158,10 @@ export async function runCli(argv) {
     const summary = report.results[version]
     if (!summary) continue
     process.stdout.write(
-      `${version} -> total: ${summary.total}, passed: ${summary.passed}, failed: ${summary.failed}, skipped: ${summary.skipped}\n`
+      `${version} -> total: ${summary.total}, passed: ${summary.passed}, failed: ${summary.failed}, skipped: ${summary.skipped}`
+        + (summary.notExecuted !== undefined ? `, notExecuted: ${summary.notExecuted}` : '')
+        + (summary.harnessControls !== undefined ? `, harnessControls: ${summary.harnessControls.detected}/${summary.harnessControls.total} detected` : '')
+        + (summary.invalid ? ' (INVALID: a planted leak was not detected; no result counts)' : '') + '\n'
     )
   }
 

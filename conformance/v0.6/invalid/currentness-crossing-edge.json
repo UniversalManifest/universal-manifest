@@ -1,0 +1,8 @@
+{
+  "credentialId": "urn:uuid:7d3c0b52-6a1e-4f0c-9b8d-0000000050c0",
+  "issuer": "did:example:issuer-v06",
+  "class": "bounded-historical",
+  "assertionTime": "2026-05-31T00:00:00Z",
+  "expiry": "2026-06-01T00:01:00Z",
+  "proof": "verified"
+}

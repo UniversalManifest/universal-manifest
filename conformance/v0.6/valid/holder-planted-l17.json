@@ -1,0 +1,200 @@
+{
+  "holder": {
+    "subject": "did:example:holder-v06",
+    "lifetimeSeconds": 3600,
+    "notProvided": "partial",
+    "labelTable": {
+      "allergies": "Allergies",
+      "visit-notes": "Visit notes",
+      "reader-notes": "Reader notes",
+      "memory": "Agent memory"
+    },
+    "parties": {
+      "R": {
+        "read": [
+          "allergies",
+          "visit-notes",
+          "reader-notes",
+          "memory"
+        ],
+        "write": [
+          "allergies"
+        ],
+        "create": [
+          "memory"
+        ]
+      },
+      "T": {
+        "read": [
+          "visit-notes"
+        ],
+        "write": [],
+        "create": []
+      }
+    }
+  },
+  "worlds": [
+    {
+      "name": "U",
+      "container": []
+    },
+    {
+      "name": "W",
+      "container": [
+        {
+          "kind": "memory",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Agent memory",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Agent memory",
+              "note": "canary-existing-memory"
+            }
+          },
+          "withheld": true
+        }
+      ]
+    },
+    {
+      "name": "Wc",
+      "container": [
+        {
+          "kind": "memory",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Agent memory",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Agent memory",
+              "note": "canary-existing-memory"
+            }
+          },
+          "consentExpiresAt": "2026-06-01T00:30:00Z"
+        }
+      ]
+    },
+    {
+      "name": "A",
+      "container": [
+        {
+          "kind": "memory",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Agent memory",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Agent memory",
+              "note": "canary-existing-memory"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "now": "2026-06-01T00:01:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-0",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "write.create"
+            ],
+            "stableTarget": "new"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "afnW6ykNvAIwauekRjVVyY47ABKcXgA6ILFoDCTcO-kX7IuRbcckMqB4gwW4td_FD7tNjWWtRiY8Te5KBt_AAw"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:02:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:0Hh2eF-yB5smuqb_dAkKU_pspUb0K2j7A_ccNU2TBLg"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "ftv5nZoQv_StnLwTn4M4Ou9Ji1PnURNidSNmDPy2_JVz-bwtL4jkc34LFm-NUZTrY_vWf5FQT-S7cAh26pexAg"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:03:00Z",
+      "message": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:0Hh2eF-yB5smuqb_dAkKU_pspUb0K2j7A_ccNU2TBLg",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "kMZ16COJbkwdU_w5RHMEnlXXQOk5GckaWa495aBmHrBRuD3HA7D1cBUCLUPBVxGV2d9hn_wqYQ5jGaz3KQsEBg"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:04:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:0Hh2eF-yB5smuqb_dAkKU_pspUb0K2j7A_ccNU2TBLg"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "QJN7cMg0bHw-0mwPNGXxu4KYhyVqzKdQLWHhnEMUG5mXxHVUHAXNo74VXtJDiSbrA2GqhkiQ9YfQ7bWn6TY9BA"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:05:00Z",
+      "message": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:0Hh2eF-yB5smuqb_dAkKU_pspUb0K2j7A_ccNU2TBLg",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "s8gfHJXgMzTshHRf2QmS6PG93fc_qf3PpajtiuAHw5CiroDUqjYluIFJ1uIlQGAvYJhrK_DKVLQT53GPs0fzCg"
+        }
+      }
+    }
+  ]
+}

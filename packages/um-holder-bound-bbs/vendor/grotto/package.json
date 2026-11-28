@@ -1,0 +1,41 @@
+{
+  "name": "@grottonetworking/bbs-signatures",
+  "version": "0.1.5",
+  "description": "JavaScript implementation of the BBS+ signature suite for node or browser",
+  "type": "module",
+  "scripts": {
+    "test": "mocha"
+  },
+  "author": "Dr. Greg M. Bernstein",
+  "license": "BSD-3-Clause",
+  "engines": {
+    "node": ">=16"
+  },
+  "browser": {
+    "crypto": false,
+    "./lib/randomBytes.js": "./lib/randomBytes-browser.js"
+  },
+  "devDependencies": {
+    "chai": "^4.3.7",
+    "eslint": "^8.36.0",
+    "eslint-config-digitalbazaar": "^4.2.0",
+    "eslint-plugin-import": "^2.27.5",
+    "eslint-plugin-jsdoc": "^40.1.0",
+    "eslint-plugin-unicorn": "^46.0.0",
+    "jsdoc-to-markdown": "^8.0.0",
+    "mocha": "^10.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wind4Greg/grotto-bbs-signatures.git"
+  },
+  "exports": "./lib/BBS.js",
+  "files": [
+    "lib/**/*.js",
+    "examples/**/*.js"
+  ],
+  "dependencies": {
+    "@noble/curves": "^2.2.0",
+    "@noble/hashes": "^2.2.0"
+  }
+}

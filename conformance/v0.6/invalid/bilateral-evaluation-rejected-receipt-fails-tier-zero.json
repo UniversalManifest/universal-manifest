@@ -1,0 +1,36 @@
+{
+  "initiator": {
+    "@context": "https://universalmanifest.net/ns/v0.6",
+    "@id": "urn:um:presentation:7a2c9e41b05d3f86c1e0a4d7b92f5e38",
+    "@type": "um:Manifest",
+    "manifestVersion": "0.6",
+    "subject": "did:example:alice-v05",
+    "issuedAt": "2026-06-01T00:00:00.000Z",
+    "expiresAt": "2030-06-01T00:00:00.000Z",
+    "signature": {
+      "algorithm": "Ed25519",
+      "canonicalization": "JCS-RFC8785",
+      "keyRef": "did:example:alice-v05#keys-1",
+      "created": "2026-06-01T00:00:00.000Z",
+      "publicKeySpkiB64": "MCowBQYDK2VwAyEAvWsBD/ov/5zQwtkxvssqOFz/Ejca8C0NfnAJ9z0iBZY=",
+      "value": "AwCEAwniB0sE_a9nCPpxZfb5qCdFH9pM61FsJhjq4cOyDx0HelF0LDM2C09wDuptzO1-kl6m3WyXOOd0oZVjBg"
+    }
+  },
+  "responder": {
+    "@context": "https://universalmanifest.net/ns/v0.6",
+    "@id": "urn:um:presentation:e05b3d8a71c94f26b8d0e3a5c1f7924d",
+    "@type": "um:Manifest",
+    "manifestVersion": "0.6",
+    "subject": "did:example:clinic-v06",
+    "issuedAt": "2026-06-01T00:00:00.000Z",
+    "expiresAt": "2030-06-01T00:00:00.000Z",
+    "signature": {
+      "algorithm": "Ed25519",
+      "canonicalization": "JCS-RFC8785",
+      "keyRef": "did:example:clinic-v06#key-1",
+      "created": "2026-06-01T00:00:00.000Z",
+      "publicKeySpkiB64": "MCowBQYDK2VwAyEAo6VTebBmo1xYOmNvmUrtV+Z/u3D6WrlpzgDt0VtAgQQ=",
+      "value": "RYI1G5DTBlE5jaVq72CNf4eYSxU_x4_KNuq3Tv2jb6PcQP7SgmqR9-t2i8G7R5lczaOyipUrleN9LmN2kFsTAg"
+    }
+  }
+}

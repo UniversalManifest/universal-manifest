@@ -1,0 +1,45 @@
+{
+  "name": "@universalmanifest/um-holder-bound-bbs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Receiver for um:method:holder-bound-bbs evidence (UM v0.6 EXT-EX EX.9). packages/universal-manifest loads it from its v0.6 claim module only.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "vectors": "node scripts/make-vectors.mjs"
+  },
+  "dependencies": {
+    "@digitalbazaar/di-sd-primitives": "3.3.0",
+    "@digitalbazaar/http-client": "4.4.0",
+    "@noble/curves": "2.2.0",
+    "@noble/hashes": "2.2.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "base64url": "3.0.1",
+    "base64url-universal": "2.0.0",
+    "canonicalize": "2.1.0",
+    "jsonld": "9.0.0",
+    "klona": "2.0.6",
+    "ky": "1.14.3",
+    "lru-cache": "6.0.0",
+    "rdf-canonize": "5.0.0",
+    "setimmediate": "1.0.5",
+    "undici": "6.29.1",
+    "yallist": "4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.7",
+    "typescript": "5.9.3"
+  }
+}

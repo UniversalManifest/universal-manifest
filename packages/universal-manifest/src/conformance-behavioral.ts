@@ -438,7 +438,9 @@ export function checkWriteAuthorization(
       lastDenial = 'consent-denied: consent withdrawn'
       continue
     }
-    if (typeof c.expiresAt === 'string' && Number.isFinite(Date.parse(c.expiresAt)) && Date.parse(c.expiresAt) < nowMs) {
+    // Section 3.1.4: active "before `expiresAt`", so a write at exactly
+    // `expiresAt` is refused.
+    if (typeof c.expiresAt === 'string' && Number.isFinite(Date.parse(c.expiresAt)) && Date.parse(c.expiresAt) <= nowMs) {
       lastDenial = 'consent-denied: consent expired'
       continue
     }

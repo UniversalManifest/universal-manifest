@@ -1,0 +1,26 @@
+{
+  "@id": "tag:universalmanifest.net,2026:h:lxuhG7vgieadOL8ZyMQaNC3kpAe6LTKi1qXs1I0Vq8Q",
+  "@type": "um:Facet",
+  "encryptionProfile": "jwe-sealed-facet-v1",
+  "entity": {
+    "protected": "eyJhbGciOiJVTS1FQ0RILUVTLVAyNTYrTUxLRU03NjgrQTI1NktXIiwiZW5jIjoiQTI1NkdDTSJ9",
+    "recipients": [
+      {
+        "header": {
+          "ek": "alR1MW3jGp-UCE-ZnbQF5U1i-VY1LzfFySa0aEO_DWN2wZBEXV789mj14pliuHWQTLhtNR4XUJ6zqOQg058A4eCX3znYJLzV1xMFj4Rs23iuIDkvdSpNWSplex9aWdWseSBxvIXVTy0VUrSuG-s07k0YtUPTax03zZNpYU7PWBsAJBxbfw1ziuCGeZvrCz3vDQHL0MDMJhWdUzXWdCgaLjE1m-9zVxB7lAhYyp6uT7TZsHZNk0sEEdDAMun7NgLqoUw3ymMdB-qlSiECgDIeLPuL8pG4J25hGoM9A9V0VasPiGQ55dnFttv53Jaa_jVNu_IaZu1Ixvcjx8hEIH1QOPab6JAnm1vykIkqEc1twQi1FHKtSdiYNUM5pqtLrIpDs8Hp4sWwDkPTra-ZREjwb-H7cxgIU9j1eNhsjrbs_5_nKkKA8pjdwcxcRqf0AXBaxpcQG81uh5ZWdqWhEGzjEO-ansN9SwbBP0gD9V0g0Oim0FSqCwhrnpKAgpu1Hl3MblQ-Y9eZpGDAve-o2ZEhGJoxjoYAjJiSubzvxrLOfKcL1UJ5G8TVR5qBXie76SwkgdIK4c4mR6Z9HBsj5ATUkD41Ti8RF5mIWPCXM4_wVJirMFV0DiojBwV8wgnQbTI2V_1BbyMLadSJp0dvFMQTgQS0bFb0llsD2VhOzHFcd7sfdSttGyMouX0dixuM2z7Vuj15IdxDRT_shN3ohnGrJW04mQ7ILn1oCLrsyPu2P5WbDGar0kM8GiCOn8UcXS5R_ctJsfOQ-6ADiwNdBPjJk0LfeneA1AW2pxlEVjPwHrnh43Cw9eG2kKij1j_1GwBlAka_0IpRn2IHO3794UaR0vdMaREwC5Tn910qi5KJLolD7m7vtwDHedmbKQpPcZIOWR8ugr-chvM7Xg03BnRjC_Kg0mnLlwU6joxPV3FA6eCjSUjB_LDFx6x7R1b056X0qNHkm39QIfvN2yBOwj14CTALpm7g6FDwYACWArvEZDdsAshM4HY-QI3SqiAn7dmkSQvbFKyM9JAcYRMqj37eOXfRtr6ui2rtkZBy0te3G6sao4VXO2FvEM7lAJb5M-cVYIN2fG7lJcNP1ouih9KN4XUy36SIo5PYNO8DLe-exCGGJZyF8jcOlhD4anu0t9_foxuzdtgKamam07h0nnoAWGv-DtR7fUVD4Q7T8UPcF9PKp7UURh9uyn8XILiTwBqG1o4c_Sr7tnLQ09eHznz6HhHuurLBBs1kInjMJbNhREFa_YQxoQb6XqYokgd0fQWUfY9YCp1ca6VlSIOxfC_4lIooMGNldH1rN7QpoBIsPMRlIDoDav5jSD3OLcP19Lk1IP0f2thfMyqvvi-91DS7oVY9EGvoSrLZcNHpkpMelFP8tn4qeBzC7Uf5w7mYW_dm_Q4oBw-_pSJXUVbRtfpNYKzZYe2ndAdhFvBRoQMVRko",
+          "epk": {
+            "crv": "P-256",
+            "kty": "EC",
+            "x": "0d5E8BXFis4TO2QMw5-X5uTmiWJfd0j2Qx3yUUDEhZY",
+            "y": "bC2gFZieRTgZs_LXln7Zs3e5hgJZqUo5H2GQiH7NOPk"
+          },
+          "kid": "did:example:reader-v06#key-agreement-1"
+        },
+        "encrypted_key": "ODUfX0UxSiQ8hQIhi4Pz8ZMqi6FkXLi5vN7la_IZgUN-acWgbrla2A"
+      }
+    ],
+    "iv": "y9u9wrpuSW16NOYI",
+    "ciphertext": "bn8q2uX7wVCCWXas68CMhLzJqjugz6eOHq25lXeCSXo2VGAQaiRYpvtvFySZGObLdrBl4J6ZDWJ3l8aaYQBJeRNj0CCNszWPYP2N3LbJU_1a4Kh1NvW-l66bi-xlxxp0bAB-mKEHLiSBHGoPlLaehy7xu5EsDZ_4zzARh1NdrIjwHIJAoUqFRl4AC1MXkif2iHrw8wROX36GyrzrHd8zP5osheH0KQVsuSnX6Cb_Tsd_BynhUyMhrTC6ru5iDz-XWy-IsShlL6lPWZx0IQW2RhbzWKJFWJ6GKPJdEElCcZHkMD_AQNrmEv6mfyKre7LticW7QoZuegfBspj4UX4JSsk8rLPvM9gUBphCHce_9dkQUKNhfDZC5yetFi_qRA5pLJiRA--a4fi3QO-7ucVvOOwiDBvsn0LED_lbjN29qPd2Yln03FB4LemVFtzs46t9RZqqGqdi3m4fprg5bNRWzb6kESF8RMDExq5vblG8sfOa99B-WetDvgD5NjYspOV_tD8veD2PaX_oQ8f9wzkSGURV60KHpDo_HTtcwQ0rnEDC-rr2mvYlWF_efBk4BO4tH4YEs_5Jg-HO1_s5RKWw0ZBWtfFtNqYtznLTSPdmojzz5wVh3eVTRExb6MBMAiS-9994YJ8jC1XsUqNujx03n349jkvfon-xGsJVZneNpWfi7OKlZDQogjtxkPJQr7VPgy51oOcozUAY1pSTiPXdyJrHRNNgfptl5QekS0vsIzqQ8stkBZDwSYuXugg7wnt6sw3d-F-Pqbpij-qGOX54pzpu-ccuTn7mP36zGnOBbNnvsVMCBq5RWuFbv9TcZ23-LHI7DGp0BlbI8uVVr8Nt6VKn1FleYSmLJfKXRd0GnRTvZlqs3cTqyPRycCMyKyfrjnWB1IhBKI7QG0n557Uq4pAOq0xa3PO93NACH0j0M_YwrrTDTKrbexGKDcSERLMII28eD6DXRXEFGqWX5KlOkxbgT2Zdyl3CbHyLo9cMpKRIwBTg0amsVYhYNDvZIMdI-rVcB8dYq2nwBZFj2Kouwo_1cS9_7HRdzRomZNubt44gzm2VioymAiB4r0pZdnTAtX6vglJi7g",
+    "tag": "iijgWEjlnb_3Egj-fwuuFg"
+  }
+}

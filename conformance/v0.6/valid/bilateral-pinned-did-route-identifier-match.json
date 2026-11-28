@@ -1,0 +1,41 @@
+{
+  "session": {
+    "@type": "um:BilateralSession",
+    "sessionId": "urn:um:session:a864dfef01485ef56ea064f9acd5969b",
+    "exchangeId": "urn:um:exchange:57d6b1cfd4f7b0cf22f394175e7aae2e",
+    "participants": [
+      {
+        "role": "initiator",
+        "participantKey": {
+          "algorithm": "Ed25519",
+          "publicKeySpkiB64": "MCowBQYDK2VwAyEAo6VTebBmo1xYOmNvmUrtV+Z/u3D6WrlpzgDt0VtAgQQ="
+        }
+      },
+      {
+        "role": "responder",
+        "did": "did:example:someone-else-v06"
+      }
+    ],
+    "initiatedAt": "2026-06-01T00:00:00Z",
+    "expiresAt": "2026-06-01T00:05:00Z",
+    "state": "initiated"
+  },
+  "nonces": {
+    "initiator": "tZ1jk6pRRTQIdKV1-nkkUQ",
+    "responder": "VR-8CQ46MCA_k2ECF_Lobw"
+  },
+  "channelBinding": null,
+  "responses": {
+    "initiator": {
+      "signerRole": "initiator",
+      "algorithm": "Ed25519",
+      "value": "mkcrNXLRzSZW8qybOypHwoFmCUxRQ4iqlrKsRiYAga2QGjvqeRs3ijDzyZ496YyNB5vZ27dut_2JEoP2a9avBg"
+    },
+    "responder": {
+      "signerRole": "responder",
+      "algorithm": "Ed25519",
+      "value": "jzfiTT9I4fLD-Veo2kqZEugXtemIwRdK2I2RXYWTfrwjjqC540gOs7Gdc0cMug6OJ8WIYrKWyPz9lw6dmMZ7CQ",
+      "keyRef": "did:example:someone-else-v06#key-1"
+    }
+  }
+}

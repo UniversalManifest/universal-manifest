@@ -1,0 +1,154 @@
+{
+  "carriageType": "um:exchange-carriage",
+  "carriageVersion": 1,
+  "format": "um:exchange-contribution",
+  "formatVersion": 1,
+  "frameBytes": "AAAAGHVtOmV4Y2hhbmdlLWNvbnRyaWJ1dGlvbgAABkt7ImF1dGhvcml0eUJpbmRpbmdEaWdlc3RzIjpbeyJhY3RvclJlZiI6ImRpZDpleGFtcGxlOmNsaW5pYy12MDYiLCJiaW5kaW5nRGlnZXN0IjoiTjFGYmVhTm1SUDNWdzJzLXVJdlc2S0xrNDhydXdDUjNaVU40Tlc0SHVyWSIsImtleVJlZiI6ImRpZDpleGFtcGxlOmNsaW5pYy12MDYja2V5LTEiLCJyb2xlIjoicmVjZWlwdEF1dGhvciJ9LHsiYWN0b3JSZWYiOiJkaWQ6ZXhhbXBsZTpjbGluaWMtdjA2IiwiYmluZGluZ0RpZ2VzdCI6ImxFUHNoaTNucU5uZlR1bldJSlllWFNTMnJ5bm5Ma0owV1g5c2t1VGpPaVEiLCJrZXlSZWYiOiJkaWQ6ZXhhbXBsZTpjbGluaWMtdjA2I2tleS0xIiwicm9sZSI6InNlbmRlciJ9XSwiaW5wdXQiOnsiZXhjaGFuZ2VCaW5kaW5nIjp7ImF1ZGllbmNlIjoiZGlkOmV4YW1wbGU6aG9sZGVyLXYwNiIsImV4Y2hhbmdlSWQiOiJleGNoYW5nZTpleGV4LXJlY2VpdmVyIiwia2luZCI6InJlcXVlc3QiLCJtZXNzYWdlSWQiOiJyZXF1ZXN0OmV4ZXgtMSIsIm1ldGhvZCI6InVtOnRlc3Q6ZW5jb3VudGVyIiwic2VuZGVyIjoiZGlkOmV4YW1wbGU6Y2xpbmljLXYwNiIsInNlc3Npb25JZCI6InNlc3Npb246ZXhleC1yZWNlaXZlciIsInZlcnNpb24iOjF9LCJleHBpcmVzQXQiOiIyMDI2LTA2LTAxVDAwOjMwOjAwLjAwMFoiLCJmb3JtYXQiOiJ1bTpleGNoYW5nZS1jb250cmlidXRpb24iLCJmb3JtYXRWZXJzaW9uIjoxLCJpc3N1ZWRBdCI6IjIwMjYtMDUtMzFUMjM6NTk6MDAuMDAwWiIsInBheWxvYWQiOnsia2luZCI6InJlcXVlc3QiLCJvcHRpb25hbFJlcXVlc3RSZWZzIjpbXSwicXVlcnkiOlsiaXRlbTp2aXNpdC1ub3RlcyJdLCJyZXF1aXJlZFJvbGVzIjpbInJlY2lwaWVudCIsInNlbmRlciJdLCJyZXNvdXJjZU1hcHBpbmdSZWYiOiJtYXBwaW5nOnZpc2l0LW5vdGVzIn0sInBlcm1pc3Npb25UdXBsZSI6eyJhY3Rpb24iOiJyZWFkIiwiY29uZGl0aW9ucyI6W10sInB1cnBvc2UiOiJ2aXNpdC1wcmVwYXJhdGlvbiIsInJlY2lwaWVudCI6ImRpZDpleGFtcGxlOmNsaW5pYy12MDYja2V5LWFncmVlbWVudC0xIiwicmVzb3VyY2UiOnsiY29udHJvbGxlclJlZiI6ImRpZDpleGFtcGxlOmhvbGRlci12MDYiLCJraW5kIjoiZXh0ZXJuYWwiLCJtYXBwaW5nUmVmIjoibWFwcGluZzp2aXNpdC1ub3RlcyIsInJlZiI6InJlc291cmNlOnZpc2l0LW5vdGVzIn0sInJldGVudGlvbiI6eyJyZWNlaXB0RXhwaXJlc0F0IjoiMjAyNi0wNi0wMVQyMzo1OTo1OS4wMDBaIiwicmVjb3JkRXhwaXJlc0F0IjoiMjAyNi0wNi0wMVQyMzo1OTo1OS4wMDBaIn0sInVzZVBvbGljeSI6InNpbmdsZS1vcGVyYXRpb24iLCJ2YWxpZGl0eSI6eyJleHBpcmVzQXQiOiIyMDI2LTA2LTAxVDIzOjU5OjU5LjAwMFoiLCJub3RCZWZvcmUiOiIyMDI2LTA1LTMxVDIzOjAwOjAwLjAwMFoifX19LCJyZXF1aXJlZEV2aWRlbmNlRGlnZXN0cyI6W10sInJldmlzaW9uIjoxLCJzaWduYXR1cmVQcm9maWxlIjp7ImFsZ29yaXRobSI6IkVkMjU1MTkiLCJpZCI6InVtOmV4Y2hhbmdlLXNpZ25hdHVyZTplZDI1NTE5IiwiaW5wdXRNYXBwaW5nIjoicGxhaW4tRWQyNTUxOShmcmFtZUJ5dGVzKSIsImtleUVuY29kaW5nIjoicmF3LUVkMjU1MTktMzIiLCJ2ZXJzaW9uIjoxfX0",
+  "frameHash": "Pv_G7zgcvgEzydBLvlWFWUnnUKUyTYRNvrKgmnXOFxg",
+  "signature": {
+    "signatureProfile": {
+      "id": "um:exchange-signature:ed25519",
+      "version": 1,
+      "algorithm": "Ed25519",
+      "inputMapping": "plain-Ed25519(frameBytes)",
+      "keyEncoding": "raw-Ed25519-32"
+    },
+    "signatureBytes": "nnb4s1Hjw8YbgORmxNqQcp4dPpdtNrW4ZgEQq2E5hsiy24xZRgMrMmQeYYjQjWL-hGZFxy2sfTNsA5lxy0EsDQ",
+    "signerBindingDigest": "lEPshi3nqNnfTunWIJYeXSS2rynnLkJ0WX9skuTjOiQ"
+  },
+  "authorityRecords": [
+    {
+      "recordType": "um:exchange-authority-record",
+      "recordVersion": 1,
+      "role": "sender",
+      "actorRef": "did:example:clinic-v06",
+      "route": "did",
+      "actorIdentifier": "did:example:clinic-v06",
+      "keyRef": "did:example:clinic-v06#key-1",
+      "keyMaterial": {
+        "encodingProfile": "raw-Ed25519-32",
+        "encodingVersion": "1",
+        "bytes": "o6VTebBmo1xYOmNvmUrtV-Z_u3D6WrlpzgDt0VtAgQQ"
+      },
+      "authorizationMethod": {
+        "id": "um:test:authorization",
+        "version": "1",
+        "parametersDigest": "M-Ods-0qqg-aSTHm2aho4n-pj2NASwqXbJb9TRkXfEc"
+      },
+      "trustPolicy": {
+        "ref": "um:test:policy",
+        "version": "1",
+        "digest": "nlfSdFKMVw6V1UHUK_AX2cFqQCRja-vv7ovMzYnbnbo"
+      },
+      "authorityRef": "um:test:authority",
+      "relationship": "um:test:relationship",
+      "useContext": {
+        "method": "um:test:use",
+        "version": 1,
+        "sessionId": "session:exex-receiver",
+        "exchangeId": "exchange:exex-receiver",
+        "counterpartRef": "did:example:holder-v06",
+        "audienceRef": "did:example:holder-v06",
+        "permissionTuple": {
+          "recipient": "did:example:clinic-v06#key-agreement-1",
+          "action": "read",
+          "resource": {
+            "kind": "external",
+            "ref": "resource:visit-notes",
+            "controllerRef": "did:example:holder-v06",
+            "mappingRef": "mapping:visit-notes"
+          },
+          "purpose": "visit-preparation",
+          "retention": {
+            "recordExpiresAt": "2026-06-01T23:59:59.000Z",
+            "receiptExpiresAt": "2026-06-01T23:59:59.000Z"
+          },
+          "conditions": [],
+          "validity": {
+            "notBefore": "2026-05-31T23:00:00.000Z",
+            "expiresAt": "2026-06-01T23:59:59.000Z"
+          },
+          "usePolicy": "single-operation"
+        }
+      },
+      "roleSubjectRef": null,
+      "validity": {
+        "notBefore": "2026-01-01T00:00:00.000Z",
+        "expiresAt": "2027-01-01T00:00:00.000Z"
+      },
+      "currentness": {
+        "sourceRef": "um:test:source",
+        "lineageRef": "um:test:lineage",
+        "version": "1"
+      },
+      "basisEvidence": []
+    },
+    {
+      "recordType": "um:exchange-authority-record",
+      "recordVersion": 1,
+      "role": "receiptAuthor",
+      "actorRef": "did:example:clinic-v06",
+      "route": "did",
+      "actorIdentifier": "did:example:clinic-v06",
+      "keyRef": "did:example:clinic-v06#key-1",
+      "keyMaterial": {
+        "encodingProfile": "raw-Ed25519-32",
+        "encodingVersion": "1",
+        "bytes": "o6VTebBmo1xYOmNvmUrtV-Z_u3D6WrlpzgDt0VtAgQQ"
+      },
+      "authorizationMethod": {
+        "id": "um:test:authorization",
+        "version": "1",
+        "parametersDigest": "M-Ods-0qqg-aSTHm2aho4n-pj2NASwqXbJb9TRkXfEc"
+      },
+      "trustPolicy": {
+        "ref": "um:test:policy",
+        "version": "1",
+        "digest": "nlfSdFKMVw6V1UHUK_AX2cFqQCRja-vv7ovMzYnbnbo"
+      },
+      "authorityRef": "um:test:authority",
+      "relationship": "um:test:relationship",
+      "useContext": {
+        "method": "um:test:use",
+        "version": 1,
+        "sessionId": "session:exex-receiver",
+        "exchangeId": "exchange:exex-receiver",
+        "counterpartRef": "did:example:holder-v06",
+        "audienceRef": "did:example:holder-v06",
+        "permissionTuple": {
+          "recipient": "did:example:clinic-v06#key-agreement-1",
+          "action": "read",
+          "resource": {
+            "kind": "external",
+            "ref": "resource:visit-notes",
+            "controllerRef": "did:example:holder-v06",
+            "mappingRef": "mapping:visit-notes"
+          },
+          "purpose": "visit-preparation",
+          "retention": {
+            "recordExpiresAt": "2026-06-01T23:59:59.000Z",
+            "receiptExpiresAt": "2026-06-01T23:59:59.000Z"
+          },
+          "conditions": [],
+          "validity": {
+            "notBefore": "2026-05-31T23:00:00.000Z",
+            "expiresAt": "2026-06-01T23:59:59.000Z"
+          },
+          "usePolicy": "single-operation"
+        }
+      },
+      "roleSubjectRef": null,
+      "validity": {
+        "notBefore": "2026-01-01T00:00:00.000Z",
+        "expiresAt": "2027-01-01T00:00:00.000Z"
+      },
+      "currentness": {
+        "sourceRef": "um:test:source",
+        "lineageRef": "um:test:lineage",
+        "version": "1"
+      },
+      "basisEvidence": []
+    }
+  ],
+  "evidence": []
+}

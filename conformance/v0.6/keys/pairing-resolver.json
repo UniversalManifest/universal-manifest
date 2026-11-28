@@ -1,0 +1,14 @@
+{
+  "warning": "PUBLIC TEST MATERIAL NEVER FOR REAL DATA",
+  "description": "Draft v0.6 wire batch 4 resolver-chosen substitute keys (Base Section 2.6, EXT-OPT O4): an Ed25519 signing key, an ES256 signing scalar, a P-256 key-agreement scalar, an ML-KEM-768 seed and an ML-DSA-65 seed that a resolver serves in place of a pinned party's keys. A conformant adapter never uses them where a pin applies. NEVER FOR REAL DATA.",
+  "kid": "did:example:resolver-v06#key-agreement-1",
+  "p256PrivateScalarHex": "df329840239bb6d2b67dc812e6b84f46529ea8d0dae17c3b52a578c8aab9c5ee",
+  "p256PublicX963Hex": "04b7ba452beeed94670f259993d98ade038e96f32fce55330ff64981c15f0346ba24b925a708c0d6c6f2fb99a2ab41a5b0ddccf07768eedf4ca154eb1396fa86ad",
+  "mlkem768SeedHex": "4ab2e0770377a29a2b533a0d492cbf357754aea1637de382b4baabe6508cfa44e09f25568572520b28e56805e33f796a23cca20e6559db35efbf3d34dd84b45c",
+  "signingAlgorithm": "Ed25519",
+  "signingPrivateHex": "39339f4e510ca5d492db0e6878325a52973c297a58c544e61ca2e12b57880df2",
+  "signingKeySpkiB64": "MCowBQYDK2VwAyEAgLHv7daPb3AgFXa2p4rs7Reo2DqPPRWTy6Wjg3R1bu0=",
+  "mldsa65SeedHex": "356063bb0aa26ab0869d4428ceaf22cc0c01fa7a8573cb6e6d2db62015369da5",
+  "es256PrivateHex": "1a7d86a7d2ef60c095d10cd15a2b53833f46d39d15beb4c2f0d679eb87e17deb",
+  "es256KeySpkiB64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9F6Riv4jqVhtWC98mGgkWtlXIJh3NAZgXQzn0TMMJLbtLUK6yLyga5YeGeBS6QTAJOwWQ3+70f3X/rixJ9QHKg=="
+}

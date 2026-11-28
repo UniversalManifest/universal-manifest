@@ -11,6 +11,19 @@ export function getCommandInvocation(result) {
 }
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
 
+// Transport-owned record of the exact bytes this runner sent: the payload and the context
+// string. Adapter contract 1.2 observations must carry these two hashes.
+const transportHashes = new WeakMap()
+export function getTransportHashes(result) {
+  const record = result && typeof result === 'object' ? transportHashes.get(result) : null
+  return record ? { ...record } : null
+}
+function recordTransport(result, payloadBytes, contextString) {
+  if (result && typeof result === 'object')
+    transportHashes.set(result, { payloadSha256: sha256(payloadBytes), contextSha256: sha256(contextString ?? '') })
+  return result
+}
+
 /**
  * Adapter contract version carried on every conformance context.
  *
@@ -19,6 +32,15 @@ const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
  * ignores the context still receives a standalone document.
  */
 export const ADAPTER_CONTRACT_VERSION = '1.1'
+
+/**
+ * Adapter contract `1.2`, sent for the draft v0.6 index only (CONFORMANCE.md Section 5.6):
+ * the adapter returns its `receipt` and `executedChecks`, each observation bound to the
+ * SHA-256 of the exact payload bytes and of the exact context string it received.
+ * Every other version keeps `1.1`.
+ */
+export const ADAPTER_CONTRACT_VERSION_V06 = '1.2'
+const CONTRACT_1_2_SPEC_VERSIONS = new Set(['0.6'])
 
 /** Command mode: the context arrives as this environment variable (JSON). */
 export const CONTEXT_ENV_VAR = 'UM_CONFORMANCE_CONTEXT'
@@ -44,7 +66,7 @@ export function buildAdapterContext(fixture) {
   if (!fixture || typeof fixture !== 'object') return null
 
   const context = {
-    contractVersion: ADAPTER_CONTRACT_VERSION,
+    contractVersion: CONTRACT_1_2_SPEC_VERSIONS.has(fixture.specVersion) ? ADAPTER_CONTRACT_VERSION_V06 : ADAPTER_CONTRACT_VERSION,
     fixture: typeof fixture.filename === 'string' ? fixture.filename : '',
     specVersion: typeof fixture.specVersion === 'string' ? fixture.specVersion : '',
     conformanceLevel: typeof fixture.conformanceLevel === 'string' ? fixture.conformanceLevel : '',
@@ -57,6 +79,32 @@ export function buildAdapterContext(fixture) {
 
   if (fixture.evaluationContext && typeof fixture.evaluationContext === 'object') {
     context.evaluationContext = fixture.evaluationContext
+  }
+
+  // Draft v0.6 sealed documents: the recipient kid and the parsed test key file.
+  if (fixture.sealed && typeof fixture.sealed === 'object') {
+    context.sealed = fixture.sealed
+  }
+
+  // Draft v0.6 facet decryption: the recipient kid and the parsed test key file.
+  if (fixture.facetDecryption && typeof fixture.facetDecryption === 'object') {
+    context.facetDecryption = fixture.facetDecryption
+  }
+
+  // Wire batch 4: the parsed pin records and test resolver key the evaluation context names.
+  if (Array.isArray(fixture.pinRecords)) context.pinRecords = fixture.pinRecords
+  if (fixture.resolverKey && typeof fixture.resolverKey === 'object') context.resolverKey = fixture.resolverKey
+  // Holder mode: the parsed key files the holder entry names (the holder's own and each party's).
+  if (Array.isArray(fixture.holderKeys)) context.holderKeys = fixture.holderKeys
+
+  // Draft v0.6 schema-mode entries: the schema.json definition to validate against.
+  if (typeof fixture.schemaDefinition === 'string' && fixture.schemaDefinition.length > 0) {
+    context.schemaDefinition = fixture.schemaDefinition
+  }
+
+  // Draft v0.6 protected encounters: the author key file named in evaluationContext.protectedEncounter.authorKey, parsed.
+  if (fixture.protectedEncounterKey && typeof fixture.protectedEncounterKey === 'object') {
+    context.protectedEncounterKey = fixture.protectedEncounterKey
   }
 
   return context
@@ -271,29 +319,42 @@ export async function invokeHttpAdapter({ endpoint, payload, timeoutMs, context 
   }
 }
 
+// A seeded-runs holder entry runs its script `count` times (design section 6.1), so its time limit is `count` times the
+// per-entry limit.
+function entryTimeout(fixture, timeoutMs) {
+  const count = fixture?.evaluationContext?.holder?.runs?.count
+  return Number.isInteger(count) && count > 0 ? timeoutMs * count : timeoutMs
+}
+
 export function createAdapterInvoker({ mode, command, endpoint, timeoutMs, capture = null }) {
   const normalizedMode = String(mode ?? '').trim().toLowerCase()
   const normalizedTimeout = Number.isFinite(Number(timeoutMs)) ? Number(timeoutMs) : 15000
 
   if (normalizedMode === 'command') {
-    return async (payload, fixture) =>
-      await invokeCommandAdapter({
+    return async (payload, fixture) => {
+      const context = buildAdapterContext(fixture)
+      const result = await invokeCommandAdapter({
         command,
         payload,
-        timeoutMs: normalizedTimeout,
-        context: buildAdapterContext(fixture),
+        timeoutMs: entryTimeout(fixture, normalizedTimeout),
+        context,
         capture,
       })
+      return recordTransport(result, serializePayload(payload), context === null ? null : JSON.stringify(context))
+    }
   }
 
   if (normalizedMode === 'http') {
-    return async (payload, fixture) =>
-      await invokeHttpAdapter({
+    return async (payload, fixture) => {
+      const context = buildAdapterContext(fixture)
+      const result = await invokeHttpAdapter({
         endpoint,
         payload,
-        timeoutMs: normalizedTimeout,
-        context: buildAdapterContext(fixture),
+        timeoutMs: entryTimeout(fixture, normalizedTimeout),
+        context,
       })
+      return recordTransport(result, serializePayload(payload), context === null ? null : toHeaderSafeJson(context))
+    }
   }
 
   throw new Error(`Unsupported adapter mode: ${String(mode)}`)

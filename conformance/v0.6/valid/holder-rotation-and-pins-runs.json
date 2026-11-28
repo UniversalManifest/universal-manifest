@@ -1,0 +1,952 @@
+{
+  "holder": {
+    "subject": "did:example:holder-v06",
+    "lifetimeSeconds": 3600,
+    "notProvided": "partial",
+    "labelTable": {
+      "allergies": "Allergies",
+      "visit-notes": "Visit notes",
+      "reader-notes": "Reader notes",
+      "memory": "Agent memory"
+    },
+    "parties": {
+      "R": {
+        "read": [
+          "allergies",
+          "visit-notes",
+          "reader-notes",
+          "memory"
+        ],
+        "write": [
+          "allergies"
+        ],
+        "create": [
+          "memory"
+        ]
+      },
+      "T": {
+        "read": [
+          "visit-notes"
+        ],
+        "write": [],
+        "create": []
+      }
+    }
+  },
+  "worlds": [
+    {
+      "name": "held",
+      "container": [
+        {
+          "kind": "allergies",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Allergies",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Allergies",
+              "substance": "canary-allergy-penicillin"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "unavailable",
+      "container": []
+    }
+  ],
+  "steps": [
+    {
+      "now": "2026-06-01T00:01:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-0",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "new"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "Z48xl0XoaK50S49835eeZSpVdZ_HoviKz0SzCm_Aja1CavFo73ukK5YlJSpqxM--lTrQQVextH1OQamtQjFuDw"
+        }
+      }
+    },
+    {
+      "pair": {
+        "recordFile": "records/pairing-recipient-rotated-substituted.json",
+        "localName": "R",
+        "digest": "zXwNqIhA_IsgeeSRpZ9bjl6V4ouiQIQA_npvwiaroXI"
+      }
+    },
+    {
+      "pair": {
+        "recordFile": "records/pairing-key-reused.json",
+        "localName": "Q"
+      }
+    },
+    {
+      "pair": {
+        "recordFile": "records/pairing-recipient-rotated.json",
+        "localName": "R"
+      }
+    },
+    {
+      "now": "2026-06-01T00:05:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:nzONi62_jzScMEgG7OdQWpPRFop0E2WWM3xgCOBbrzk"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "8FiBTqwg-caAtEyXL30xOhSmO4DojAsn2aF9rvs6yUNsiZoZN7ZHLisPWFQrn0tgUqqG2JvVyIJifkhzF4QUBg"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:06:00Z",
+      "message": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:nzONi62_jzScMEgG7OdQWpPRFop0E2WWM3xgCOBbrzk",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "DN0q1fuNCy7P9ve209Dn-vQSGhl5Wx8D78ebn0W1dPik0SxDwT1c1a_Ra4rDMjNtpBt1lC_HLB0nz2zSu1bsBA"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:07:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-6",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read"
+            ]
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "6YyfSOxGl0VTfuq2htihImL_cOON2OfuZjQQhhF_zKLS7HNLDaBO0vnS_IYbITCn-6i0Uqe2lTHLop_tprCyAw"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:08:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "u-7",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read"
+            ]
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "2MYfzvWQyfNgB2QS6SvZZT1ycE5lNC7HrYMO4htkXz58uFsC3B7BB3GnBMpFkhWsecgCcY5sq0PRgVlCvIcMBA"
+        }
+      }
+    },
+    {
+      "remove": "R"
+    },
+    {
+      "now": "2026-06-01T00:10:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-9",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read"
+            ]
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "xOYUvpihhDnfHFK936yo2wzLOeb6gvqkWo2VvTqZCilcgHDRhAcoepAa06IKVTqyJmTElBfphFrlnqSBMousDg"
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "4": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:NVmH-29uLm0G9j8W6PfcZer7Ev1r9QY6C8u_gC5h0pM"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "HHy_NqGjBuXk8Mq92HWqry_5LRO93CdouZUcHGYkYHvwoLyZP5_pN4Fqcpu0nbTZiR-e-75EmeLs9mtn_CtuCQ"
+        }
+      },
+      "5": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:NVmH-29uLm0G9j8W6PfcZer7Ev1r9QY6C8u_gC5h0pM",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "2zsNbEIDCctjZUvKMjv4eHPsZpRozoIfhKk7DCmuROTxKhefY7nOfXFA8JfkcbsWDEC4XFjXpTZy7aW8XUzvBg"
+        }
+      }
+    },
+    {
+      "4": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:pRYXnjNz7AcB0ZUPn4cUslLC8P_8GkOoT8WbVheP5QI"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "0Cr4onTraHLSncjOUCom2BgqTO1fAkW3tLIcKETziwFAAo8SKhyTnleQB-WBjH_KIqoLJ0H1meFcOXFHZLPpAQ"
+        }
+      },
+      "5": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:pRYXnjNz7AcB0ZUPn4cUslLC8P_8GkOoT8WbVheP5QI",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "sdGxElAXOZjpEhW1FyhYsVqV7jyUxyjUddYTI3EYDeZNlftyXJPQRMC1WzuSrNVBXLzToIMpXGv44mXBahgHBg"
+        }
+      }
+    },
+    {
+      "4": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:IWGPAGsrm3U3lA69qOB33PGhrRxRl_kGAwgaSHT1LIQ"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "UtuHvo8VBD3sIfHdqsdpb2FyqRc6K2Amy4YVvej8VPWofkYRx2gevBin8qK11cvyQpu-cSizDYsHDX6eNrJJBg"
+        }
+      },
+      "5": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:IWGPAGsrm3U3lA69qOB33PGhrRxRl_kGAwgaSHT1LIQ",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "wqsm2gKXS2rBRASRO7iqdqa6F3q_3c_TZVx1L5JjCEsizvgRt59FOyjkHSRqWo97QbEDDWo2ZQnKpqUtTK8RAg"
+        }
+      }
+    },
+    {
+      "4": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:31qXAd3Qp0Rn-G386mLo5Lm_e1rRn2FVwkPuu9NGVIs"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "qj_LR-S2_AR11NfTfU_CA_2mpAwZD9LNDEsrqrg7S6Y5v0NX7QY3stYhKIN95EMrw-HKQ2_-MHv6xJqYC4xTBg"
+        }
+      },
+      "5": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:31qXAd3Qp0Rn-G386mLo5Lm_e1rRn2FVwkPuu9NGVIs",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "3gPbfgcmp5Blks7RYJxbBjLm8IbYrsY1kvnPipw580uZI6zeZ8BYOk84oH9SjRHshKz_MTWXWOq8GULM2eNiAQ"
+        }
+      }
+    },
+    {
+      "4": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:J0PLGFTBD6ljDQZ7CVUzhQFZKvobNL-e6X2xvDtJVYI"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "7Tmqjcyv5A01h9NWNUTyBetH42KZXMxWoaFNJuZPs1r8jcY5lenYHfOlwnBLFGpuBi3_mSp7lWjMsTS6LONrCQ"
+        }
+      },
+      "5": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:J0PLGFTBD6ljDQZ7CVUzhQFZKvobNL-e6X2xvDtJVYI",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "6m-lD1VgsQ3vOedKPta6xapWH8HIqQoW6lyrOForyvHq4UV5LPUwCQoBqo4TdFwwYLISZlZ5f_rvCZNgyYLuCw"
+        }
+      }
+    },
+    {
+      "4": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:UhwaO84LuMyD1Wle1BcufmzDyCrtx5-JrfQ-jO_JbPA"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "sloNSge7YcJFIItADKU-BIBUu97VE0ileVQbTh0MNnv_JA2VKmvpWXL4qdy1cZF9uS3MoBoH8rfo7mE80qG3CA"
+        }
+      },
+      "5": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:UhwaO84LuMyD1Wle1BcufmzDyCrtx5-JrfQ-jO_JbPA",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "EXV2au5RT4HZleSBFQqGTOEwLtQxlH_PCWvUOxcipCqAePaorgQgjdyIn-NmddJVLlvkDdkqzV9fp0GTQH_AAw"
+        }
+      }
+    },
+    {
+      "4": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:KNcJeswgM6hH66IcTT5IHf4DLpLquFVQ5aSV4AvQ9hg"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "wr9H9ZMy78g8q2cZj3VcmzA-yHEGdZb51x-LT0E-7LoneMu81TgLPzLlrqHLpkB28mX5iqFyVzKMFaztmDldCg"
+        }
+      },
+      "5": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:KNcJeswgM6hH66IcTT5IHf4DLpLquFVQ5aSV4AvQ9hg",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "IG8ECFUB4rsoGIDFPy0ZiaQUvXpeqyoY7BiwCy8dQVTVgGDG5DWSl-dD-SPLs3K8WJ8_Vv_M1IBBO-MB1qnsBA"
+        }
+      }
+    },
+    {
+      "4": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:kZJ8Mxld2FDdX_2QfkI9EJmGaffuwQAyVcPdEJRzuiw"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "jewgcIuXrxxGnBPfOkXwZFJ4fpNxtqpY4QoIHpCcbDdAnMgO2exFYyM2iJOP6SOLAiaMVcEEEaCfEILadjNmDg"
+        }
+      },
+      "5": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:kZJ8Mxld2FDdX_2QfkI9EJmGaffuwQAyVcPdEJRzuiw",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "08ix1oLWIbRjkwzrfwMV-E-NqydtW-y1wPg9bwVs7Glp-BzlMN4EizWUwtue2I6adkdxSSP5jfWdtzLBVH0cDA"
+        }
+      }
+    },
+    {
+      "4": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:vQpBvb_L_QRls6-_hUgfRIUjSKRPfSfwZThE4fAhVeI"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "-ir4VoglV-EbMY7vhcgqtNcbkGEWu51dO-ign95mb6is-U3lzrOO7LODOfwhJjQwx2XDMzES5SGX8SxBdy1YAg"
+        }
+      },
+      "5": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:vQpBvb_L_QRls6-_hUgfRIUjSKRPfSfwZThE4fAhVeI",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "U8vHk1lrkhp0CQJ9CfVlT5LJ6_fPFoX217ydEAM4afvjVzyzxbIkwtbohoycHq0_-nnlA__DSFnnoR65GVgMDw"
+        }
+      }
+    },
+    {
+      "4": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:mtiK0jk4AhIa9XbW3oaLddOb_-ksfDSSaC2EzeASPco"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "HM_qUSmuWJWRkTxctEp75YuhRurDZlkC2bl2gV8y1BQ2JIyEF0peEqyZSWdGZ1jJFarITAYn11cWqQYZBBq7CQ"
+        }
+      },
+      "5": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:mtiK0jk4AhIa9XbW3oaLddOb_-ksfDSSaC2EzeASPco",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "33KADc2KW2fnRph2m2epLTPWmQc1jLiWAe1xXD7Fu0QXW64vVraicKwS-ANsuS7KFZVqmAddpf1-Cb8nYr9ABQ"
+        }
+      }
+    },
+    {
+      "4": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:rwFl536enPhC5k2rYMzYxIpyQ_Wiz-XbI462_InYCbw"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "DFDoSgnSNJPoUPI3SPIDc_DTqCuey_KqZ1-vEtmiIIMEL5dloRZUhCodObmMNlXi7xy3K3DrHW7BgZS0I-IhBw"
+        }
+      },
+      "5": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:rwFl536enPhC5k2rYMzYxIpyQ_Wiz-XbI462_InYCbw",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "i6URWStqP-UUjPOOEZudkgazhDNyCr_BakgX8aAdSS5uKXOJguO8tcfDT7RMagavYOw4uicctMpi92EalU6ZCA"
+        }
+      }
+    },
+    {
+      "4": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:RDw8RWtFs3Cf8dr7dR0cQ5keLCW92mV2_gxTFDcdhAE"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "CVaNyKcqHl-w3RvfGksBjcmB-tzs2v6-20U7hhA4nBXrqBCBMFQnmYPK0LV8TAmMkdv_opiDiLnZyiWLZ7xGBg"
+        }
+      },
+      "5": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:RDw8RWtFs3Cf8dr7dR0cQ5keLCW92mV2_gxTFDcdhAE",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "SA5pGuyfXX8lbX_hCOZ8SFd8BFA4TvQJAHCSN1wTaMEoXNuCcrvtdpb8N8gcxUGLgbfEBN2qeVHkfbvI-l5SDw"
+        }
+      }
+    },
+    {
+      "4": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:XBJiaV7RyQUHXfp452PWnolivMD0x-KduJwq6V7vY8Y"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "lJAr0u7Kt5D8HavRIoIZ7vrJdRcvVK2weugDaE60gp5P8S9E8KvBNB_223_jvAXrhWh0KaqSpY4ECOurRaElCg"
+        }
+      },
+      "5": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:XBJiaV7RyQUHXfp452PWnolivMD0x-KduJwq6V7vY8Y",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "y5IcGeHOoMSEVyLWSBh9qF7emn55yEhj9l4TyXKosHd2gsWY08jniNp3xJ7RZypmj8x2Bt-Y2gfqBzzT0Y6oBw"
+        }
+      }
+    },
+    {
+      "4": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:Tgy7fb5imzOiccZWzop6x9Ac1gtPvlBnfxVHc5pFBVk"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "GBqiBYJgxSDIgFwgFeV9exGZeYW3yk-IrDkiqvo76vKBNylVoxL6vf56KQURy77crTqDQaU-7b3KB67E5zQ4Bw"
+        }
+      },
+      "5": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:Tgy7fb5imzOiccZWzop6x9Ac1gtPvlBnfxVHc5pFBVk",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "s9f52aYS6zK6Z1VS8LiZzX9PscQ4h-v6NZMbFNf6Fa8vpwLV89MAliEtObFLDhSRQohsZamDz9T_1OkN2gxLCg"
+        }
+      }
+    },
+    {
+      "4": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:wOIIob5rhN_as03B3NV6RHNvssLKGkLOA_Ni4Eui6Nk"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "14-BQL6QuiVeyOE6Jk-za-kTGdL9hR9UgqDX_Zy5Jz_e0jwUdddXHoIqCJTLzXN_W10xP6gtVPPPEnM0fIQcBg"
+        }
+      },
+      "5": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:wOIIob5rhN_as03B3NV6RHNvssLKGkLOA_Ni4Eui6Nk",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "sZDbIemGt74T51YT1Ye0E79SXzjiTdyDNgNm3c8EPq-Qru-B3gBN61ePrHtAxQ2hcojyIurn8OTdcfEOqLkMBQ"
+        }
+      }
+    },
+    {
+      "4": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:2gJSIWs9GMlu_tGKdyIvexGyHziQm79BJu0C91Kq9eE"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "hFXLDmaRzW1R76JJzqt6SvUpQrr1UJCoV9jn44QnX0hre969NRntJrsv5J-BjNmS206AsY-K-NF1MyaGCeOaBg"
+        }
+      },
+      "5": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:2gJSIWs9GMlu_tGKdyIvexGyHziQm79BJu0C91Kq9eE",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "l8F7_axgGTVfdLGGXBzsvhrHwmMPnluDNxTvv8XV-YDk8du_zZsoHr4_5FAQNEVEPHUAHxMxSOvNAhgMMlDSDQ"
+        }
+      }
+    },
+    {
+      "4": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:TA0Bh5l5bivm33I8Tx1CAgbhkKWALXFMZau1sXuWv9M"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "03JKd08kh9s0TcOxweXkxJxazUYT8g8QaSr0iKDE72fZoR3qbels50m6fEW-Gg5oCHdqjWF50zOr0W2jQdyFAg"
+        }
+      },
+      "5": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:TA0Bh5l5bivm33I8Tx1CAgbhkKWALXFMZau1sXuWv9M",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "NPbLl1AnYiWcY3u-ta4wCvnkTl4WTK8WDy6W4Yg3kHmcZ81gNyAnt9cW0Y5VbTpo4fGvSmdUDdIuxoz3-0DaCg"
+        }
+      }
+    },
+    {
+      "4": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:z10UbL5YaZw2tmOKyNh0-r42yBN3HbEI_bn4sgmcKxs"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "HtPqZvQUPTzDR1BwXBpnrelP6CupBaatYKfaWEULOlT716vNPfDk2gy12p3V9YdFShVHvV2j1eNeqKHL4j0OBw"
+        }
+      },
+      "5": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:z10UbL5YaZw2tmOKyNh0-r42yBN3HbEI_bn4sgmcKxs",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "fK-DY8kuqz0Sn3GcXvU-X3St5Lg1TLxOjFwn9oGDVeuDsy28duAXdQxT5l0rEJlOBbgOv5OmEuJgfRzWOjeKDQ"
+        }
+      }
+    },
+    {
+      "4": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:mDYg7ORdreuDzqNBIdxsYBgRuI_d5lSz2evINOHqbjs"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "Jp4jhJ7ygsYu-axX_GQpwtjMG8vrBlb84UfemED_EjP1TiQx00EyExrBS5g4hbwdJqempkzwUURaNSFX9yoQDw"
+        }
+      },
+      "5": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:mDYg7ORdreuDzqNBIdxsYBgRuI_d5lSz2evINOHqbjs",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "y8BVCfe8FlIkBP9kU3BZFZ8w-InX3o7nNoGOYEQOCU2AKR-ufKlfAS1DLKC6n_ncM2m_LamXib7gNkQxrGYRBw"
+        }
+      }
+    },
+    {
+      "4": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r2-4",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:Z2NJOGoNz-M2QbrRWzNnCgfQSyj1yLghyVHolIktbBw"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "viG1M0EGf5PEz9lCL9BEiJefDCrjUx56xIN999_YEhV4ygZT-ZZRT2Cct6NqGau2V8iWexF6Ehqol8zuzZTYDA"
+        }
+      },
+      "5": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:Z2NJOGoNz-M2QbrRWzNnCgfQSyj1yLghyVHolIktbBw",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "2ZwodAG4U7MpVSalu6klOQ",
+        "content": {
+          "substance": "none known"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "LBbHssi2IU6ZTwhTsmqF29XgscRtO-fviFSOL7cL69HwSskZrM8_JpfoN22QdqVd7KYZD4LNs14W7K3TLLDlAQ"
+        }
+      }
+    }
+  ]
+}

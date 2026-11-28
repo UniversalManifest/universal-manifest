@@ -1,0 +1,52 @@
+{
+  "@context": "https://universalmanifest.net/ns/v0.6",
+  "@id": "urn:uuid:7d3c0b52-6a1e-4f0c-9b8d-0000000042c2",
+  "@type": "um:Manifest",
+  "manifestVersion": "0.6",
+  "subject": "did:example:alice-v05",
+  "issuedAt": "2026-06-01T00:00:00.000Z",
+  "expiresAt": "2030-06-01T00:00:00.000Z",
+  "devices": [
+    {
+      "@type": "um:Device",
+      "@id": "urn:uuid:7d3c0b52-6a1e-4f0c-9b8d-0000000042d1",
+      "localProvenance": {
+        "attestedBy": "holder-device",
+        "keyProtection": "hardware-non-exportable",
+        "remoteAttestation": "unavailable"
+      }
+    }
+  ],
+  "facets": [
+    {
+      "@id": "urn:um:facet:profile-card",
+      "@type": "um:Facet",
+      "name": "profileCard",
+      "entity": {
+        "@type": "um:Entity",
+        "name": "Profile card"
+      }
+    }
+  ],
+  "consents": [
+    {
+      "@id": "urn:um:consent:profile-card-read",
+      "@type": "um:Consent",
+      "facetRef": "urn:um:facet:profile-card",
+      "scope": [
+        "read"
+      ],
+      "purpose": "Show the profile card",
+      "grantedAt": "2026-06-01T00:00:00.000Z",
+      "expiresAt": "2030-06-01T00:00:00.000Z"
+    }
+  ],
+  "signature": {
+    "algorithm": "Ed25519",
+    "canonicalization": "JCS-RFC8785",
+    "keyRef": "did:example:alice-v05#keys-1",
+    "created": "2026-06-01T00:00:00.000Z",
+    "publicKeySpkiB64": "MCowBQYDK2VwAyEAvWsBD/ov/5zQwtkxvssqOFz/Ejca8C0NfnAJ9z0iBZY=",
+    "value": "HGZ1wO93GhK6DcsJbwpLckVkiVQTtiAovnXd_L0mE8mWPmQA50NqXao3RI-JLzmqusgzH0GBl4R3UxzEcmMGCA"
+  }
+}

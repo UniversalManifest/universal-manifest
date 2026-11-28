@@ -1,0 +1,89 @@
+{
+  "holder": {
+    "subject": "did:example:holder-v06",
+    "lifetimeSeconds": 3600,
+    "notProvided": "partial",
+    "labelTable": {
+      "allergies": "Allergies",
+      "visit-notes": "Visit notes",
+      "reader-notes": "Reader notes",
+      "memory": "Agent memory"
+    },
+    "parties": {
+      "R": {
+        "read": [
+          "allergies",
+          "visit-notes",
+          "reader-notes",
+          "memory"
+        ],
+        "write": [
+          "allergies"
+        ],
+        "create": [
+          "memory"
+        ]
+      },
+      "T": {
+        "read": [
+          "visit-notes"
+        ],
+        "write": [],
+        "create": []
+      }
+    }
+  },
+  "worlds": [
+    {
+      "name": "held",
+      "container": [
+        {
+          "kind": "allergies",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Allergies",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Allergies",
+              "substance": "canary-allergy-penicillin"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "unavailable",
+      "container": []
+    }
+  ],
+  "steps": [
+    {
+      "pair": {
+        "recordFile": "records/pairing-recipient-rotated-resolver.json",
+        "localName": "R",
+        "digest": "zXwNqIhA_IsgeeSRpZ9bjl6V4ouiQIQA_npvwiaroXI"
+      }
+    },
+    {
+      "now": "2026-06-01T00:02:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read"
+            ]
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "N2Nc5y7wT6jMl263YzQifsgznmI6qHXP4DmOAbZXrFrkwyBam8BeMWHaYKSA-QodIOT5rVTR4VZpl7orZqifDQ"
+        }
+      }
+    }
+  ]
+}

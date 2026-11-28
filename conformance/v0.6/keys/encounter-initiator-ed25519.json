@@ -1,0 +1,7 @@
+{
+  "warning": "PUBLIC TEST MATERIAL NEVER FOR REAL DATA",
+  "description": "Draft v0.6 protected-encounter author key for the initiator (Base Section 3.3.1, CONFORMANCE item 4): the key the bilateral session authenticated for the initiator. The adapter signs the initiator's receipt with it. The 32-byte Ed25519 seed is published so any adapter can sign and verify. NEVER FOR REAL DATA.",
+  "algorithm": "Ed25519",
+  "ed25519SeedHex": "399d5ff575bd7bc2e39d520ea8f1c3233785fb536430773e98336b34f70d926e",
+  "publicKeySpkiB64": "MCowBQYDK2VwAyEAYDWt/aUrZUWC7ZdegK8hN0Y99mrk4mnteDXB/8YovHE="
+}

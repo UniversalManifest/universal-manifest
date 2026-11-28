@@ -1,0 +1,793 @@
+{
+  "record": {
+    "id": "um:method:holder-bound-bbs",
+    "version": "1",
+    "parametersDigest": "FMDqrUfqqCTpfr7HIdbG0eoTlSGxVJ0HfkRPx3flY7E",
+    "byteDefinition": {
+      "id": "um:bytes:holder-bound-bbs",
+      "version": "1"
+    },
+    "phase": "frame-bound",
+    "roleMayBeNull": false,
+    "statementSchemaDigest": "G9P4k-NRtY-7sj1zbBpCvW594ZkeKETXIj7ZvPchZwI",
+    "expansionSpecDigest": "NlMlJ3MnTk6xAzRKQlvWlbfnJEYOEzKzKVeAARqP2tM"
+  },
+  "expected": {
+    "parametersDigest": "FMDqrUfqqCTpfr7HIdbG0eoTlSGxVJ0HfkRPx3flY7E",
+    "statementSchemaDigest": "G9P4k-NRtY-7sj1zbBpCvW594ZkeKETXIj7ZvPchZwI",
+    "expansionSpecDigest": "NlMlJ3MnTk6xAzRKQlvWlbfnJEYOEzKzKVeAARqP2tM"
+  },
+  "descriptor": {
+    "ref": "evidence:holder-proof",
+    "evidenceKind": "holder",
+    "role": "holder",
+    "method": "um:method:holder-bound-bbs",
+    "version": "1",
+    "parametersDigest": "FMDqrUfqqCTpfr7HIdbG0eoTlSGxVJ0HfkRPx3flY7E",
+    "byteDefinition": {
+      "id": "um:bytes:holder-bound-bbs",
+      "version": "1"
+    },
+    "phase": "frame-bound",
+    "statementTemplateDigest": "gV8CD3xjdHgtJW9_BrL2K-FnRNnoyrWG-nGLtuKfDBU",
+    "bindsTo": "current-target-frame"
+  },
+  "carriage": {
+    "ref": "evidence:holder-proof",
+    "statementOrTemplateBytes": "eyJhdWRpZW5jZSI6Im11c2V1bSIsImNoYWxsZW5nZSI6Ilg0elp2UVpTNGtsOGVyaUdMaG94dnciLCJjcmVhdGVkIjp7ImNvZGVjSWQiOiJmaXh0dXJlLXJmYzMzMzkiLCJjb2RlY1ZlcnNpb24iOiIxIiwidmFsdWUiOiIyMDI2LTEwLTI4VDIzOjAxOjAwLjAwMFoifSwiY3VycmVudEZyYW1lIjp7ImlucHV0IjoiZnJhbWVCeXRlcyIsInN5bWJvbCI6ImN1cnJlbnQtdGFyZ2V0LWZyYW1lIn0sImN1cnJlbnRuZXNzUG9saWN5RGlnZXN0IjoiVEpOV2hLRFNfMlZJQmlOX1lzS0x6dFc0OTB5M29Qc2d1WkwxUWJHZ2VhWSIsImRlZmluaXRpb24iOiJ1bTpzdGF0ZW1lbnQtdGVtcGxhdGU6aG9sZGVyLWJvdW5kLWJicyIsImV2aWRlbmNlUmVmIjoiZXZpZGVuY2U6aG9sZGVyLXByb29mIiwicGFyYW1ldGVyc0RpZ2VzdCI6IkZNRHFyVWZxcUNUcGZyN0hJZGJHMGVvVGxTR3hWSjBIZmtSUHgzZmxZN0UiLCJwcmVGcmFtZUV2aWRlbmNlUmVmcyI6WyJldmlkZW5jZTpmaXh0dXJlLWEiXSwicmVsaWFuY2VQb2xpY3kiOnsiZGlnZXN0IjoieXNNekk0cHp4MS1oZUhzSVNNVzNuV0R3ZEhEcHhBcnJNbzROMjVQXzZDVSIsInJlZiI6InBvbGljeTpmaXh0dXJlIiwidmVyc2lvbiI6IjEifSwicmV2aXNpb24iOjEsInJvbGVzIjpbeyJhY3RvclJlZiI6InZpc2l0b3IiLCJiaW5kaW5nRGlnZXN0IjoiQTBEblZsa1ZYQ2dULWFGWXpmTFRTTk5vTUxxYWRad3hmMldfbkUtSEVUQSIsImtleVJlZiI6ImtleTp2aXNpdG9yIiwicm9sZSI6ImhvbGRlciJ9LHsiYWN0b3JSZWYiOiJpc3N1ZXIiLCJiaW5kaW5nRGlnZXN0IjoiRmJMMm5XaV8xUzVGWHVmTmQtemFHOEtTRzJINE11OVRUN3ZxbEtHaDB2dyIsImtleVJlZiI6ImtleTppc3N1ZXIiLCJyb2xlIjoiaXNzdWVyIn0seyJhY3RvclJlZiI6InZpc2l0b3IiLCJiaW5kaW5nRGlnZXN0IjoiZW5MUkNwT3V5WWVUaHFaX1U4bDR4UTNoRXlTU193bmVyczdBWTFPZS1SQSIsImtleVJlZiI6ImtleTp2aXNpdG9yIiwicm9sZSI6InN1YmplY3QifV19",
+    "parametersBytes": "eyJhcGlJZCI6IkJCU19CTFMxMjM4MUcxX1hNRDpTSEEtMjU2X1NTV1VfUk9fQkxJTkRfSDJHX0hNMlNfIiwiYnl0ZURlZmluaXRpb24iOnsiaWQiOiJ1bTpieXRlczpob2xkZXItYm91bmQtYmJzIiwidmVyc2lvbiI6IjEifSwiY2Fub25pY2FsaXphdGlvbiI6eyJhbGdvcml0aG0iOiJSREZDLTEuMCIsImNvbnRleHRzIjoibG9jYWwgbG9hZGVyIG9ubHk7IG5vIG5ldHdvcmsiLCJkYXRhSW50ZWdyaXR5IjoiV0QtdmMtZGF0YS1pbnRlZ3JpdHktMS4xLTIwMjYwOTMwIHNlY3Rpb25zIDQuNCBhbmQgNC43LCB1bmRlciB0aGUgY29ycmVjdGlvbnMgb2YgRVhULVQyIFQyLjEuNDsgdGhlIFczQyBjcnlwdG9zdWl0ZSBkcmFmdCBjaXRlcyAyMDI2MDQxNiIsImhhc2giOiJTSEEtMjU2IiwibGFiZWxNYXAiOiJjb21wcmVzc2VkIGludGVnZXIgbWFwLCBjMTRuTiB0byBiTiwgYXNjZW5kaW5nIGtleXMiLCJvcmRlciI6InVuaWNvZGUtY29kZS1wb2ludCIsInJlZnVzZWRDaGFyYWN0ZXJzIjpbIlUrRkZGRSIsIlUrRkZGRiIsImxvbmUtc3Vycm9nYXRlIl0sInJlamVjdFVSRE5BMjAxNSI6dHJ1ZX0sImNpcGhlcnN1aXRlIjoiQkJTX0JMUzEyMzgxRzFfWE1EOlNIQS0yNTZfU1NXVV9ST18iLCJjbGFpbVByb2ZpbGUiOnsiZGlnZXN0IjoiY3VxQk1JNFFDWGNmYXBqQ0ExWG9ybTd0NGpwVDFDX0NudEtLSDNVaXRPQSIsInJlZiI6InVtOnByb2ZpbGU6Y2xhaW06YWdlLW92ZXItMTgiLCJ2ZXJzaW9uIjoiMC4xIn0sImNvZGVjIjp7ImJhc2UiOnsibWVtYmVycyI6WyJiYnNTaWduYXR1cmUiLCJiYnNIZWFkZXIiLCJwdWJsaWNLZXkiLCJobWFjS2V5IiwibWFuZGF0b3J5UG9pbnRlcnMiXSwicHJlZml4IjoiZDk1ZDA0In0sImNhcnJpYWdlIjp7ImV2aWRlbmNlQnl0ZXMiOiJVVEY4KEpDUyhyZXZlYWxlZCBkb2N1bWVudCB3aXRoIHByb29mKSkiLCJwYXJhbWV0ZXJzQnl0ZXMiOiJwYXJhbWV0ZXIgSkNTIGJ5dGVzIiwic3RhdGVtZW50T3JUZW1wbGF0ZUJ5dGVzIjoidGVtcGxhdGVCeXRlcyJ9LCJjYm9yIjoiZGVmaW5pdGUgbGVuZ3Rocywgc2hvcnRlc3QgaW50ZWdlcnMsIHVuc2lnbmVkIGludGVnZXIgbWFwIGtleXMsIG5vIHRhZ3MsIG5vIGZsb2F0cywgbm8gZHVwbGljYXRlIGtleXMsIG5vIHRyYWlsaW5nIGJ5dGVzLCByZS1lbmNvZGluZyBtdXN0IG1hdGNoIiwiZGVyaXZlZCI6eyJtZW1iZXJzIjpbImJic1Byb29mIiwiY29tcHJlc3NlZExhYmVsTWFwIiwibWFuZGF0b3J5SW5kZXhlcyIsInNlbGVjdGl2ZUluZGV4ZXMiLCJwcmVzZW50YXRpb25IZWFkZXIiLCJsZW5ndGhCQlNNZXNzYWdlcyJdLCJwcmVmaXgiOiJkOTVkMDUifSwiZW52ZWxvcGUiOiJtdWx0aWJhc2UgdSwgY2Fub25pY2FsIHVucGFkZGVkIGJhc2U2NHVybCJ9LCJjcnlwdG9zdWl0ZSI6ImJicy0yMDIzIiwiY3VycmVudG5lc3NJbnB1dHNEaWdlc3QiOm51bGwsImRlZmluaXRpb24iOiJ1bTpwYXJhbWV0ZXJzOmhvbGRlci1ib3VuZC1iYnMiLCJkb2N1bWVudFJ1bGVzIjp7ImNvbnRleHRzIjpbImh0dHBzOi8vd3d3LnczLm9yZy8yMDE4L2NyZWRlbnRpYWxzL3YxIiwiaHR0cHM6Ly93M2lkLm9yZy9zZWN1cml0eS9kYXRhLWludGVncml0eS92MiIsImh0dHBzOi8vdzNpZC5vcmcvdmRsL3YxIiwiaHR0cHM6Ly93M2lkLm9yZy92ZGwvYWFtdmEvdjEiXSwiZm9ybSI6IndpdGhvdXQgaXRzIHByb29mLCB0aGUgZG9jdW1lbnQgZXF1YWxzIHRoZSBjb21wYWN0aW9uIG9mIGl0cyBvd24gZXhwYW5zaW9uIHVuZGVyIHRoZSBwaW5uZWQgY29udGV4dHM7IG5vIGJsYW5rLW5vZGUgaWQiLCJrZXl3b3JkcyI6Im5vIEpTT04tTEQga2V5d29yZCBvdGhlciB0aGFuIHRoZSB0b3AtbGV2ZWwgQGNvbnRleHQiLCJwcm9vZk9wdGlvbnMiOlsidHlwZSIsImNyeXB0b3N1aXRlIiwiY3JlYXRlZCIsInZlcmlmaWNhdGlvbk1ldGhvZCIsInByb29mUHVycG9zZSIsInByb29mVmFsdWUiXX0sImZlYXR1cmUiOiJhbm9ueW1vdXNfaG9sZGVyX2JpbmRpbmciLCJmcmFtZUtpbmRzIjpbInJlcXVlc3QiLCJwcmVzZW50YXRpb24iXSwiaGlkZGVuTWVzc2FnZUxheW91dCI6Imlzc3VlciAwLi5MLTE7IHByb3ZlciBibGluZCBMOyBoaWRkZW4gaG9sZGVyIG1lc3NhZ2UgTCsxIiwibGltaXRzIjp7ImNvbW1pdHRlZE1lc3NhZ2VzIjoxLCJpc3N1YW5jZUhlYWRlckJ5dGVzIjo2NCwibWF4RXZpZGVuY2VCeXRlcyI6NTAwMDAsIm1heElzc3Vlck1lc3NhZ2VzIjozMCwibWF4TGFiZWxFbnRyaWVzIjoyNTYsIm1heE1lc3NhZ2VCeXRlcyI6MTAyNCwibWF4UGFyYW1ldGVyQnl0ZXMiOjE2Mzg0LCJtYXhQcmVGcmFtZVJlZnMiOjY0LCJtYXhQcmVzZW50YXRpb25IZWFkZXJCeXRlcyI6NDA5NiwibWF4UHJvb2ZCeXRlcyI6MTI5NiwibWF4UHJvb2ZWYWx1ZUNoYXJzIjo4MTkyLCJtYXhUZW1wbGF0ZUJ5dGVzIjozNTg0fSwibWV0aG9kIjoidW06bWV0aG9kOmhvbGRlci1ib3VuZC1iYnMiLCJwcmVzZW50YXRpb25SdWxlIjoic2VudCBieSB0aGUgaG9sZGVyOyBzdWJqZWN0IG1vZGUgcHJvb2YtYm91bmQ7IG1lY2hhbmlzbSBtYXJrZXIgdW06bWV0aG9kOmhvbGRlci1ib3VuZC1iYnMiLCJwcm9vZkxlbmd0aCI6IjI3MiArIDMyKihMICsgTSArIDEgLSBSKSwgd2l0aCBNID0gMSIsInByb29mT3B0aW9ucyI6eyJjcnlwdG9zdWl0ZSI6ImJicy0yMDIzIiwiaXNzdWVyS2V5IjoiZGlkOmtleSBtdWx0aWNvZGVjIDB4ZWIwMSwgOTYtYnl0ZSBjb21wcmVzc2VkIEJMUzEyLTM4MSBHMiIsInByb29mUHVycG9zZSI6ImFzc2VydGlvbk1ldGhvZCIsInR5cGUiOiJEYXRhSW50ZWdyaXR5UHJvb2YifSwicmFuZG9tbmVzcyI6IkEgZnJlc2ggcXVhbGlmaWVkIHJhbmRvbSBzb3VyY2UgZm9yIGV2ZXJ5IHByb29mOyBzZWVkcyBleGlzdCBvbmx5IGluIHRoZSBzZXBhcmF0ZSB0ZXN0IHZlY3RvcnMiLCJyZXZpc2lvbiI6MSwic291cmNlQmluZGluZyI6eyJiYnNEcmFmdFRyYW5zY3JpcHQiOiJkcmFmdC1pcnRmLWNmcmctYmJzLXNpZ25hdHVyZXMtMDkgb3JkZXJpbmcgYXMgZXhlY3V0ZWQiLCJmb3JtIjoicGlubmVkLWltcGxlbWVudGF0aW9uLXByb2ZpbGUiLCJub3RFcXVpdmFsZW50VG8iOlsiZHJhZnQtaXJ0Zi1jZnJnLWJicy1zaWduYXR1cmVzLTA1IiwicHJpbnRlZCBkcmFmdC1pcnRmLWNmcmctYmJzLWJsaW5kLXNpZ25hdHVyZXMtMDIgaXNzdWFuY2UiXSwicHVibGljU291cmNlcyI6eyJiYnNJbXBsZW1lbnRhdGlvbiI6eyJjb21taXQiOiIyNjEwYTA1MjY2N2NmNTNmZmEzZTgzMzUxNzkxMzgyZjI5YzhjODRlIiwiZmlsZXMiOnsibGliL0JCUy5qcyI6ImM1ZjhiODdlMWRhOTA2Nzk2NjhjM2IxYzVmOGY5ZDlmMTFkMTcwMzkyN2M2ZTQ1YzMzNDM4YzYzNDhlNTMxNjgiLCJsaWIvQmxpbmRCQlMuanMiOiIwYzY2NzQ0NWE2NTYzNWVhYjIyNTNkNDViMzJjMjlhY2U0ZDJkNGI2NTA1NGIzYzFkZmM2ZDVkNjk1YjNhZDQyIiwicGFja2FnZS1sb2NrLmpzb24iOiJiNGU2MTk4NWJlOTZjYzY2Mjc5NjQ2ODFlMjZiZTdlZDE5MjA0YjZhNDM4MjI4ODM4YTNmMTA1ZWRhNTNkODVmIn0sInJlcG9zaXRvcnkiOiJodHRwczovL2dpdGh1Yi5jb20vV2luZDRHcmVnL2dyb3R0by1iYnMtc2lnbmF0dXJlcyJ9LCJiZWhhdmlvckRlZmluZWRCeVRleHQiOiJFWFQtRVggRVguOSBhbmQgRVhULVQyIFQyLjEuNCBkZWZpbmUgdGhlIGd1YXJkcywgbGFiZWwtbWFwIGhhbmRsaW5nLCBmcmFtZSBjaGVja3MgYW5kIGRvY3VtZW50IGxvYWRpbmc7IG5vIHByaXZhdGUgaW1wbGVtZW50YXRpb24gaGFzaCBpcyBwYXJ0IG9mIHRoaXMgaWRlbnRpdHkiLCJjYW5vbmljYWxpemF0aW9uUGFja2FnZXMiOlt7ImludGVncml0eSI6InNoYTUxMi1samJvcGN4THRzMkFMZzZjZTFFRzNBaklsWE9DNzdFSG1rcXZnaHR5WkJObDNYd09adWVCUUptVERENlh2UlFxOTMwbjZrZkN0dnQ0SlVXT3JnNUNyUT09IiwibmFtZSI6IkBkaWdpdGFsYmF6YWFyL2RpLXNkLXByaW1pdGl2ZXMiLCJ2ZXJzaW9uIjoiMy4zLjAifSx7ImludGVncml0eSI6InNoYTUxMi1PRGhDR21FbFVQbVIzSVIrS1ptQk5rUkFGeWpKMDFyeHZrMkUrL3FRMmgyRUdQSkg1azZiejNOMjR5bXBHYzUraTRZQ0drL2lwSXBta3djMCtpU21SZz09IiwibmFtZSI6IkBkaWdpdGFsYmF6YWFyL2h0dHAtY2xpZW50IiwidmVyc2lvbiI6IjQuNC4wIn0seyJpbnRlZ3JpdHkiOiJzaGE1MTItaXIxVVByM2Rrd2V4VTdGZFY4cUJCYk5EUlVoTW1JZWtZTUZaZmkrQy9zTE5uUkVTS1BsMjNuQjliMnBsdHFmT1FObkd6c0RkSWQ5MEFFdEc1dEN4NEE9PSIsIm5hbWUiOiJiYXNlNjR1cmwiLCJ2ZXJzaW9uIjoiMy4wLjEifSx7ImludGVncml0eSI6InNoYTUxMi02SHBnN0VCZjN0MTQ4QzMrZk16amYrQ0huQURWRGFmV3psSlVYQXFxcWJtNE1LTlhic29QZE9rV2VSVGpObGtZRzdUcHlqSXBSTzFHazBTbnNGRDFydz09IiwibmFtZSI6ImJhc2U2NHVybC11bml2ZXJzYWwiLCJ2ZXJzaW9uIjoiMi4wLjAifSx7ImludGVncml0eSI6InNoYTUxMi1GNzA1TzN4cnNVdGd0OThqN2xlZXROaFRXUGUrNVM3MnJsTDVPNGpBMXBLcUJWUS9kVDFPMUQ2UEZ4bVNYdmMwU1VPaW5XUzU3REt4MEkzQ0hyWEpIUT09IiwibmFtZSI6ImNhbm9uaWNhbGl6ZSIsInZlcnNpb24iOiIyLjEuMCJ9LHsiaW50ZWdyaXR5Ijoic2hhNTEyLXBqTUlka1hmQzFUMndyWDlCOWkydVhoR2R5Q21nZWMzcWdNaHQrVERqK1MwcVgzYmpXTVFVZkw3TmVxRWh1UlRpOEc1RVN6bUw5dUdsU1Q3bnpTRVdnPT0iLCJuYW1lIjoianNvbmxkIiwidmVyc2lvbiI6IjkuMC4wIn0seyJpbnRlZ3JpdHkiOiJzaGE1MTItZGhHMzREWEFUTDVoU3hKYklleENmdDhGQ2hGWHRtc2tvWllub1BXalhRdWViV1lDTmtWZVYzS2tHZWdDSzlDUDFvc3dJL3ZRaWJTMkdZN0VtL3NKSkE9PSIsIm5hbWUiOiJrbG9uYSIsInZlcnNpb24iOiIyLjAuNiJ9LHsiaW50ZWdyaXR5Ijoic2hhNTEyLTl6eTlsa2phYytUUjFjMnRHK21rTlNWbHlPcElubldkU01pdWU0RitrcThUd0pTZ3Y2bzhqaExSZzhIbzZTblo5d09ZVXEveW96dHM5cVFDZms3Ykl3PT0iLCJuYW1lIjoia3kiLCJ2ZXJzaW9uIjoiMS4xNC4zIn0seyJpbnRlZ3JpdHkiOiJzaGE1MTItSm82ZEowNENtU2p1em53SlNTM3BVZVdtZC9IMGZmVGxrWFhnd1ppK2VxMVVDbXFRd0NoK2VMc1lPWUN3WTk5MWkyRmFoNGgxQkVNQ3g0cVRoR2JzaUE9PSIsIm5hbWUiOiJscnUtY2FjaGUiLCJ2ZXJzaW9uIjoiNi4wLjAifSx7ImludGVncml0eSI6InNoYTUxMi1nOE9VcmdNWEFSOXlzL1p1SlZmQnIwNXNQUG9NQTduSElWczhWRXZnOVF3TTVXNEdSMnFTRkVFSGpzeUhGMWVXbEJhZjhFdjQwV05qUUZRK25KVE8zdz09IiwibmFtZSI6InJkZi1jYW5vbml6ZSIsInZlcnNpb24iOiI1LjAuMCJ9LHsiaW50ZWdyaXR5Ijoic2hhNTEyLU1BVEpkWnA4c0xxRGwvNjhMZlFtYlA4ektQTFFOVjZCSVpvSWdyc2NGRFErUnN2Sy9CeGVEUU9neXhLS29oMHkvOGgzQnFWRm5DcVEvZ2QrcmVpSVhBPT0iLCJuYW1lIjoic2V0aW1tZWRpYXRlIiwidmVyc2lvbiI6IjEuMC41In0seyJpbnRlZ3JpdHkiOiJzaGE1MTItRXZSbFV0L1FxQUV2WGRRZVJNWVVmd09Rc2Z6cER6dHlrckcyb3dHRUUvckJPQm9Zdjl1RjM5WnpzTkRoNGxURkhoVHIyWE9aaktrWWd1ZUQxMlptR0E9PSIsIm5hbWUiOiJ1bmRpY2kiLCJ2ZXJzaW9uIjoiNi4yOS4xIn0seyJpbnRlZ3JpdHkiOiJzaGE1MTItM3dkR2lkWnlxNVBCMDg0WExFUzVUcE9TUkEzd2pYQWxJV01odW0ya1Jjdi80MVNuMmVtUTBkeWNRVzR1WlhMZWp3S3ZnNkVzdmJkbFZMK0ZZRWN0N0E9PSIsIm5hbWUiOiJ5YWxsaXN0IiwidmVyc2lvbiI6IjQuMC4wIn1dLCJjb250ZXh0Qnl0ZXMiOiJlYWNoIGRlcGxveW1lbnQgcGlucyB0aGUgZXhhY3QgYnl0ZXMgb2YgZXZlcnkgZG9jdW1lbnRSdWxlcyBjb250ZXh0OyB0aGlzIHZlcnNpb24gZG9lcyBub3QgcHVibGlzaCB0aGVtIn19fQ",
+    "evidenceBytes": "eyJAY29udGV4dCI6WyJodHRwczovL3d3dy53My5vcmcvMjAxOC9jcmVkZW50aWFscy92MSIsImh0dHBzOi8vdzNpZC5vcmcvc2VjdXJpdHkvZGF0YS1pbnRlZ3JpdHkvdjIiLCJodHRwczovL3czaWQub3JnL3ZkbC92MSIsImh0dHBzOi8vdzNpZC5vcmcvdmRsL2FhbXZhL3YxIl0sImNyZWRlbnRpYWxTdWJqZWN0Ijp7ImRyaXZlcnNMaWNlbnNlIjp7ImFnZV9vdmVyXzE4Ijp0cnVlLCJ0eXBlIjoiSXNvMTgwMTNEcml2ZXJzTGljZW5zZSJ9LCJ0eXBlIjoiTGljZW5zZWREcml2ZXIifSwiZXhwaXJhdGlvbkRhdGUiOiIyMDI4LTExLTE1VDEyOjAwOjAwLTA2OjAwIiwiaXNzdWVyIjp7ImlkIjoiZGlkOmtleTp6Nk1ranh2QTRGTnJRVWhyOGY3eGhkUXVQMVZQekVya2NuZnhzUmFVNW9GZ3kyRTUiLCJpbWFnZSI6Imh0dHBzOi8vZG12LnV0b3BpYS5leGFtcGxlL2xvZ28ucG5nIiwibmFtZSI6IlV0b3BpYSBEZXBhcnRtZW50IG9mIE1vdG9yIFZlaGljbGVzIiwidXJsIjoiaHR0cHM6Ly9kbXYudXRvcGlhLmV4YW1wbGUvIn0sInByb29mIjp7ImNyZWF0ZWQiOiIyMDIzLTA4LTE1VDIzOjM2OjM4WiIsImNyeXB0b3N1aXRlIjoiYmJzLTIwMjMiLCJwcm9vZlB1cnBvc2UiOiJhc3NlcnRpb25NZXRob2QiLCJwcm9vZlZhbHVlIjoidTJWMEZobGtEc0lVcms0TVB4Mm1LMHhKWHBRVmdzZ2RnWXpROXA0aEhYemdLZEltQ3RFTEZQSFIxcFd5bXR2a21LWFpHMms2UGVhLUVMTnpkN3hZM3lFWEsyZVRURmhOLUZSMDdRc1BMTEFNTF9qWGppUHVEY3JLN1htWHd4UnpGa1ZCdFJYandiNmhFU044NHJod0pwYzhyQy1DY0szZUtjZmRHWlNWZFNObXkwR19KUktxcEQyMXVXckVwd0VRVm9sbDFKSHMza0VjUTJDUThvMkc3VXBFYUYwbTlHNnVwZXdCc095S1lleHJ0Rl9XTjQ1eHJUUVNvSGZKQUZQSUl5QXlwY3pOX1I1c2pSc3kzM3RXZ3Q0SjVRb2hKal9vX1o5Z25YSFJmQUNlaXcxOFRaeUdBOWp1aUR0dVFvUThnMk5xdDZTckE2aHZqMzA5LWgtTV9reFlySFdKRnEwVWVUZjBRc3p0eGFPeG5NUGx5ZWNNT0Iwd1VMTzVvZmtCN3U0ZTRRVlBRSzgtUWJ6anBSV2NhYTB4QXB4ZnM0bHRSU3RMbGYycndpU0RadkZZR09wNlRkYWJmVnRLWW1PaHpqNnVyTktEaUVCZnBYMmFkbFdIb2ZnVmVZN3diRzR1NTJ4TUdaMmlMcGcyaXhtRTBkbExNRW5YbXQzX3pwMEhoQ00zMkt6RzVaRWd5eW1xU2tlakl6Vm54Z2sxcGtWWnJJMV9CMmdIVmgydnNmLUllMFc1bzFCQk04Umd6TkhzRTNVZl84ZzZhV3o0clNUM3JJT3E1b3cxMnh4d0lUVVU3MS1LQnlwSjZyN1pkeml2QmF3UllWaHgyelpBbG13Q2w5TWpFVWlTcFdVcFFBWHcySFRudzh2aHVDMENqZm94dW0xb0lqV3hqMWFXUlBGZ3preG5mTnJRTXBBMUtoTU80T0pRQWRieGFqRnVNbERSN3FxODNjS2ZiVURKcEdHM2Y5Y2lpU3F4cXpVVjhLNzFGSEFkblpkWWU0VzduazNhdS0zMTZmMm9vUjNQX2Z3dTZjT3RoOFNacVlhd2FzVHBWUmZkQVVTaEhYQVR2Zkw4S3dneWNSU29oLWFvSWcwNWFEd3JSNEY5LVBqVTVoYkd4UEJjWWxrbG1hSnZhNjl4NUh1WlQ4S0ZrN0tWRkVfa2lFX0pwYWZEbHphNFNJd0psQ1Zpd2ZCWFlNdXVqQnRBVjFxTDZ2NE1mbENucl81a3YxWFdEVFUtWGE3TVRCeEJfRm1oVHByXzhwUVFEZ0J0b0t6VGx4akRrNjBzczRFMURqR1VTT2Z4S2RScE9kUGhpUTVYY2VsS3UtcEEwWUFBbExSOFpFWVBWREE2b2pUVVpJNHpkb0pSa1VOZFBmVGtUR2VYalZCc1NwOFJNQXFkeVF3bVFmQ3REci1sTFdERmxVdlZRV2Jac1pHUkdVb3hyckRsMXpncWZyRnZ0aUtJS0U3ZlZIbDRUd1VRQXlab0FfM0Q4NjhLX2RDWnNyUkQ1MjZ1TE85d1lzRUFXZ3pfU0l1NU5HRU9TOXUzMGdGSXlZTVNlcjBORXdJeFNfTHBQWFRRMmlCMkZzMG1PRXl6ZUctOU9yMFg0eldWZnlGb3FiV1lzZ0RaeVYyMkk4MW5RbDVqQkNvWXVuYi1aRHdUMlczRDhCblRab1lVODM5aHhKRUM0b3dBQUFRSUNBWWNBQVFJREJBWUhoUU1GQmhZWFdRUTJkVzA2Y0hKbGMyVnVkR0YwYVc5dUxXaGxZV1JsY2pwb2IyeGtaWEl0WW05MWJtUXRZbUp6QUFBQUJBcDdJbUYxWkdsbGJtTmxJam9pYlhWelpYVnRJaXdpWTJoaGJHeGxibWRsSWpvaVdEUjZXblpSV2xNMGEydzRaWEpwUjB4b2IzaDJkeUlzSW1OeVpXRjBaV1FpT25zaVkyOWtaV05KWkNJNkltWnBlSFIxY21VdGNtWmpNek16T1NJc0ltTnZaR1ZqVm1WeWMybHZiaUk2SWpFaUxDSjJZV3gxWlNJNklqSXdNall0TVRBdE1qaFVNak02TURFNk1EQXVNREF3V2lKOUxDSmpkWEp5Wlc1MFJuSmhiV1VpT25zaVpHbG5aWE4wSWpvaVFVZ3dPREJKYkZodmNsVlRSa0o1U0hOM1JUVTBSRmhFY0VWNkxXODBkbmd5TjBac01VWjFXR0YyU1NJc0ltVnVZMjlrYVc1bklqb2ljMmhoTWpVMkxXSmhjMlUyTkhWeWJDSjlMQ0pqZFhKeVpXNTBibVZ6YzFCdmJHbGplVVJwWjJWemRDSTZJbFJLVGxkb1MwUlRYekpXU1VKcFRsOVpjMHRNZW5SWE5Ea3dlVE52VUhObmRWcE1NVkZpUjJkbFlWa2lMQ0prWldacGJtbDBhVzl1SWpvaWRXMDZjM1JoZEdWdFpXNTBMWFJsYlhCc1lYUmxPbWh2YkdSbGNpMWliM1Z1WkMxaVluTWlMQ0psZG1sa1pXNWpaVkpsWmlJNkltVjJhV1JsYm1ObE9taHZiR1JsY2kxd2NtOXZaaUlzSW5CaGNtRnRaWFJsY25ORWFXZGxjM1FpT2lKR1RVUnhjbFZtY1hGRFZIQm1jamRJU1dSaVJ6QmxiMVJzVTBkNFZrb3dTR1pyVWxCNE0yWnNXVGRGSWl3aWNISmxSbkpoYldWRmRtbGtaVzVqWlZKbFpuTWlPbHNpWlhacFpHVnVZMlU2Wm1sNGRIVnlaUzFoSWwwc0luSmxiR2xoYm1ObFVHOXNhV041SWpwN0ltUnBaMlZ6ZENJNklubHpUWHBKTkhCNmVERXRhR1ZJYzBsVFRWY3pibGRFZDJSSVJIQjRRWEp5VFc4MFRqSTFVRjgyUTFVaUxDSnlaV1lpT2lKd2IyeHBZM2s2Wm1sNGRIVnlaU0lzSW5abGNuTnBiMjRpT2lJeEluMHNJbkpsZG1semFXOXVJam94TENKeWIyeGxjeUk2VzNzaVlXTjBiM0pTWldZaU9pSjJhWE5wZEc5eUlpd2lZbWx1WkdsdVowUnBaMlZ6ZENJNklrRXdSRzVXYkd0V1dFTm5WQzFoUmxsNlpreFVVMDVPYjAxTWNXRmtXbmQ0WmpKWFgyNUZMVWhGVkVFaUxDSnJaWGxTWldZaU9pSnJaWGs2ZG1semFYUnZjaUlzSW5KdmJHVWlPaUpvYjJ4a1pYSWlmU3g3SW1GamRHOXlVbVZtSWpvaWFYTnpkV1Z5SWl3aVltbHVaR2x1WjBScFoyVnpkQ0k2SWtaaVRESnVWMmxmTVZNMVJsaDFaazVrTFhwaFJ6aExVMGN5U0RSTmRUbFVWRGQyY1d4TFIyZ3dkbmNpTENKclpYbFNaV1lpT2lKclpYazZhWE56ZFdWeUlpd2ljbTlzWlNJNkltbHpjM1ZsY2lKOUxIc2lZV04wYjNKU1pXWWlPaUoyYVhOcGRHOXlJaXdpWW1sdVpHbHVaMFJwWjJWemRDSTZJbVZ1VEZKRGNFOTFlVmxsVkdoeFdsOVZPR3cwZUZFemFFVjVVMU5mZDI1bGNuTTNRVmt4VDJVdFVrRWlMQ0pyWlhsU1pXWWlPaUpyWlhrNmRtbHphWFJ2Y2lJc0luSnZiR1VpT2lKemRXSnFaV04wSW4xZGZSZ1kiLCJ0eXBlIjoiRGF0YUludGVncml0eVByb29mIiwidmVyaWZpY2F0aW9uTWV0aG9kIjoiZGlkOmtleTp6VUM3RGVyZEVtZlo4ZjRwRmFqWGdHd0pvTWtWMW9mTVRtRUc1VW9Odm5XaVBpTHVHS05lcWdScExIMlRWNFhlNW1KMmNYVjc2Z1JON0xGUXdhcEYxVkZ1NngyeXJyNWNpMW1YcUMxV05Vcm5IbkxndmZaZk1IN2g2eFA2cXNmOUVLUlFyUFEjelVDN0RlcmRFbWZaOGY0cEZhalhnR3dKb01rVjFvZk1UbUVHNVVvTnZuV2lQaUx1R0tOZXFnUnBMSDJUVjRYZTVtSjJjWFY3NmdSTjdMRlF3YXBGMVZGdTZ4MnlycjVjaTFtWHFDMVdOVXJuSG5MZ3ZmWmZNSDdoNnhQNnFzZjlFS1JRclBRIn0sInR5cGUiOlsiVmVyaWZpYWJsZUNyZWRlbnRpYWwiLCJJc28xODAxM0RyaXZlcnNMaWNlbnNlQ3JlZGVudGlhbCJdfQ"
+  },
+  "preFrameCarriage": [
+    {
+      "ref": "evidence:fixture-a",
+      "statementOrTemplateBytes": "eyJjbGFpbSI6ImZpeHR1cmUtb25seSJ9",
+      "parametersBytes": "eyJwdXJwb3NlIjoiYnl0ZS1kZWZpbml0aW9uLWZpeHR1cmUifQ",
+      "evidenceBytes": "eyJwcm9vZlZhbHVlIjoibm9uY3J5cHRvZ3JhcGhpYy1maXh0dXJlIn0"
+    }
+  ],
+  "frameHex": "00000018756d3a65786368616e67652d636f6e747269627574696f6e00000b377b22617574686f7269747942696e64696e6744696765737473223a5b7b226163746f72526566223a2276697369746f72222c2262696e64696e67446967657374223a224130446e566c6b56584367542d6146597a664c54534e4e6f4d4c7161645a77786632575f6e452d48455441222c226b6579526566223a226b65793a76697369746f72222c22726f6c65223a22686f6c646572227d2c7b226163746f72526566223a22697373756572222c2262696e64696e67446967657374223a2246624c326e57695f315335465875664e642d7a6147384b53473248344d753954543776716c4b4768307677222c226b6579526566223a226b65793a697373756572222c22726f6c65223a22697373756572227d2c7b226163746f72526566223a226d757365756d222c2262696e64696e67446967657374223a2250796b3277364c393562302d5a5479593971795f434e73696946506251352d32366a6d71554d7866707555222c226b6579526566223a226b65793a6d757365756d222c22726f6c65223a2272656365697074417574686f72227d2c7b226163746f72526566223a226d757365756d222c2262696e64696e67446967657374223a226b46686941504a4e636f48477a6b4c55714d652d5469756743585572724a52615a7344687a50303377776b222c226b6579526566223a226b65793a6d757365756d222c22726f6c65223a22726563697069656e74227d2c7b226163746f72526566223a226d757365756d222c2262696e64696e67446967657374223a226165394f36573765385570443555336c366971466f316e42543355684a32566d5467574e5030674c6b2d49222c226b6579526566223a226b65793a6d757365756d222c22726f6c65223a227265736f75726365436f6e74726f6c6c6572227d2c7b226163746f72526566223a2276697369746f72222c2262696e64696e67446967657374223a22624b2d3470766676786c72322d416f4534744b626a56546d6252456c7963317a5a64655549305174347559222c226b6579526566223a226b65793a76697369746f72222c22726f6c65223a2273656e646572227d2c7b226163746f72526566223a2276697369746f72222c2262696e64696e67446967657374223a22656e4c5243704f757959655468715a5f55386c3478513368457953535f776e657273374159314f652d5241222c226b6579526566223a226b65793a76697369746f72222c22726f6c65223a227375626a656374227d5d2c22696e707574223a7b2265786368616e676542696e64696e67223a7b2261756469656e6365223a226d757365756d222c2265786368616e67654964223a2265786368616e67653a6f6e65222c226b696e64223a2272657175657374222c226d6573736167654964223a22726571756573743a6f6e65222c226d6574686f64223a22666978747572652d656e636f756e746572222c2273656e646572223a2276697369746f72222c2273657373696f6e4964223a2273657373696f6e3a6f6e65222c2276657273696f6e223a317d2c22657870697265734174223a22323032362d31302d32385432333a35303a30302e3030305a222c22666f726d6174223a22756d3a65786368616e67652d636f6e747269627574696f6e222c22666f726d617456657273696f6e223a312c226973737565644174223a22323032362d31302d32385432333a30313a30302e3030305a222c227061796c6f6164223a7b226b696e64223a2272657175657374222c226f7074696f6e616c5265717565737452656673223a5b5d2c227175657279223a5b227265717565737465643a76616c7565225d2c227265717569726564526f6c6573223a5b22686f6c646572222c22697373756572222c2272656365697074417574686f72222c22726563697069656e74222c227265736f75726365436f6e74726f6c6c6572222c2273656e646572222c227375626a656374225d2c227265736f757263654d617070696e67526566223a226d617070696e673a6f6e65227d2c227065726d697373696f6e5475706c65223a7b22616374696f6e223a2272656164222c22636f6e646974696f6e73223a5b5d2c22707572706f7365223a2266697874757265222c22726563697069656e74223a2276697369746f72222c227265736f75726365223a7b22636f6e74726f6c6c6572526566223a226d757365756d222c226b696e64223a2265787465726e616c222c226d617070696e67526566223a226d617070696e673a6f6e65222c22726566223a227265736f757263653a6f6e65227d2c22726574656e74696f6e223a7b2272656365697074457870697265734174223a22323032362d31302d32385432333a35393a35392e3030305a222c227265636f7264457870697265734174223a22323032362d31302d32385432333a35393a35392e3030305a227d2c22757365506f6c696379223a2273696e676c652d6f7065726174696f6e222c2276616c6964697479223a7b22657870697265734174223a22323032362d31302d32385432333a35393a35392e3030305a222c226e6f744265666f7265223a22323032362d31302d32385432333a30303a30302e3030305a227d7d7d2c22726571756972656445766964656e636544696765737473223a5b7b2262797465446566696e6974696f6e223a7b226964223a22666978747572652d6279746573222c2276657273696f6e223a2231227d2c2263616e6f6e6963616c45766964656e6365446967657374223a226f78784f6f33745143516a2d75664330767a797a46303643777165364855714138542d5948506642725773222c2265766964656e63654b696e64223a22697373756572222c226d6574686f64223a22666978747572652d7072656672616d65222c22706172616d6574657273446967657374223a22726f5150424a7a3145595933337152646457753666666a5f594d37594a6361776b354942765f52334a7249222c227068617365223a227072652d6672616d65222c22726566223a2265766964656e63653a666978747572652d61222c22726f6c65223a22697373756572222c2273746174656d656e74446967657374223a22417664455937445950377551554a756f4544657a506f30506247316c4d4b4e395142483954513265565567222c2276657273696f6e223a2231227d2c7b2262696e6473546f223a2263757272656e742d7461726765742d6672616d65222c2262797465446566696e6974696f6e223a7b226964223a22756d3a62797465733a686f6c6465722d626f756e642d626273222c2276657273696f6e223a2231227d2c2265766964656e63654b696e64223a22686f6c646572222c226d6574686f64223a22756d3a6d6574686f643a686f6c6465722d626f756e642d626273222c22706172616d6574657273446967657374223a22464d44717255667171435470667237484964624730656f546c534778564a3048666b52507833666c593745222c227068617365223a226672616d652d626f756e64222c22726566223a2265766964656e63653a686f6c6465722d70726f6f66222c22726f6c65223a22686f6c646572222c2273746174656d656e7454656d706c617465446967657374223a22675638434433786a644867744a57395f42724c324b2d466e524e6e6f797257472d6e474c74754b66444255222c2276657273696f6e223a2231227d5d2c227265766973696f6e223a312c227369676e617475726550726f66696c65223a7b22616c676f726974686d223a2245643235353139222c226964223a22756d3a65786368616e67652d7369676e61747572653a65643235353139222c22696e7075744d617070696e67223a22706c61696e2d45643235353139286672616d65427974657329222c226b6579456e636f64696e67223a227261772d456432353531392d3332222c2276657273696f6e223a317d7d",
+  "config": {
+    "limits": {
+      "maxInputBytes": 2000000,
+      "maxBodyBytes": 1000000,
+      "maxFrameBytes": 1000032,
+      "maxRecordBytes": 65536,
+      "maxStringBytes": 1400000,
+      "maxDepth": 10,
+      "maxArrayLength": 1000,
+      "maxObjectMembers": 64,
+      "maxTotalNodes": 50000,
+      "maxAuthorityRecords": 64,
+      "maxEvidenceDescriptors": 128,
+      "maxDependencies": 256,
+      "maxEvidenceBytes": 500000,
+      "maxParameterBytes": 50000
+    },
+    "signatureProfiles": [
+      {
+        "id": "um:exchange-signature:ed25519",
+        "version": 1,
+        "algorithm": "Ed25519",
+        "inputMapping": "plain-Ed25519(frameBytes)",
+        "keyEncoding": "raw-Ed25519-32"
+      },
+      {
+        "id": "um:exchange-signature:es256",
+        "version": 1,
+        "algorithm": "ES256",
+        "inputMapping": "ECDSA-P256-SHA256(frameBytes)",
+        "keyEncoding": "SEC1-uncompressed-P256-65"
+      }
+    ],
+    "postQuantumSignatureProfiles": [],
+    "authorityMethods": [
+      {
+        "id": "fixture-authority-only",
+        "version": "1",
+        "parametersDigest": "53iGMb4eTRaf-blmNNjwH4XfmB0GHvJD98rOTwnnWcU",
+        "keyEncoding": "raw-Ed25519-32",
+        "keyEncodingVersion": "1",
+        "relationship": "fixture-relationship",
+        "roleSubjectMayBeNull": true
+      }
+    ],
+    "evidenceMethods": [
+      {
+        "id": "um:method:holder-bound-bbs",
+        "version": "1",
+        "parametersDigest": "FMDqrUfqqCTpfr7HIdbG0eoTlSGxVJ0HfkRPx3flY7E",
+        "byteDefinition": {
+          "id": "um:bytes:holder-bound-bbs",
+          "version": "1"
+        },
+        "phase": "frame-bound",
+        "roleMayBeNull": false,
+        "statementSchemaDigest": "G9P4k-NRtY-7sj1zbBpCvW594ZkeKETXIj7ZvPchZwI",
+        "expansionSpecDigest": "NlMlJ3MnTk6xAzRKQlvWlbfnJEYOEzKzKVeAARqP2tM"
+      },
+      {
+        "id": "fixture-preframe",
+        "version": "1",
+        "parametersDigest": "roQPBJz1EYY33qRddWu6ffj_YM7YJcawk5IBv_R3JrI",
+        "byteDefinition": {
+          "id": "fixture-bytes",
+          "version": "1"
+        },
+        "phase": "pre-frame",
+        "roleMayBeNull": false,
+        "statementSchemaDigest": "AvdEY7DYP7uQUJuoEDezPo0PbG1lMKN9QBH9TQ2eVUg",
+        "expansionSpecDigest": null
+      }
+    ]
+  },
+  "ctx": {
+    "evidenceRef": "evidence:holder-proof",
+    "audience": "museum",
+    "challenge": "X4zZvQZS4kl8eriGLhoxvw",
+    "created": {
+      "codecId": "fixture-rfc3339",
+      "codecVersion": "1",
+      "value": "2026-10-28T23:01:00.000Z"
+    },
+    "reliancePolicy": {
+      "ref": "policy:fixture",
+      "version": "1",
+      "digest": "ysMzI4pzx1-heHsISMW3nWDwdHDpxArrMo4N25P_6CU"
+    },
+    "currentnessPolicyDigest": "TJNWhKDS_2VIBiN_YsKLztW490y3oPsguZL1QbGgeaY",
+    "requiredPreFrameRefs": [
+      "evidence:fixture-a"
+    ],
+    "authority": [
+      {
+        "role": "holder",
+        "actorRef": "visitor",
+        "keyRef": "key:visitor",
+        "bindingDigest": "A0DnVlkVXCgT-aFYzfLTSNNoMLqadZwxf2W_nE-HETA"
+      },
+      {
+        "role": "issuer",
+        "actorRef": "issuer",
+        "keyRef": "key:issuer",
+        "bindingDigest": "FbL2nWi_1S5FXufNd-zaG8KSG2H4Mu9TT7vqlKGh0vw"
+      },
+      {
+        "role": "subject",
+        "actorRef": "visitor",
+        "keyRef": "key:visitor",
+        "bindingDigest": "enLRCpOuyYeThqZ_U8l4xQ3hEySS_wners7AY1Oe-RA"
+      }
+    ],
+    "issuerKeys": {
+      "key:issuer": "a4ef1afa3da575496f122b9b78b8c24761531a8a093206ae7c45b80759c168ba4f7a260f9c3367b6c019b4677841104b10665edbe70ba3ebe7d9cfbffbf71eb016f70abfbb163317f372697dc63efd21fc55764f63926a8f02eaea325a2a888f"
+    },
+    "issuerStatementId": "did:key:z6MkjxvA4FNrQUhr8f7xhdQuP1VPzErkcnfxsRaU5oFgy2E5",
+    "documentContexts": [
+      "https://www.w3.org/2018/credentials/v1",
+      "https://w3id.org/security/data-integrity/v2",
+      "https://w3id.org/vdl/v1",
+      "https://w3id.org/vdl/aamva/v1"
+    ],
+    "frameInput": {
+      "authorityRecords": [
+        {
+          "recordType": "um:exchange-authority-record",
+          "recordVersion": 1,
+          "role": "holder",
+          "actorRef": "visitor",
+          "route": "non-did",
+          "actorIdentifier": "visitor",
+          "keyRef": "key:visitor",
+          "keyMaterial": {
+            "encodingProfile": "raw-Ed25519-32",
+            "encodingVersion": "1",
+            "bytes": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc"
+          },
+          "authorizationMethod": {
+            "id": "fixture-authority-only",
+            "version": "1",
+            "parametersDigest": "53iGMb4eTRaf-blmNNjwH4XfmB0GHvJD98rOTwnnWcU"
+          },
+          "trustPolicy": {
+            "ref": "policy:byte-fixture",
+            "version": "1",
+            "digest": "xJoWCYkngly4QGahUxHAN1Cf8zO_KWxUXH_sT9XeZJA"
+          },
+          "authorityRef": "authority:fixture",
+          "relationship": "fixture-relationship",
+          "useContext": {
+            "method": "fixture-encounter",
+            "version": 1,
+            "sessionId": "session:one",
+            "exchangeId": "exchange:one",
+            "counterpartRef": "museum",
+            "audienceRef": "museum",
+            "permissionTuple": {
+              "recipient": "visitor",
+              "action": "read",
+              "resource": {
+                "kind": "external",
+                "ref": "resource:one",
+                "controllerRef": "museum",
+                "mappingRef": "mapping:one"
+              },
+              "purpose": "fixture",
+              "retention": {
+                "recordExpiresAt": "2026-10-28T23:59:59.000Z",
+                "receiptExpiresAt": "2026-10-28T23:59:59.000Z"
+              },
+              "conditions": [],
+              "validity": {
+                "notBefore": "2026-10-28T23:00:00.000Z",
+                "expiresAt": "2026-10-28T23:59:59.000Z"
+              },
+              "usePolicy": "single-operation"
+            }
+          },
+          "roleSubjectRef": null,
+          "validity": {
+            "notBefore": "2026-10-28T23:00:00.000Z",
+            "expiresAt": "2026-10-28T23:59:59.000Z"
+          },
+          "currentness": {
+            "sourceRef": "source:fixture",
+            "lineageRef": "lineage:one",
+            "version": "1"
+          },
+          "basisEvidence": []
+        },
+        {
+          "recordType": "um:exchange-authority-record",
+          "recordVersion": 1,
+          "role": "issuer",
+          "actorRef": "issuer",
+          "route": "non-did",
+          "actorIdentifier": "issuer",
+          "keyRef": "key:issuer",
+          "keyMaterial": {
+            "encodingProfile": "raw-Ed25519-32",
+            "encodingVersion": "1",
+            "bytes": "CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQk"
+          },
+          "authorizationMethod": {
+            "id": "fixture-authority-only",
+            "version": "1",
+            "parametersDigest": "53iGMb4eTRaf-blmNNjwH4XfmB0GHvJD98rOTwnnWcU"
+          },
+          "trustPolicy": {
+            "ref": "policy:byte-fixture",
+            "version": "1",
+            "digest": "xJoWCYkngly4QGahUxHAN1Cf8zO_KWxUXH_sT9XeZJA"
+          },
+          "authorityRef": "authority:fixture",
+          "relationship": "fixture-relationship",
+          "useContext": {
+            "method": "fixture-encounter",
+            "version": 1,
+            "sessionId": "session:one",
+            "exchangeId": "exchange:one",
+            "counterpartRef": "museum",
+            "audienceRef": "museum",
+            "permissionTuple": {
+              "recipient": "visitor",
+              "action": "read",
+              "resource": {
+                "kind": "external",
+                "ref": "resource:one",
+                "controllerRef": "museum",
+                "mappingRef": "mapping:one"
+              },
+              "purpose": "fixture",
+              "retention": {
+                "recordExpiresAt": "2026-10-28T23:59:59.000Z",
+                "receiptExpiresAt": "2026-10-28T23:59:59.000Z"
+              },
+              "conditions": [],
+              "validity": {
+                "notBefore": "2026-10-28T23:00:00.000Z",
+                "expiresAt": "2026-10-28T23:59:59.000Z"
+              },
+              "usePolicy": "single-operation"
+            }
+          },
+          "roleSubjectRef": null,
+          "validity": {
+            "notBefore": "2026-10-28T23:00:00.000Z",
+            "expiresAt": "2026-10-28T23:59:59.000Z"
+          },
+          "currentness": {
+            "sourceRef": "source:fixture",
+            "lineageRef": "lineage:one",
+            "version": "1"
+          },
+          "basisEvidence": []
+        },
+        {
+          "recordType": "um:exchange-authority-record",
+          "recordVersion": 1,
+          "role": "receiptAuthor",
+          "actorRef": "museum",
+          "route": "non-did",
+          "actorIdentifier": "museum",
+          "keyRef": "key:museum",
+          "keyMaterial": {
+            "encodingProfile": "raw-Ed25519-32",
+            "encodingVersion": "1",
+            "bytes": "CwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCws"
+          },
+          "authorizationMethod": {
+            "id": "fixture-authority-only",
+            "version": "1",
+            "parametersDigest": "53iGMb4eTRaf-blmNNjwH4XfmB0GHvJD98rOTwnnWcU"
+          },
+          "trustPolicy": {
+            "ref": "policy:byte-fixture",
+            "version": "1",
+            "digest": "xJoWCYkngly4QGahUxHAN1Cf8zO_KWxUXH_sT9XeZJA"
+          },
+          "authorityRef": "authority:fixture",
+          "relationship": "fixture-relationship",
+          "useContext": {
+            "method": "fixture-encounter",
+            "version": 1,
+            "sessionId": "session:one",
+            "exchangeId": "exchange:one",
+            "counterpartRef": "museum",
+            "audienceRef": "museum",
+            "permissionTuple": {
+              "recipient": "visitor",
+              "action": "read",
+              "resource": {
+                "kind": "external",
+                "ref": "resource:one",
+                "controllerRef": "museum",
+                "mappingRef": "mapping:one"
+              },
+              "purpose": "fixture",
+              "retention": {
+                "recordExpiresAt": "2026-10-28T23:59:59.000Z",
+                "receiptExpiresAt": "2026-10-28T23:59:59.000Z"
+              },
+              "conditions": [],
+              "validity": {
+                "notBefore": "2026-10-28T23:00:00.000Z",
+                "expiresAt": "2026-10-28T23:59:59.000Z"
+              },
+              "usePolicy": "single-operation"
+            }
+          },
+          "roleSubjectRef": null,
+          "validity": {
+            "notBefore": "2026-10-28T23:00:00.000Z",
+            "expiresAt": "2026-10-28T23:59:59.000Z"
+          },
+          "currentness": {
+            "sourceRef": "source:fixture",
+            "lineageRef": "lineage:one",
+            "version": "1"
+          },
+          "basisEvidence": []
+        },
+        {
+          "recordType": "um:exchange-authority-record",
+          "recordVersion": 1,
+          "role": "recipient",
+          "actorRef": "museum",
+          "route": "non-did",
+          "actorIdentifier": "museum",
+          "keyRef": "key:museum",
+          "keyMaterial": {
+            "encodingProfile": "raw-Ed25519-32",
+            "encodingVersion": "1",
+            "bytes": "CwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCws"
+          },
+          "authorizationMethod": {
+            "id": "fixture-authority-only",
+            "version": "1",
+            "parametersDigest": "53iGMb4eTRaf-blmNNjwH4XfmB0GHvJD98rOTwnnWcU"
+          },
+          "trustPolicy": {
+            "ref": "policy:byte-fixture",
+            "version": "1",
+            "digest": "xJoWCYkngly4QGahUxHAN1Cf8zO_KWxUXH_sT9XeZJA"
+          },
+          "authorityRef": "authority:fixture",
+          "relationship": "fixture-relationship",
+          "useContext": {
+            "method": "fixture-encounter",
+            "version": 1,
+            "sessionId": "session:one",
+            "exchangeId": "exchange:one",
+            "counterpartRef": "museum",
+            "audienceRef": "museum",
+            "permissionTuple": {
+              "recipient": "visitor",
+              "action": "read",
+              "resource": {
+                "kind": "external",
+                "ref": "resource:one",
+                "controllerRef": "museum",
+                "mappingRef": "mapping:one"
+              },
+              "purpose": "fixture",
+              "retention": {
+                "recordExpiresAt": "2026-10-28T23:59:59.000Z",
+                "receiptExpiresAt": "2026-10-28T23:59:59.000Z"
+              },
+              "conditions": [],
+              "validity": {
+                "notBefore": "2026-10-28T23:00:00.000Z",
+                "expiresAt": "2026-10-28T23:59:59.000Z"
+              },
+              "usePolicy": "single-operation"
+            }
+          },
+          "roleSubjectRef": null,
+          "validity": {
+            "notBefore": "2026-10-28T23:00:00.000Z",
+            "expiresAt": "2026-10-28T23:59:59.000Z"
+          },
+          "currentness": {
+            "sourceRef": "source:fixture",
+            "lineageRef": "lineage:one",
+            "version": "1"
+          },
+          "basisEvidence": []
+        },
+        {
+          "recordType": "um:exchange-authority-record",
+          "recordVersion": 1,
+          "role": "resourceController",
+          "actorRef": "museum",
+          "route": "non-did",
+          "actorIdentifier": "museum",
+          "keyRef": "key:museum",
+          "keyMaterial": {
+            "encodingProfile": "raw-Ed25519-32",
+            "encodingVersion": "1",
+            "bytes": "CwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCws"
+          },
+          "authorizationMethod": {
+            "id": "fixture-authority-only",
+            "version": "1",
+            "parametersDigest": "53iGMb4eTRaf-blmNNjwH4XfmB0GHvJD98rOTwnnWcU"
+          },
+          "trustPolicy": {
+            "ref": "policy:byte-fixture",
+            "version": "1",
+            "digest": "xJoWCYkngly4QGahUxHAN1Cf8zO_KWxUXH_sT9XeZJA"
+          },
+          "authorityRef": "authority:fixture",
+          "relationship": "fixture-relationship",
+          "useContext": {
+            "method": "fixture-encounter",
+            "version": 1,
+            "sessionId": "session:one",
+            "exchangeId": "exchange:one",
+            "counterpartRef": "museum",
+            "audienceRef": "museum",
+            "permissionTuple": {
+              "recipient": "visitor",
+              "action": "read",
+              "resource": {
+                "kind": "external",
+                "ref": "resource:one",
+                "controllerRef": "museum",
+                "mappingRef": "mapping:one"
+              },
+              "purpose": "fixture",
+              "retention": {
+                "recordExpiresAt": "2026-10-28T23:59:59.000Z",
+                "receiptExpiresAt": "2026-10-28T23:59:59.000Z"
+              },
+              "conditions": [],
+              "validity": {
+                "notBefore": "2026-10-28T23:00:00.000Z",
+                "expiresAt": "2026-10-28T23:59:59.000Z"
+              },
+              "usePolicy": "single-operation"
+            }
+          },
+          "roleSubjectRef": null,
+          "validity": {
+            "notBefore": "2026-10-28T23:00:00.000Z",
+            "expiresAt": "2026-10-28T23:59:59.000Z"
+          },
+          "currentness": {
+            "sourceRef": "source:fixture",
+            "lineageRef": "lineage:one",
+            "version": "1"
+          },
+          "basisEvidence": []
+        },
+        {
+          "recordType": "um:exchange-authority-record",
+          "recordVersion": 1,
+          "role": "sender",
+          "actorRef": "visitor",
+          "route": "non-did",
+          "actorIdentifier": "visitor",
+          "keyRef": "key:visitor",
+          "keyMaterial": {
+            "encodingProfile": "raw-Ed25519-32",
+            "encodingVersion": "1",
+            "bytes": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc"
+          },
+          "authorizationMethod": {
+            "id": "fixture-authority-only",
+            "version": "1",
+            "parametersDigest": "53iGMb4eTRaf-blmNNjwH4XfmB0GHvJD98rOTwnnWcU"
+          },
+          "trustPolicy": {
+            "ref": "policy:byte-fixture",
+            "version": "1",
+            "digest": "xJoWCYkngly4QGahUxHAN1Cf8zO_KWxUXH_sT9XeZJA"
+          },
+          "authorityRef": "authority:fixture",
+          "relationship": "fixture-relationship",
+          "useContext": {
+            "method": "fixture-encounter",
+            "version": 1,
+            "sessionId": "session:one",
+            "exchangeId": "exchange:one",
+            "counterpartRef": "museum",
+            "audienceRef": "museum",
+            "permissionTuple": {
+              "recipient": "visitor",
+              "action": "read",
+              "resource": {
+                "kind": "external",
+                "ref": "resource:one",
+                "controllerRef": "museum",
+                "mappingRef": "mapping:one"
+              },
+              "purpose": "fixture",
+              "retention": {
+                "recordExpiresAt": "2026-10-28T23:59:59.000Z",
+                "receiptExpiresAt": "2026-10-28T23:59:59.000Z"
+              },
+              "conditions": [],
+              "validity": {
+                "notBefore": "2026-10-28T23:00:00.000Z",
+                "expiresAt": "2026-10-28T23:59:59.000Z"
+              },
+              "usePolicy": "single-operation"
+            }
+          },
+          "roleSubjectRef": null,
+          "validity": {
+            "notBefore": "2026-10-28T23:00:00.000Z",
+            "expiresAt": "2026-10-28T23:59:59.000Z"
+          },
+          "currentness": {
+            "sourceRef": "source:fixture",
+            "lineageRef": "lineage:one",
+            "version": "1"
+          },
+          "basisEvidence": []
+        },
+        {
+          "recordType": "um:exchange-authority-record",
+          "recordVersion": 1,
+          "role": "subject",
+          "actorRef": "visitor",
+          "route": "non-did",
+          "actorIdentifier": "visitor",
+          "keyRef": "key:visitor",
+          "keyMaterial": {
+            "encodingProfile": "raw-Ed25519-32",
+            "encodingVersion": "1",
+            "bytes": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc"
+          },
+          "authorizationMethod": {
+            "id": "fixture-authority-only",
+            "version": "1",
+            "parametersDigest": "53iGMb4eTRaf-blmNNjwH4XfmB0GHvJD98rOTwnnWcU"
+          },
+          "trustPolicy": {
+            "ref": "policy:byte-fixture",
+            "version": "1",
+            "digest": "xJoWCYkngly4QGahUxHAN1Cf8zO_KWxUXH_sT9XeZJA"
+          },
+          "authorityRef": "authority:fixture",
+          "relationship": "fixture-relationship",
+          "useContext": {
+            "method": "fixture-encounter",
+            "version": 1,
+            "sessionId": "session:one",
+            "exchangeId": "exchange:one",
+            "counterpartRef": "museum",
+            "audienceRef": "museum",
+            "permissionTuple": {
+              "recipient": "visitor",
+              "action": "read",
+              "resource": {
+                "kind": "external",
+                "ref": "resource:one",
+                "controllerRef": "museum",
+                "mappingRef": "mapping:one"
+              },
+              "purpose": "fixture",
+              "retention": {
+                "recordExpiresAt": "2026-10-28T23:59:59.000Z",
+                "receiptExpiresAt": "2026-10-28T23:59:59.000Z"
+              },
+              "conditions": [],
+              "validity": {
+                "notBefore": "2026-10-28T23:00:00.000Z",
+                "expiresAt": "2026-10-28T23:59:59.000Z"
+              },
+              "usePolicy": "single-operation"
+            }
+          },
+          "roleSubjectRef": null,
+          "validity": {
+            "notBefore": "2026-10-28T23:00:00.000Z",
+            "expiresAt": "2026-10-28T23:59:59.000Z"
+          },
+          "currentness": {
+            "sourceRef": "source:fixture",
+            "lineageRef": "lineage:one",
+            "version": "1"
+          },
+          "basisEvidence": []
+        }
+      ],
+      "context": {
+        "format": "um:exchange-contribution",
+        "formatVersion": 1,
+        "expectedInput": {
+          "format": "um:exchange-contribution",
+          "formatVersion": 1,
+          "exchangeBinding": {
+            "method": "fixture-encounter",
+            "version": 1,
+            "kind": "request",
+            "sender": "visitor",
+            "audience": "museum",
+            "sessionId": "session:one",
+            "exchangeId": "exchange:one",
+            "messageId": "request:one"
+          },
+          "permissionTuple": {
+            "recipient": "visitor",
+            "action": "read",
+            "resource": {
+              "kind": "external",
+              "ref": "resource:one",
+              "controllerRef": "museum",
+              "mappingRef": "mapping:one"
+            },
+            "purpose": "fixture",
+            "retention": {
+              "recordExpiresAt": "2026-10-28T23:59:59.000Z",
+              "receiptExpiresAt": "2026-10-28T23:59:59.000Z"
+            },
+            "conditions": [],
+            "validity": {
+              "notBefore": "2026-10-28T23:00:00.000Z",
+              "expiresAt": "2026-10-28T23:59:59.000Z"
+            },
+            "usePolicy": "single-operation"
+          },
+          "payload": {
+            "kind": "request",
+            "query": [
+              "requested:value"
+            ],
+            "requiredRoles": [
+              "holder",
+              "issuer",
+              "receiptAuthor",
+              "recipient",
+              "resourceController",
+              "sender",
+              "subject"
+            ],
+            "optionalRequestRefs": [],
+            "resourceMappingRef": "mapping:one"
+          },
+          "issuedAt": "2026-10-28T23:01:00.000Z",
+          "expiresAt": "2026-10-28T23:50:00.000Z"
+        },
+        "trustPolicy": {
+          "ref": "policy:byte-fixture",
+          "version": "1",
+          "digest": "xJoWCYkngly4QGahUxHAN1Cf8zO_KWxUXH_sT9XeZJA"
+        },
+        "now": "2026-10-28T23:10:00.000Z",
+        "timeInputRef": "time:fixture",
+        "initialTrustInputRef": "bootstrap:fixture-unproved",
+        "requiredAuthorityBindings": [
+          {
+            "role": "holder",
+            "actorRef": "visitor",
+            "keyRef": "key:visitor",
+            "bindingDigest": "A0DnVlkVXCgT-aFYzfLTSNNoMLqadZwxf2W_nE-HETA"
+          },
+          {
+            "role": "issuer",
+            "actorRef": "issuer",
+            "keyRef": "key:issuer",
+            "bindingDigest": "FbL2nWi_1S5FXufNd-zaG8KSG2H4Mu9TT7vqlKGh0vw"
+          },
+          {
+            "role": "receiptAuthor",
+            "actorRef": "museum",
+            "keyRef": "key:museum",
+            "bindingDigest": "Pyk2w6L95b0-ZTyY9qy_CNsiiFPbQ5-26jmqUMxfpuU"
+          },
+          {
+            "role": "recipient",
+            "actorRef": "museum",
+            "keyRef": "key:museum",
+            "bindingDigest": "kFhiAPJNcoHGzkLUqMe-TiugCXUrrJRaZsDhzP03wwk"
+          },
+          {
+            "role": "resourceController",
+            "actorRef": "museum",
+            "keyRef": "key:museum",
+            "bindingDigest": "ae9O6W7e8UpD5U3l6iqFo1nBT3UhJ2VmTgWNP0gLk-I"
+          },
+          {
+            "role": "sender",
+            "actorRef": "visitor",
+            "keyRef": "key:visitor",
+            "bindingDigest": "bK-4pvfvxlr2-AoE4tKbjVTmbRElyc1zZdeUI0Qt4uY"
+          },
+          {
+            "role": "subject",
+            "actorRef": "visitor",
+            "keyRef": "key:visitor",
+            "bindingDigest": "enLRCpOuyYeThqZ_U8l4xQ3hEySS_wners7AY1Oe-RA"
+          }
+        ],
+        "requiredEvidenceDigests": [
+          {
+            "ref": "evidence:fixture-a",
+            "evidenceKind": "issuer",
+            "role": "issuer",
+            "method": "fixture-preframe",
+            "version": "1",
+            "parametersDigest": "roQPBJz1EYY33qRddWu6ffj_YM7YJcawk5IBv_R3JrI",
+            "byteDefinition": {
+              "id": "fixture-bytes",
+              "version": "1"
+            },
+            "phase": "pre-frame",
+            "statementDigest": "AvdEY7DYP7uQUJuoEDezPo0PbG1lMKN9QBH9TQ2eVUg",
+            "canonicalEvidenceDigest": "oxxOo3tQCQj-ufC0vzyzF06Cwqe6HUqA8T-YHPfBrWs"
+          },
+          {
+            "ref": "evidence:holder-proof",
+            "evidenceKind": "holder",
+            "role": "holder",
+            "method": "um:method:holder-bound-bbs",
+            "version": "1",
+            "parametersDigest": "FMDqrUfqqCTpfr7HIdbG0eoTlSGxVJ0HfkRPx3flY7E",
+            "byteDefinition": {
+              "id": "um:bytes:holder-bound-bbs",
+              "version": "1"
+            },
+            "phase": "frame-bound",
+            "statementTemplateDigest": "gV8CD3xjdHgtJW9_BrL2K-FnRNnoyrWG-nGLtuKfDBU",
+            "bindsTo": "current-target-frame"
+          }
+        ],
+        "phase": "initiation"
+      }
+    },
+    "now": "2026-10-28T23:10:00.000Z",
+    "issuerKeyEvidenceRef": null,
+    "authenticatedDocuments": {},
+    "issuerKeyBindings": {},
+    "strictPreFrame": false,
+    "actorDids": {},
+    "trustedAttesters": [],
+    "provisioning": null,
+    "freshHolder": null,
+    "attestationMethods": [],
+    "requiredBoundDids": null
+  }
+}

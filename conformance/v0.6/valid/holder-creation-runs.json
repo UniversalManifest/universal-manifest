@@ -1,0 +1,1622 @@
+{
+  "holder": {
+    "subject": "did:example:holder-v06",
+    "lifetimeSeconds": 3600,
+    "notProvided": "partial",
+    "labelTable": {
+      "allergies": "Allergies",
+      "visit-notes": "Visit notes",
+      "reader-notes": "Reader notes",
+      "memory": "Agent memory"
+    },
+    "parties": {
+      "R": {
+        "read": [
+          "allergies",
+          "visit-notes",
+          "reader-notes",
+          "memory"
+        ],
+        "write": [
+          "allergies"
+        ],
+        "create": [
+          "memory"
+        ]
+      },
+      "T": {
+        "read": [
+          "visit-notes"
+        ],
+        "write": [],
+        "create": []
+      }
+    }
+  },
+  "worlds": [
+    {
+      "name": "U",
+      "container": []
+    },
+    {
+      "name": "W",
+      "container": [
+        {
+          "kind": "memory",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Agent memory",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Agent memory",
+              "note": "canary-existing-memory"
+            }
+          },
+          "withheld": true
+        }
+      ]
+    },
+    {
+      "name": "Wc",
+      "container": [
+        {
+          "kind": "memory",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Agent memory",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Agent memory",
+              "note": "canary-existing-memory"
+            }
+          },
+          "consentExpiresAt": "2026-06-01T00:30:00Z"
+        }
+      ]
+    },
+    {
+      "name": "A",
+      "container": [
+        {
+          "kind": "memory",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Agent memory",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Agent memory",
+              "note": "canary-existing-memory"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "now": "2026-06-01T00:01:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-0",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "write.create"
+            ],
+            "stableTarget": "new"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "afnW6ykNvAIwauekRjVVyY47ABKcXgA6ILFoDCTcO-kX7IuRbcckMqB4gwW4td_FD7tNjWWtRiY8Te5KBt_AAw"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:02:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:0Hh2eF-yB5smuqb_dAkKU_pspUb0K2j7A_ccNU2TBLg"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "ftv5nZoQv_StnLwTn4M4Ou9Ji1PnURNidSNmDPy2_JVz-bwtL4jkc34LFm-NUZTrY_vWf5FQT-S7cAh26pexAg"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:03:00Z",
+      "message": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:0Hh2eF-yB5smuqb_dAkKU_pspUb0K2j7A_ccNU2TBLg",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "kMZ16COJbkwdU_w5RHMEnlXXQOk5GckaWa495aBmHrBRuD3HA7D1cBUCLUPBVxGV2d9hn_wqYQ5jGaz3KQsEBg"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:04:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:0Hh2eF-yB5smuqb_dAkKU_pspUb0K2j7A_ccNU2TBLg"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "QJN7cMg0bHw-0mwPNGXxu4KYhyVqzKdQLWHhnEMUG5mXxHVUHAXNo74VXtJDiSbrA2GqhkiQ9YfQ7bWn6TY9BA"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:05:00Z",
+      "message": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:0Hh2eF-yB5smuqb_dAkKU_pspUb0K2j7A_ccNU2TBLg",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "s8gfHJXgMzTshHRf2QmS6PG93fc_qf3PpajtiuAHw5CiroDUqjYluIFJ1uIlQGAvYJhrK_DKVLQT53GPs0fzCg"
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "1": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:2Y7QcHubS3zZSpi7x3IUuGXkiRAw_J1nOH37FnsyOH8"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "WuSVcJKW6aGqID7ZCtGPpdQSekSK-sINipp98WVM3yuuiLMueSGBFBGTNArkWriaJuuYPP_pyzEwA0HIMg0zAQ"
+        }
+      },
+      "2": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:2Y7QcHubS3zZSpi7x3IUuGXkiRAw_J1nOH37FnsyOH8",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "wgkLPoW095c3J9tsfSylagZa_PR-hUdTQdgR1Tl5paIw9XNkAm8AI9ZX62yOeWfvABYVkG77zdqABKZWoCmzDA"
+        }
+      },
+      "3": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:2Y7QcHubS3zZSpi7x3IUuGXkiRAw_J1nOH37FnsyOH8"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "mtmLKDQZXoKRJsSFjF5Rgb6RCeVC-GznSmsEH--jhPQRQpndbkoh0xG575GEKXd4o9salE2n7GG58LCcMUt5Aw"
+        }
+      },
+      "4": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:2Y7QcHubS3zZSpi7x3IUuGXkiRAw_J1nOH37FnsyOH8",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "hTZ0laeqtpyTlX65FkuKhDBWIZakfgxqazBTyQhmNZfk-gTwQ6ytBMFr74TZTz1gPnJpA0UujjiaItFffxz8DQ"
+        }
+      }
+    },
+    {
+      "1": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:asbA3u3lg74WyWq0gA3qM2qeFrI14CUA-a4H1gE6XbU"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "ZgLgyK_JM9qBuTQ2L2CGuMlrj_evxlvHx7v5GXfRC4NKuyqQKHhXUmDKQipqMzMtw6Oy3CvcKmH4subDjtQgCA"
+        }
+      },
+      "2": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:asbA3u3lg74WyWq0gA3qM2qeFrI14CUA-a4H1gE6XbU",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "y69YmHxIgon7YLmGWFl2DoRDzEUHJ-ym760T8_0MKLSFY8T8kUXwZ5R2ZxzkvMoD-axlU_gQVduj7aIhwKXLCg"
+        }
+      },
+      "3": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:asbA3u3lg74WyWq0gA3qM2qeFrI14CUA-a4H1gE6XbU"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "oi8D4e0EwLI_LAEoX420yX8oT1cCj_Syv6PFONJydp3G4oWuaWqbe5YItB9bzc8iWqRGjWsXzEfrnf_3eC7NBQ"
+        }
+      },
+      "4": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:asbA3u3lg74WyWq0gA3qM2qeFrI14CUA-a4H1gE6XbU",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "rumLlD4Jo1QwRRUdWZNQSYlRonE7pCS_GdG-l3WPrE1iCD8gJx7TQc92PoP_AWe13Fo6xrgTss4pOVkQSKJiDg"
+        }
+      }
+    },
+    {
+      "1": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:G34XM67hKJ5m5LatP_02z7xg-nsA6ziCBpzXKai3vmQ"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "4x9FiKZ3czs5L140IVt6ZcJpy3k1qvp8aOv6GrwPhM5uH3EHA63mD7dZ_240BV1mIb79XItOCDagtevVAB-3Ag"
+        }
+      },
+      "2": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:G34XM67hKJ5m5LatP_02z7xg-nsA6ziCBpzXKai3vmQ",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "HQAdq800Osbn-O9_aPGNAyHqtxKd69IPTgno2sldMUexU2692p9PohEX7H1hPzsn4fAHmV2UPA0d1ADYZQ2GCg"
+        }
+      },
+      "3": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:G34XM67hKJ5m5LatP_02z7xg-nsA6ziCBpzXKai3vmQ"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "4bE-pM1oBlVnUh6kxzJcfxmQdiHu3U5hWiACA6aR-C6D8if9HPDW16V2aoOtPKeZS9UNoqqgK-n1K4ge1FA1Dw"
+        }
+      },
+      "4": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:G34XM67hKJ5m5LatP_02z7xg-nsA6ziCBpzXKai3vmQ",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "B9bCKz3-_L53TSACL0fPfhvfZekOoC5XNS4hviHv6FXUCDZ2eu3uairo9OV3envM4zpgkbyj4k_homE3h75GAw"
+        }
+      }
+    },
+    {
+      "1": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:VEmCO6ZJLBqsB2yDZyFyUB79hXtR-GnxwWiYWgIYgtw"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "a0eqqtNZ_PyEzAQdrk2NuwqlCbdYw5TXMTUAQNObYuj9g3MB2yscoWffIuRLT1Zczd6ri_yI3Ok7uvhMafiBAg"
+        }
+      },
+      "2": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:VEmCO6ZJLBqsB2yDZyFyUB79hXtR-GnxwWiYWgIYgtw",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "SxPQ8_40hXM-og8LzlFqh_jqg3igXcdyDYABrFd1wdwPW4MlLEhi_5Qz4MFlEtWRxpWef5Uwt-fTyE_RX0F1AA"
+        }
+      },
+      "3": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:VEmCO6ZJLBqsB2yDZyFyUB79hXtR-GnxwWiYWgIYgtw"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "8mMXYVNZ3bMtSMePljRIQIk72rQPwitO0jyZzxWJNzsy8pQFC6ptl7G2rfYuRyhuL6-XorzOrFkl4WSIECDNDA"
+        }
+      },
+      "4": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:VEmCO6ZJLBqsB2yDZyFyUB79hXtR-GnxwWiYWgIYgtw",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "KGMhaORzZuX0U1CRgzIQXA0_L7oDhEGU0e7JwixiK1JMobrt_Y999_1Ouyq3DRI2hW2cj7PHZLqtMV-RMEV_Aw"
+        }
+      }
+    },
+    {
+      "1": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:r2li9TiY0ax4f4IBK70DnflRtSsD459_CLUnZA3hxWs"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "-vDrLze0wsMBxZEtKfpd6CGn6OO5s3IMzfWfBPB7T5807WTeSx5hP3eQSB_xJDJz7lG-grtxWlk-VBwHR6MFDQ"
+        }
+      },
+      "2": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:r2li9TiY0ax4f4IBK70DnflRtSsD459_CLUnZA3hxWs",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "0LeybzAxw_0tRI94A9ofxlasxbU-mdfqED0d84DrQWFgV69Zg7FKc9yoZCLd2TO-kjeGTyFYRLNGxKuyCOT7Dw"
+        }
+      },
+      "3": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:r2li9TiY0ax4f4IBK70DnflRtSsD459_CLUnZA3hxWs"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "0QLAwC2gfL-090FQKezQTmmzfB8hjL0E5lvut-_52LMZFQMGgjfOeENwxh24ss3QF2UC9UkXX1FuWWqvD8rUCw"
+        }
+      },
+      "4": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:r2li9TiY0ax4f4IBK70DnflRtSsD459_CLUnZA3hxWs",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "Y_HksMJQH9H_8EAlrHLKJTIZ3UK0aPepwIzLsbFbGHz-HF8rkQ8DTdX9v-lvL3SJKvgwK0FHvL-xVZfNk6ElAg"
+        }
+      }
+    },
+    {
+      "1": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:IqjrwRTmqMd01sT-hWDk3FqbtYjVORgvxxf2AOZf1f0"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "3do3ruCEvj39aV73p5B5U2XMgJuminDQLz5_ftkKHj5psxi0ciNBUlrPJt1aa0aB3GOHCrnZVy48AtcYSDVwDw"
+        }
+      },
+      "2": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:IqjrwRTmqMd01sT-hWDk3FqbtYjVORgvxxf2AOZf1f0",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "d6VGljfd3Vaki-cEoPPpB9TcQjtkXoX7W8ZbrRUhkHSzDUYEnQdOCxMD073Gjh0lHiYaheFQy-8zSCP5_x2RCw"
+        }
+      },
+      "3": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:IqjrwRTmqMd01sT-hWDk3FqbtYjVORgvxxf2AOZf1f0"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "scLSUwc-0OEUT2iSWdKeUSOZVPg1R6z8oQXEbkJjjp0RnWR8tJao1XGU5xK2FEKQ_l5LRVdDfhaf_jsm5CNIAg"
+        }
+      },
+      "4": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:IqjrwRTmqMd01sT-hWDk3FqbtYjVORgvxxf2AOZf1f0",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "WZvIX2AsI4wZpTskZ6gV5D8p-TRgCRgBtv8pmNwOOp0cfDBuEbElMnQgOyDRzpuMFIlai6eOC2W3YUuVkfnWAQ"
+        }
+      }
+    },
+    {
+      "1": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:LnjJ6NmpDvuOs9ZCYJdE9a2w6_0y3xtKuMJIhlcWojM"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "7rtWQx4gL2BQ-gGEvAmErfjNVPNMetqqHTjBdCrH49wqPEViSh5bRmExX3BbupOK3R-1rftfCrvdANPKmGX7CA"
+        }
+      },
+      "2": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:LnjJ6NmpDvuOs9ZCYJdE9a2w6_0y3xtKuMJIhlcWojM",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "zBoFAgUtQzwNX2jAmAn1Te3SClDSt6z-18shcxPSqOij_R23HCkKYfsSWuup8Yq1NC8YkBX8AeG35oQb6yd1Dw"
+        }
+      },
+      "3": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:LnjJ6NmpDvuOs9ZCYJdE9a2w6_0y3xtKuMJIhlcWojM"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "_sq4Bu0PUe8BDOwzBZQ2W9BQwGzTUeDoSbEzSXxLAKRpT3zMlPsl3VJpZY8WWtO396NTuCYCXVX6Lee7CspaAw"
+        }
+      },
+      "4": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:LnjJ6NmpDvuOs9ZCYJdE9a2w6_0y3xtKuMJIhlcWojM",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "bPEV4c0RxOB3CKf_ibeZBgFHZXX7FJI1wb_zQmCEq_zEeIBQOhWdD22UuV0_LJuL7Vm-slpHN6ElR3hZT2bbDg"
+        }
+      }
+    },
+    {
+      "1": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:YPkRH9tiJc0ySVm1ZmNvixeSHClavAgD6cVzTlmAVHI"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "BYh6h_9RsrrO6eUdEN8u5rwA1USo1egLwdTmWyazGW7jxgpKPw74ZgF2UydWMvQDleciTfqp3_r9BxmpGUfNDg"
+        }
+      },
+      "2": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:YPkRH9tiJc0ySVm1ZmNvixeSHClavAgD6cVzTlmAVHI",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "uUUV9GQ_dUr-qccGm-D-4uxU61RCpKayLg9VSpOkI_SIaKO7vmdBE7tBC1oxHFN1Cqi9EjoMAvoRWGo_El5jDA"
+        }
+      },
+      "3": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:YPkRH9tiJc0ySVm1ZmNvixeSHClavAgD6cVzTlmAVHI"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "yZTZNAdWJN4u_gz5CWiPkZ49AbY8IvfI3AUwim2aH3VkqoUXJFaJHAA8KHDHtJy1gry-QusCIL4AcAs4gzCoAw"
+        }
+      },
+      "4": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:YPkRH9tiJc0ySVm1ZmNvixeSHClavAgD6cVzTlmAVHI",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "Kr-gSVo78cnLGceLiSHCdITl3EQgCS0TZCA7Y4kQ8lBYStntVgYYNRAv_5wdYVjRmzajMZ1rDA1Hv7ahRsQjDQ"
+        }
+      }
+    },
+    {
+      "1": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:yWKN6bzURvgBqtjyLFSh8ZIzMKhfTIu4ma_ibIlUK8A"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "lXgXhdOO_sTZl7ZFjzk-Qn4bxQ3gYe6UZmbMNOBCc4_o_Mm8j-FvRnXhqokMw9Vbczf0zlTH6JYzG4zUo6LBAQ"
+        }
+      },
+      "2": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:yWKN6bzURvgBqtjyLFSh8ZIzMKhfTIu4ma_ibIlUK8A",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "5KaqR3zvC1Przw1KwWmF_0-7ii3N1o_8RMiBkYGX4bOPHozj9riOxACgay96-Dz6gZ__EGF3w-5yOrQl1dOrAA"
+        }
+      },
+      "3": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:yWKN6bzURvgBqtjyLFSh8ZIzMKhfTIu4ma_ibIlUK8A"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "PdpMPl5sJv6y00lWrW4oAipM3Ng8vrX6z-tSiFUOK08jFaTI91E--TXb9486rqSQLBGalzvvdUiLTTcoBTrNCg"
+        }
+      },
+      "4": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:yWKN6bzURvgBqtjyLFSh8ZIzMKhfTIu4ma_ibIlUK8A",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "xO-if-mW3V5Pi49HkcZ5q7gOe52Nn2TFHcQxkEI7F3KZZm3fWI7Fka-nGCJL-X6FLQAXMbqq0he_7rJs9g7yCw"
+        }
+      }
+    },
+    {
+      "1": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:iix59Ihwg9KZhkdnpsz-9aNJsVbwdDQXi_a43Hje23w"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "2p4FTKZVUumSbLqq4pBg6Vxrwfjuwt_Jg_curIYA-BM0disI8h246gPtSgrfkt5E-eq5JtvJmHcexnB9VN6sDw"
+        }
+      },
+      "2": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:iix59Ihwg9KZhkdnpsz-9aNJsVbwdDQXi_a43Hje23w",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "xshgALbEgZz8Wbci-Wuoa2BJ1657JDsLRa3peqHgSguzqkDFpl7w-zmP4a6j-DySexBcRdoC189Y5KAOy0UlCQ"
+        }
+      },
+      "3": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:iix59Ihwg9KZhkdnpsz-9aNJsVbwdDQXi_a43Hje23w"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "xmN79Gg_23FdiHu8LZVZx32ez7pFlLjsqQcprB1UaOyYX0_P_6L6fCGH_vqH7HkEMS9VF2X7QBary7Mvr3ftCA"
+        }
+      },
+      "4": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:iix59Ihwg9KZhkdnpsz-9aNJsVbwdDQXi_a43Hje23w",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "tcsci1SyHUlPjJHKXC4TwI2Zz7j-mbyIVq7tQmijIHZbJPh_NeN_FYqy5hFd8lnNjmZUJ56jSJQwjV_qhvKODA"
+        }
+      }
+    },
+    {
+      "1": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:hs_q1wJxjQocJpzYhXQookaTzK5pQiFgreDc6U0gOjA"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "OrRUGmaqgzedrhrL4ZRaZHEd__0Anm15i0B8_ZKXCtLjZZkK17wVEPMTeFdAcyL0M3TH4Zy1TdT6vPOowbzOCg"
+        }
+      },
+      "2": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:hs_q1wJxjQocJpzYhXQookaTzK5pQiFgreDc6U0gOjA",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "rX8_w3a2eZLZByWM_6-cXEkTDocKgPpZVW5PjuZJK3ETR-VMe_nXFMNMuu596q9S4KXn7vwi9ykrVYouLbbxCg"
+        }
+      },
+      "3": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:hs_q1wJxjQocJpzYhXQookaTzK5pQiFgreDc6U0gOjA"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "GQjjscaPhUry0tYpTPOi4DdMHm8N5y0CtR6-vKuLhg0IBKtrqyhpD1vvq90EuQrtXVL0jOMKjAnvTmQpfDD4Cg"
+        }
+      },
+      "4": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:hs_q1wJxjQocJpzYhXQookaTzK5pQiFgreDc6U0gOjA",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "AX6aZ5m3w2D2ioLkKc8grho6J7djV3d2FmANuFDcb6A2hIvj5hgrSqBzXGQS8wRDpe99UoU8pHvYaK9tmDX6AA"
+        }
+      }
+    },
+    {
+      "1": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:CxJHSmDEPnvRcga8OvAtlsLFY5rOg53tV4SFkut_f-A"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "V6OKTQox6RPGV64qJBGFCqesiEJ0r60FpJy1FBmVc1m9J4XCg3QPnSPvJDSEsuZdHh14K3e8fPTpsBFvPa92DQ"
+        }
+      },
+      "2": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:CxJHSmDEPnvRcga8OvAtlsLFY5rOg53tV4SFkut_f-A",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "4Ogwk8gXZPX6AWAZGaiOmFMdKgNlPjX7Fr8tQn2cYjYvMBHPBLY2EUjkL98YCngCHH4wZTe1rMPJwU79v3uEAg"
+        }
+      },
+      "3": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:CxJHSmDEPnvRcga8OvAtlsLFY5rOg53tV4SFkut_f-A"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "eu100_0uATbDIUTqOoI40Fe1hmB4YgWk8MIL5kS4Ie1dI2ifaVOOWbp84YelhmtrNQYCOTgdxrPIQnmjyZPgDw"
+        }
+      },
+      "4": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:CxJHSmDEPnvRcga8OvAtlsLFY5rOg53tV4SFkut_f-A",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "YlOMoO84ZRCHBLlQUnbG28HGJg7E9PNiWv1YgGsvQ-zr8cAKH6TKp0s5sNDFrobyWgHPcjqo13rIGckuVsVlBQ"
+        }
+      }
+    },
+    {
+      "1": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:CbFf3PKci1vwTZx4IyB5GE-bUgJy0aXmh05OOYVv7ko"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "baWW7B4PUvj6QECYclXkP54LrW3WleGy-TPVI-OcjzXHEFXnPDqxCu3DI8pEXPKvKF-ULOs4adE4bFtn5f03Cg"
+        }
+      },
+      "2": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:CbFf3PKci1vwTZx4IyB5GE-bUgJy0aXmh05OOYVv7ko",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "5zUzp90rG0dhnn0x5-B9Wv23vCReumQgYKoHgZHMAOCqto5n7IAGFiLRO8K9Zlvej84B7RiwR2ZaU0CypDIgBg"
+        }
+      },
+      "3": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:CbFf3PKci1vwTZx4IyB5GE-bUgJy0aXmh05OOYVv7ko"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "QNEGvCg1QjpFunJwDIUptkqh_8bCLMTHnXBGHBNALF0UE2E_UlVgHwxj4yPMtHe6pMfFwZyJnEnZQ8Sx0SzWCw"
+        }
+      },
+      "4": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:CbFf3PKci1vwTZx4IyB5GE-bUgJy0aXmh05OOYVv7ko",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "uj6MBCEWqf1jVmhWxTRi7ZlyZ6SEUlUmzhC1ns6kqL0RfQ2h_w-x4IciWd3sN4M7661LvaIVYg1thpT6NP3TBA"
+        }
+      }
+    },
+    {
+      "1": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:SEEAYC3-xja4QBov8G--2nZv6GbJuYs1q7xtZ4pvEQQ"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "RWJF-p02LtSHeScU4-hhyC1vz9-CQDReFzodN63h05yOze4cVP_0X6dnzOB-fojFgedVlmhjPcNRNR9zSOEKAg"
+        }
+      },
+      "2": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:SEEAYC3-xja4QBov8G--2nZv6GbJuYs1q7xtZ4pvEQQ",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "7LyqfgR7KVPJwhIzx4hWtrXP2mfjIUcktT-4gnRV25sLXd5ZQc7s_X5AlTnaNIt6OXynMvLv-DoyfFlzlsqLBA"
+        }
+      },
+      "3": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:SEEAYC3-xja4QBov8G--2nZv6GbJuYs1q7xtZ4pvEQQ"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "u2BFSLtKRuEcoubKr56Cm2oUaRPbbMguHkHbo5fei0U7MTefTym_zDkVXDn_EEnn920KYbN6z2Wr5tB4Q1rzAA"
+        }
+      },
+      "4": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:SEEAYC3-xja4QBov8G--2nZv6GbJuYs1q7xtZ4pvEQQ",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "I136keLBJi4hkg-p79x82ayuJK-QJ_yL-WNM2duaftmFiYgwhQn-ubGEdZIq6EpyyNpmWRfUQjN9PKc4P_RUAA"
+        }
+      }
+    },
+    {
+      "1": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:4Dn5X0d-HVCkOM-a2v8cNW1-ysmzXTb4D40reCvnK0A"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "KK7f2Ts-Gegi1hMAZuLkarefROI6XUUVfbj4gZ7rKBGK5IfPumkjFn9hew5d3LGRvbtTKmiSFgEMzXOucDFIBA"
+        }
+      },
+      "2": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:4Dn5X0d-HVCkOM-a2v8cNW1-ysmzXTb4D40reCvnK0A",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "j7Ap4XYLREwN1Mnr2G154xfFnqKcP860-Tffq9G6xB3dPQ9l1fS_Wux53IgMELNYmB3xf8igiBwn73BtxfzxAw"
+        }
+      },
+      "3": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:4Dn5X0d-HVCkOM-a2v8cNW1-ysmzXTb4D40reCvnK0A"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "2kSaUW_eehwdbUFUAIAoNO5ZtRA_gdw44dGt7DKdzo4rF2_1IzQkHyjD4ljS16QYKV3oWxEa_-rz78lZ6ZGFBA"
+        }
+      },
+      "4": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:4Dn5X0d-HVCkOM-a2v8cNW1-ysmzXTb4D40reCvnK0A",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "4MQTHn31hQ4dPUttv_CPbSg1VgmhSYxixpptHbGRV7bbcpRK2Ifq_ZD_k6Vl7MPblrQbfYM30Y962ish8P6pAg"
+        }
+      }
+    },
+    {
+      "1": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:rmLoBSydPyvk9eQjfyolB1tsP8enAeeYdL9rEk9ii8E"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "n7CpMrEykrgQMldqvaoLLCioQb43ajIeluwCG-trdcdfd9buaNv4RidQli2mF-1Jeun7AVEIPZ4mVkLcVZgaBQ"
+        }
+      },
+      "2": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:rmLoBSydPyvk9eQjfyolB1tsP8enAeeYdL9rEk9ii8E",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "GxhXkiE6CpyHHCZpACe3nie3bNUrMmVWuoCg2HU0kIqQpipK0IrMrKqsMaTc8lSGe-iyfJqwxbYrt1LpiqqxDA"
+        }
+      },
+      "3": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:rmLoBSydPyvk9eQjfyolB1tsP8enAeeYdL9rEk9ii8E"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "5YoqqvTiKAQUVf-5v9TtR4DXHzHGlA1KocGdAr_BddmalO5VKYE2J9QKnwMtIjI54dtSjBqdOXtIslCLuFPXBQ"
+        }
+      },
+      "4": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:rmLoBSydPyvk9eQjfyolB1tsP8enAeeYdL9rEk9ii8E",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "Xm7WpZoDAWM7DQ_d45IVSyS5cxTCntPRJ8O-dGsL8eAhIZAlprShcDTREBGwUGP9-WTClOU5ciHGqRpV6WHwBg"
+        }
+      }
+    },
+    {
+      "1": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:bfHH_rr1wo4mXNhiKrzZG9Xya8xtMZ5SQHd4BO05MWE"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "Rr3171qA4qJFNtSGwZbCYBebvOiqPa_HmY3Rp-hO1-ZcSbPxZ5xE0EiUNdu8pARAXnj5mYs6N_jVIGmpqEk4AA"
+        }
+      },
+      "2": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:bfHH_rr1wo4mXNhiKrzZG9Xya8xtMZ5SQHd4BO05MWE",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "LZhIcGRaAxryeCAbGJo71zpn8bdS2SjiVMQceNBbp2Z1g-S1qcTbBhKl_8EaLdJLKIL856zzco0ZXIEzo_OiDQ"
+        }
+      },
+      "3": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:bfHH_rr1wo4mXNhiKrzZG9Xya8xtMZ5SQHd4BO05MWE"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "Ex9RkXUFb5gLWKofBYT103xLcX-ZJaY08Qbwu8DUy2Q28Mcxfy6AGaonCsVugk5M5eekYokvc4HU4zs0tY7aAA"
+        }
+      },
+      "4": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:bfHH_rr1wo4mXNhiKrzZG9Xya8xtMZ5SQHd4BO05MWE",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "VfcV6x-2YR0KTHzvntzosGHukwIBCj_8n2Vb_J6v8dTe797DJJq5nRADmu534OA6Q7HHWUD3lE5QguDOclHHDw"
+        }
+      }
+    },
+    {
+      "1": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:NktpbOHeUR6DamswxkshRqFSir4ddgh8HiGruneHXhg"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "bd68X3BoClzG3MvCw0CDNfW3OgLlBSjuI-K6xbqGKhw8mg-v1rofL_smP0KVOs8R_WtyBEzrFe_eTBC4zp2jCA"
+        }
+      },
+      "2": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:NktpbOHeUR6DamswxkshRqFSir4ddgh8HiGruneHXhg",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "VcWjOvoxe6Jsp9M1okT3xC6FXyQG5u-KLe70NwXRWW2im0H2FDa6uVQjNJ2aJ1kz3JvgS5TGL8aBuTIbS1NSDQ"
+        }
+      },
+      "3": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:NktpbOHeUR6DamswxkshRqFSir4ddgh8HiGruneHXhg"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "E7p7-VnbUviulgZ4UaSSrApFPdxeVC_nonXj5iqEzusPjpNqlvOsLzqJwZZBS5C0cx7t75TEytsaLoFLOhtuDg"
+        }
+      },
+      "4": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:NktpbOHeUR6DamswxkshRqFSir4ddgh8HiGruneHXhg",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "ZcdtvM9ktohC6hGphpAQ4JlB9kTZcTgd1qC6uCpG_fBcMuIhJ3H3uiuMpN5B4pRhs3WiRIA-6h3GWjWCaF_cBw"
+        }
+      }
+    },
+    {
+      "1": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:lZD-anVM0YgPJ_33okprxD_gTQR0jv9w3eISFNUhsxU"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "iNFcQZ_iYQ8AYQBgWL37lagau9TISkE1GsDCoDz5Tr7TnkrdTLWKEevs8kR4CJdu-DNqpGgYd1QA8lzn1MPjDw"
+        }
+      },
+      "2": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:lZD-anVM0YgPJ_33okprxD_gTQR0jv9w3eISFNUhsxU",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "yhok1038c0JXDOMWsUyhq-JjFy72PMc1UP5OJB4a92gEHUOErcpd-4-IJo9PAIjS6bgciUveidF30-SPM6f7Bg"
+        }
+      },
+      "3": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:lZD-anVM0YgPJ_33okprxD_gTQR0jv9w3eISFNUhsxU"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "DnIBJwGCObq88bppyZWNwg931xCpSe_wm34_Wm5KmBD5uXHo001Ezd68BKqnMDr60rEeJ66jJPeHfuZptIOsBw"
+        }
+      },
+      "4": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:lZD-anVM0YgPJ_33okprxD_gTQR0jv9w3eISFNUhsxU",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "f7_-Gep7Gg6Y0Etr_IHkZMAwGeqD1otxMVC4zNwzAT3xrb5IDzj2j3hxaZJDk7dPpc0Gt71g35LR5cKHvN-fAQ"
+        }
+      }
+    },
+    {
+      "1": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read",
+              "write.create"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:C1j9aP3IereQH7JtZNlub-zADQ8tRFEgYb66i7ML_aY"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "aY6ceqL8DgjmsIV1luKP0X-t8I7lsXsprV6OLgtq60ltUqDgCXqt90U9XTWhbYFL7sKJ5iM5XUtAx9hmziNjBg"
+        }
+      },
+      "2": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:C1j9aP3IereQH7JtZNlub-zADQ8tRFEgYb66i7ML_aY",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "q7ZcmTtPkojow17MGUz1pA",
+        "content": {
+          "note": "remember the parking code"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "A1wa-WtdfW6HkGjd5Y66CLH0HwuLZxPsM3kfdRsN9TlxQfboyJl5OiKFvSbPEGbbfCMjIzdXSMltwnQwUs3uBw"
+        }
+      },
+      "3": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "memory",
+            "operations": [
+              "read"
+            ],
+            "stableTarget": "tag:universalmanifest.net,2026:h:C1j9aP3IereQH7JtZNlub-zADQ8tRFEgYb66i7ML_aY"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "_geR3pnB1Va69E9m_21zd-0QQRCI48IUILe4z-1A40oap0TSJ0EFj_z40ISo9Bk92LRPAjIAihl2Bto7eCMkAA"
+        }
+      },
+      "4": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:C1j9aP3IereQH7JtZNlub-zADQ8tRFEgYb66i7ML_aY",
+        "operation": "write.create",
+        "purpose": "visit-preparation",
+        "nonce": "JY468OBbd9RoUVV_Vjp2wg",
+        "content": {
+          "note": "a second creation"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "UAHOa0Fg_DkeRivV-ViCzXhAarfumci1LXdCZ0EN2eAW-PgKCmSJCsW3YiTUDslvO7JUAzHW9GrA_mwFSEsrAw"
+        }
+      }
+    }
+  ]
+}

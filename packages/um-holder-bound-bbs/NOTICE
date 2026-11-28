@@ -1,0 +1,31 @@
+um-holder-bound-bbs
+Copyright the Universal Manifest authors. Licensed under the Apache License, Version 2.0
+(the repository LICENSE file). This notice covers this package's own code in src/, scripts/ and test/.
+
+This package includes third-party code under these terms:
+
+1. grotto-bbs-signatures (@grottonetworking/bbs-signatures 0.1.5)
+   Repository: https://github.com/Wind4Greg/grotto-bbs-signatures, commit 2610a052667cf53ffa3e83351791382f29c8c84e
+   Files: vendor/grotto/lib/BBS.js, vendor/grotto/lib/BlindBBS.js, vendor/grotto/lib/randomBytes.js (unchanged),
+   vendor/grotto/package.json and vendor/grotto/package-lock.json (unchanged, kept as the dependency record).
+   Copyright 2023 Grotto Networking. BSD-3-Clause; the full text is vendor/grotto/License.txt
+   (License.txt fetched from the repository at that commit).
+
+2. rdf-canonize 5.0.0 and @digitalbazaar/di-sd-primitives 3.3.0, Digital Bazaar, Inc.
+   Files: vendor/canonical/rdf-rdfc10.cjs, rdf-index.cjs, canonicalize.mjs and group.mjs are those packages'
+   lib/RDFC10.js, lib/index.js, lib/canonicalize.js and lib/group.js with the code-point comparator changes of
+   UM EXT-T2 T2.1.4 item P14 and local import paths (scripts/build-canonical.mjs lists every edit).
+   BSD-3-Clause; the full texts are vendor/canonical/LICENSE-rdf-canonize and vendor/canonical/LICENSE-di-sd-primitives.
+
+3. JSON-LD context documents in vendor/contexts/ (credv1.js, div2.js, vdlv1.js, aamvav1.js): local copies of the
+   contexts at https://www.w3.org/2018/credentials/v1, https://w3id.org/security/data-integrity/v2,
+   https://w3id.org/vdl/v1 and https://w3id.org/vdl/aamva/v1, taken unchanged from the reference generator.
+   Their source repositories license their documents under the W3C Software and Document License:
+   w3c/vc-data-model and w3c/vc-data-integrity (https://www.w3.org/Consortium/Legal/copyright-software) and
+   w3c-ccg/vdl-vocab (https://www.w3.org/Consortium/Legal/2015/copyright-software-and-document), each as stated in
+   that repository's LICENSE.md (checked 2026-11-15). Redistribution keeps this notice and those links.
+
+Installed npm dependencies keep their own licences (package-lock.json): BSD-3-Clause (jsonld, rdf-canonize,
+@digitalbazaar/di-sd-primitives, @digitalbazaar/http-client, base64url-universal, fast-uri), Apache-2.0
+(canonicalize), MIT (@noble/curves, @noble/hashes, ajv, ajv-formats, base64url, klona, ky, setimmediate,
+undici, fast-deep-equal, json-schema-traverse, require-from-string), ISC (lru-cache, yallist).

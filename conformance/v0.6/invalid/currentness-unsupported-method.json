@@ -1,0 +1,9 @@
+{
+  "credentialId": "urn:uuid:7d3c0b52-6a1e-4f0c-9b8d-0000000050c0",
+  "issuer": "did:example:issuer-v06",
+  "class": "issuer-state",
+  "assertionTime": "2026-06-01T00:00:00Z",
+  "expiry": "2026-07-01T00:00:00Z",
+  "proof": "verified",
+  "statusRef": "https://status.example/v06/credentials/50c0"
+}

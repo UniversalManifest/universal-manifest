@@ -1,0 +1,21 @@
+{
+  "@id": "tag:universalmanifest.net,2026:h:mbI-OBNIC23biqpGaYi36KQ-d5_KcYk9AILderRfiq0",
+  "@type": [
+    "um:Entity",
+    "um:SealedFacetDescriptor"
+  ],
+  "boundTo": "tag:universalmanifest.net,2026:h:yHovOQi9f9IMr_T8VymPuPEPgjRiTTEjvIxH2xPMIHE",
+  "subject": "did:example:holder-v06",
+  "issuedAt": "2026-06-01T00:00:00Z",
+  "expiresAt": "2026-06-01T01:00:00Z",
+  "facet": {
+    "@type": "um:Facet",
+    "name": "reader notes",
+    "entity": {
+      "@id": "tag:universalmanifest.net,2026:h:q4b209m6TZWzf-K6SM8G08x4bQOjqFcGt3tOMoXPtPc",
+      "@type": "um:Entity",
+      "note": "test reader notes"
+    }
+  },
+  "audience": "did:example:reader-v06#key-agreement-1"
+}

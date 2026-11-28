@@ -1,0 +1,14 @@
+{
+  "recordType": "um:pinned-key-record",
+  "recordVersion": 1,
+  "signingKey": {
+    "algorithm": "Ed25519",
+    "publicKeySpkiB64": "MCowBQYDK2VwAyEAo6VTebBmo1xYOmNvmUrtV+Z/u3D6WrlpzgDt0VtAgQQ="
+  },
+  "issuedAt": "2026-05-01T00:00:00Z",
+  "recordSignature": {
+    "algorithm": "Ed25519",
+    "canonicalization": "JCS-RFC8785",
+    "value": "JuqXsdPd6Bam49LYFxvfJ4BFnQ7Y3sjkzLlwHn-Y9dUogiIpTAKf5JPNTnlnGVgNqGo5k_D4XT_p4NqqamIYBw"
+  }
+}

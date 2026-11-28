@@ -1,0 +1,18 @@
+{
+  "@type": "um:Receipt",
+  "manifestId": "urn:um:presentation:5b0e8c2f7a1d4936e08b5c7f2a94d1e6",
+  "outcome": "rejected",
+  "signatureCheck": "valid",
+  "freshnessCheck": "fresh",
+  "facetStatuses": [],
+  "evaluatorId": "urn:um:session:9f2c7b1e40a6d38f5c0b74e2a1d6938c#responder",
+  "exchangeId": "urn:um:exchange:3d81f0a6c5b2947e18d63f0a7b4c25e9",
+  "receiptId": "urn:um:receipt:3b9da23d3889a79d010e77513e4f73b8",
+  "receiptSignature": {
+    "algorithm": "Ed25519",
+    "canonicalization": "JCS-RFC8785",
+    "keyRef": "urn:um:session:9f2c7b1e40a6d38f5c0b74e2a1d6938c#responder",
+    "publicKeySpkiB64": "MCowBQYDK2VwAyEABsa1VcMqBeGekdF7DkS+TzSWuPn24HmdDs1roqbYkA4=",
+    "value": "pPFlpdHelfqn-M9eHG7jjAcgjsqJ556eNp_vBP5ddo0mk9CVjHNufwEzqE_JSncSqmvTF_cpP6bTio8Ho3M5DA"
+  }
+}

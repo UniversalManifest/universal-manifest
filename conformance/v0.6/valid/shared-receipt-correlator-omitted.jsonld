@@ -1,0 +1,19 @@
+{
+  "@context": "https://universalmanifest.net/ns/v0.6",
+  "@id": "urn:uuid:7d3c0b52-6a1e-4f0c-9b8d-0000000047a1",
+  "@type": "um:Manifest",
+  "manifestVersion": "0.6",
+  "subject": "did:example:alice-v05",
+  "issuedAt": "2026-06-01T00:00:00.000Z",
+  "expiresAt": "2030-06-01T00:00:00.000Z",
+  "vendorNote": "x",
+  "https://tracker.example/visitor/5f0b8e2a-9c41-4d7e-b3a6-1e2d4c6f8a90": "x",
+  "signature": {
+    "algorithm": "Ed25519",
+    "canonicalization": "JCS-RFC8785",
+    "keyRef": "did:example:alice-v05#keys-1",
+    "created": "2026-06-01T00:00:00.000Z",
+    "publicKeySpkiB64": "MCowBQYDK2VwAyEAvWsBD/ov/5zQwtkxvssqOFz/Ejca8C0NfnAJ9z0iBZY=",
+    "value": "Cm2kFdm74KCoLzFf9Ebxg0-tWEcX8ql_33oKkmDe6qA6d4v72yHiC0bCRr5d1zVsRLQ62qLUZlfNkqQEARS3BA"
+  }
+}

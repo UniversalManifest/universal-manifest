@@ -246,7 +246,7 @@ level vocabulary already defined in `conformance/README.md`.
 The public copy carries the runner, the TypeScript adapter and the TypeScript reference package as source, without tests, built output or dependencies. Build the package once, then run the suite:
 
 ```bash
-cd packages/universal-manifest && npm ci && npx tsc -p tsconfig.json
+cd packages/um-holder-bound-bbs && npm ci && cd ../universal-manifest && npm ci && npm run build
 ```
 
 ```bash

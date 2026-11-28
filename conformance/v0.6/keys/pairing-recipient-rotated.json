@@ -1,0 +1,11 @@
+{
+  "warning": "PUBLIC TEST MATERIAL NEVER FOR REAL DATA",
+  "description": "Draft v0.6 holder test mode: recipient R after rotation (Base Section 2.6, Rotation): new Ed25519 signing key, P-256 key-agreement scalar and the 64-byte ML-KEM-768 seed under a new kid. Published so any adapter can open what the holder seals to R's new pin. NEVER FOR REAL DATA.",
+  "kid": "did:example:clinic-v06#key-agreement-2",
+  "p256PrivateScalarHex": "17831be9694126f89fdd69d616aa3c364edfd34c07a1f9328da75404b533f5f8",
+  "p256PublicX963Hex": "0469b8824c647184886ac66d4967aa8eab591e528b0213f9824e5b15446857e1a62d99699bdf0107e48a1ac126a1a39d5f3d3b1c72924a9dae6b0cd0c17d4e9609",
+  "mlkem768SeedHex": "de948a21da4b3da4b4a3a8c484d16fae83faeffb32fcb851277750eb74134f486ec84ce32b85a9348d8467f7f4c081c32f2531471edb2d4dd159634d63968acb",
+  "signingAlgorithm": "Ed25519",
+  "signingPrivateHex": "6caf43dd7e3ba4e8978433bd137b6bcf32a1535179c1271a072acb5606dc85de",
+  "signingKeySpkiB64": "MCowBQYDK2VwAyEAS1ItVUK43xqfZBK7iYJgGXBrG4WMZE29/bY720ns+mg="
+}

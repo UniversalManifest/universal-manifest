@@ -1,0 +1,57 @@
+{
+  "@context": "https://universalmanifest.net/ns/v0.6",
+  "@id": "urn:uuid:7d3c0b52-6a1e-4f0c-9b8d-0000000042c1",
+  "@type": "um:Manifest",
+  "manifestVersion": "0.6",
+  "subject": "did:example:alice-v05",
+  "issuedAt": "2026-06-01T00:00:00.000Z",
+  "expiresAt": "2030-06-01T00:00:00.000Z",
+  "devices": [
+    {
+      "@type": "um:Device",
+      "@id": "urn:uuid:7d3c0b52-6a1e-4f0c-9b8d-0000000042d1",
+      "localProvenance": {
+        "attestedBy": "holder-device",
+        "keyProtection": "hardware-non-exportable",
+        "remoteAttestation": "unavailable"
+      }
+    }
+  ],
+  "facets": [
+    {
+      "@id": "urn:um:facet:medical-records-v05",
+      "@type": "um:Facet",
+      "name": "privateHealth",
+      "requiredLiveness": {
+        "minFreshness": "live",
+        "userVerified": true
+      },
+      "requiredAssuranceClass": "hardware-bound"
+    }
+  ],
+  "consents": [
+    {
+      "@id": "urn:um:consent:unlock-window-below-floor-v05",
+      "@type": "um:Consent",
+      "facetRef": "urn:um:facet:medical-records-v05",
+      "scope": [
+        "read",
+        "unlock.window"
+      ],
+      "purpose": "Attempt to open the locked health facet with a software-class unlock",
+      "grantedAt": "2026-06-01T00:00:00.000Z",
+      "expiresAt": "2026-06-01T00:05:00.000Z",
+      "unlockWindowFacets": [
+        "urn:um:facet:medical-records-v05"
+      ]
+    }
+  ],
+  "signature": {
+    "algorithm": "Ed25519",
+    "canonicalization": "JCS-RFC8785",
+    "keyRef": "did:example:alice-v05#keys-1",
+    "created": "2026-06-01T00:00:00.000Z",
+    "publicKeySpkiB64": "MCowBQYDK2VwAyEAvWsBD/ov/5zQwtkxvssqOFz/Ejca8C0NfnAJ9z0iBZY=",
+    "value": "Jh9sYBKsE1IyKmW70aATRxyxHB3yMPOUHN25V0y2wwJBOBZUtQmNSTkMBkDMQpgQPBnes8hmDe01pzRk9SIKBQ"
+  }
+}

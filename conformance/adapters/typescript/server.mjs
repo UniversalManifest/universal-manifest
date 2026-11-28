@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import http from 'node:http'
 
-import { CONTEXT_HEADER, evaluateFixture, parseConformanceContext } from './lib.mjs'
+import { CONTEXT_HEADER, evaluateFixtureAsync, parseConformanceContext } from './lib.mjs'
 
 function readRequestBody(req) {
   return new Promise((resolve, reject) => {
@@ -33,7 +33,7 @@ async function handleValidate(req, res) {
   const context = parseConformanceContext(req.headers[CONTEXT_HEADER])
 
   // A malformed document is a conformance reject, not a transport failure.
-  sendJson(res, 200, evaluateFixture(body, context))
+  sendJson(res, 200, await evaluateFixtureAsync(body, context))
 }
 
 function main() {

@@ -1,0 +1,11 @@
+{
+  "warning": "PUBLIC TEST MATERIAL NEVER FOR REAL DATA",
+  "description": "Draft v0.6 wire batch 4 Mode S reader T (Base Sections 2.3.1 and 2.6): Ed25519 signing key, P-256 key-agreement scalar and the 64-byte ML-KEM-768 seed. Published so any adapter can open the facet sealed to T. NEVER FOR REAL DATA.",
+  "kid": "did:example:reader-v06#key-agreement-1",
+  "p256PrivateScalarHex": "32b04e4926c093fce37a45050a96bc2e606f2380b990271521d572ac97ce1dd5",
+  "p256PublicX963Hex": "0495928150f904af48f1321cad751dbd0d0a9c31a9e7e479044e157835c6658136bf65719766bf0c4b22532b0b365f59617fee27e448e1948c6b21257555fb27da",
+  "mlkem768SeedHex": "03e01328263280efa2f1e6dd07ea639cf0f3b2271c005e50b5e3cbf4c6cc3b72bf1ed7ac6703a258a87c74c170302bf6bfd8c5f101217e0389ba2ace974b9b85",
+  "signingAlgorithm": "Ed25519",
+  "signingPrivateHex": "161bee3acf8977e04e78d1281810b014827fdbd92a8497181b24800c0b36b06a",
+  "signingKeySpkiB64": "MCowBQYDK2VwAyEAi0m6TQl82PQKzXtuHhNRtW4USa+b9UzPB7sRAWF9Xis="
+}

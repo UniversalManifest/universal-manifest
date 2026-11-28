@@ -1,13 +1,37 @@
-import { createHash, createPublicKey, verify } from 'node:crypto'
+import { createHash, createPrivateKey, createPublicKey, randomBytes, sign as signBytes, verify } from 'node:crypto'
 import { verifyEd25519V05 } from './ed25519-v05.js'
 import { resolveOfflineDidKey } from './offline-key-resolution.js'
 import { checkSubjectKeyAuthorizationV05, type UmSubjectKeyAuthorizationV05 } from './subject-key-authorization.js'
 export type { UmSubjectKeyAuthorizationV05 } from './subject-key-authorization.js'
 import { assertTrustedContextsV05 } from './context-v05.js'
+import { assertTrustedContextsV06 } from './context-v06.js'
 import { evaluateSdJwtHolderBindingsV05, unexecutedIssuerAuthorizationV05, type UmSdJwtHolderBindingKeysV05, type UmIssuerKeyAuthorizationV05 } from './sd-jwt-holder-binding.js'
 export type { UmSdJwtHolderBindingKeysV05, UmIssuerKeyAuthorizationV05, UmIssuerClaimAuthorizationV05, UmIssuerProofAuthorizationV05 } from './sd-jwt-holder-binding.js'
 /** Exact v0.5 Profile A primitive predicate; does not establish identity or manifest conformance. */
 export { verifyEd25519V05 as verifyEd25519SignatureV05 } from './ed25519-v05.js'
+import { parseIJsonDocument } from './ijson.js'
+export { assertNoDuplicateMemberNames, parseIJsonDocument } from './ijson.js'
+import { verifyPostQuantumSignatureV06, type UmPostQuantumSignatureCheck } from './ml-dsa-v06.js'
+export type { UmPostQuantumSignatureCheck } from './ml-dsa-v06.js'
+/** JWE encrypt/decrypt (v0.5 pair, draft v0.6 hybrid) and v0.6 sealed documents. Facet evaluation never decrypts. */
+export * from './jwe.js'
+import { isRfc3339DateTimeV05 } from './rfc3339.js'
+import { evaluateCurrentnessV06, manifestStatusResolutionPermittedV06, orderedReasonsV06, relyingPolicyErrorV06, REFUTES_FACT_V06, type UmCurrentnessReasonV06,
+  type UmRelyingPolicyV06, type UmStatusSupplierV06 } from './currentness-v06.js'
+export * from './currentness-v06.js'
+export * from './claim-profiles-v06.js'
+import * as Pinned from './pinned-v06.js'
+import { type UmPinV06 } from './pinned-v06.js'
+export {
+  PINNED_KEY_RECORD_DOMAIN_V06, PINNED_REFUSALS_V06, RESERVED_SIGNING_DOMAINS_V06, SEALED_FACET_PROFILE_V06, SEALED_FACET_PROTECTED_V06, FACET_HANDLE_PREFIX_V06,
+  pinnedKeyRecordShapeErrorV06, currentPinsV06, pinsForSubjectV06, exchangeSenderMatchesPinV06, signingKeyBytesV06, profileSignatureVerifiesV06,
+  isFacetHandleV06, sealedFacetSurfaceErrorV06, sealedFacetEpksV06, openSealedFacetV06, reconstructedFacetErrorV06, exchangeLimitsErrorV06,
+  EXCHANGE_REFUSALS_V06, type UmExchangeRefusalV06, type UmExchangeReceiverInputV06, type UmExchangeReceiverResultV06,
+  type UmPinnedKeyRecordV06, type UmPinV06, type UmPinnedRefusalV06, type UmPairingResultV06, type UmSealedFacetCheckV06,
+  type UmSealedFacetResultV06, type UmSealedFacetManifestV06,
+} from './pinned-v06.js'
+import { UmHolderV06, type UmHolderConfigV06 } from './holder-v06.js'
+import { JWE_HYBRID_V06_KEM_CIPHERTEXT_MEMBER, JweError, encryptJweHybridV06, webCryptoEntropy,openSealedDocumentUncheckedV06, SEALED_CTY_MANIFEST_V06, type JweEntropySource, type JweErrorCode, type JweP256RecipientKey, type JweMlKem768Key, type JweRecipientPublicHybridV06 } from './jwe.js'
 import { UmContextualLivenessValidatorV1, unexecutedLivenessV1, freezeLivenessV1, type UmLivenessProofResultV1 } from './liveness.js'
 export type { UmContextualLivenessValidatorV1, UmLivenessProofResultV1 } from './liveness.js'
 
@@ -181,26 +205,6 @@ const RFC3339_FULL_DATE = /^\d{4}-\d{2}-\d{2}$/
 
 const RFC3339_DATE_TIME =
   /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/
-
-/**
- * The RFC 3339 date-time production, as the v0.5 schema's `format: date-time` requires: a real calendar
- * date, lower-case t and z allowed, and second 60 only at 23:59 UTC. The same rule as Rust's `time.rs`.
- */
-function isRfc3339DateTimeV05(text: string): boolean {
-  const m = /^(\d{4})-(\d{2})-(\d{2})[Tt](\d{2}):(\d{2}):(\d{2})(?:\.\d+)?(?:[Zz]|([+-])(\d{2}):(\d{2}))$/.exec(text)
-  if (!m) return false
-  const [year, month, day, hour, minute, second] = m.slice(1, 7).map(Number)
-  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0)
-  const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
-  if (month < 1 || month > 12 || day < 1 || day > days[month - 1] || hour > 23 || minute > 59 || second > 60) return false
-  const sign = m[7] === '-' ? -1 : 1
-  const offsetHour = m[8] === undefined ? 0 : Number(m[8])
-  const offsetMinute = m[9] === undefined ? 0 : Number(m[9])
-  if (offsetHour > 23 || offsetMinute > 59) return false
-  if (second < 60) return true
-  const utcMinutes = (hour * 60 + minute - sign * (offsetHour * 60 + offsetMinute) + 1440) % 1440
-  return utcMinutes === 1439
-}
 
 function assertIsoDateTime(value: unknown, fieldName: string): asserts value is string {
   if (typeof value !== 'string' || value.length === 0) throw new Error(`Missing ${fieldName}`)
@@ -473,170 +477,6 @@ function canonicalizeJson(value: unknown): string {
       return `${JSON.stringify(key)}:${canonicalizeJson(obj[key])}`
     })
     .join(',')}}`
-}
-
-/**
- * Reject a JSON document that carries a duplicate object member name.
- *
- * Base Section 1.6.3, verbatim:
- *
- * > *"JCS presumes I-JSON-compatible input: the JSON-LD production consumed for
- * > signing MUST be an I-JSON document [RFC 7493], and a document with
- * > duplicate member names MUST be rejected at the Arrive stage (Section 3.1.1)
- * > — parser behavior on duplicates is otherwise implementation-defined, which
- * > would make the signing input ambiguous between two conformant verifiers."*
- *
- * `JSON.parse` cannot express this rule: it collapses duplicates last-wins and
- * hands back an object whose keys are already unique, so by the time a value
- * exists the evidence is gone. The check therefore has to run over the document
- * **text**, which is why it is a separate function from every other validator
- * here and why {@link parseIJsonDocument} exists at all.
- *
- * **Why this is a rejection and not a collapse.** The rule sits underneath every
- * signature verification. Two implementations that collapse duplicates
- * differently derive different canonical bytes from the same bytes on the wire,
- * so an attacker who can get one verifier to read
- * `{"subject":"alice","subject":"mallory"}` as `alice` and another to read it as
- * `mallory` holds one signature that validates over two different meanings.
- * Rejecting is the only outcome that cannot be exploited.
- *
- * Member names are compared **after** escape decoding, so `{"	":1,"\t":2}`
- * is a duplicate — the two literals name the same member. Repeating a key across
- * sibling objects, or between nesting levels, is legitimate and accepted.
- *
- * Grammar errors are not this function's job: it scans a document that
- * `JSON.parse` has already accepted (see {@link parseIJsonDocument}). Called
- * directly on malformed text it simply declines to judge the member names it
- * cannot decode, and the caller's `JSON.parse` is what reports the syntax error.
- *
- * Added 2026-07-26 to close the third instance of a pattern already
- * closed twice: the Rust SDK core failed closed while this reference — the
- * oracle the conformance corpus scores every implementation against — was the
- * permissive side, which is the wrong way round for an oracle.
- *
- * @param text - The raw JSON document text.
- * @throws {Error} If any object in the document repeats a member name.
- */
-export function assertNoDuplicateMemberNames(text: string) {
-  // One frame per open container. `awaitingKey` is true only where the next
-  // string literal in an object is a member name rather than a value, which is
-  // what lets a value that happens to be a string be told apart from a key.
-  const frames: { isObject: boolean; keys: Set<string>; awaitingKey: boolean }[] = []
-  const byteOffset = (at: number) => new TextEncoder().encode(text.slice(0, at)).length
-
-  let index = 0
-  while (index < text.length) {
-    const ch = text[index]
-
-    if (ch === '"') {
-      const start = index
-      index += 1
-      while (index < text.length) {
-        if (text[index] === '\\') {
-          index += 2
-          continue
-        }
-        if (text[index] === '"') {
-          index += 1
-          break
-        }
-        index += 1
-      }
-      const frame = frames[frames.length - 1]
-      if (frame !== undefined && frame.isObject && frame.awaitingKey) {
-        let name
-        try {
-          name = JSON.parse(text.slice(start, index))
-        } catch {
-          // Undecodable literal: malformed text, which JSON.parse reports.
-          frame.awaitingKey = false
-          continue
-        }
-        if (typeof name === 'string') {
-          if (frame.keys.has(name)) {
-            throw new Error(
-              `duplicate object member name ${JSON.stringify(name)}: a document with duplicate `
-                + 'member names MUST be rejected at the Arrive stage (Base Section 1.6.3, '
-                + 'RFC 7493 I-JSON) — collapsing it would make the signing input ambiguous '
-                + `between two conformant verifiers (at byte ${byteOffset(start)})`
-            )
-          }
-          frame.keys.add(name)
-        }
-        frame.awaitingKey = false
-      }
-      continue
-    }
-
-    if (ch === '{' || ch === '[') {
-      frames.push({ isObject: ch === '{', keys: new Set(), awaitingKey: ch === '{' })
-      index += 1
-      continue
-    }
-
-    if (ch === '}' || ch === ']') {
-      frames.pop()
-      index += 1
-      continue
-    }
-
-    if (ch === ',') {
-      const frame = frames[frames.length - 1]
-      if (frame !== undefined && frame.isObject) frame.awaitingKey = true
-      index += 1
-      continue
-    }
-
-    index += 1
-  }
-}
-
-/**
- * The Arrive-stage ingestion of a JSON document (Base Section 3.1.1): parse the
- * text, and reject it if it is not I-JSON because it repeats a member name.
- *
- * This is the reference implementation's peer of the Rust core's `parse`, and
- * the entry point every caller that starts from **text** rather than from an
- * already-parsed value should use. The evaluation and validation entry points
- * here (`assertUniversalManifestV04`, `evaluateUniversalManifestV04`, …) take a
- * value, so they are structurally incapable of applying the duplicate rule; a
- * caller that reaches them via a bare `JSON.parse` has silently skipped Arrive.
- *
- * @param text - The raw JSON document text.
- * @returns The parsed value.
- * @throws {Error} On a JSON syntax error, a duplicate member name, a lone surrogate, or a number outside the double range.
- */
-export function parseIJsonDocument(text: string): unknown {
-  const value = JSON.parse(text)
-  assertNoDuplicateMemberNames(text)
-  assertIJsonValues(value)
-  return value
-}
-
-const LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/
-
-/**
- * RFC 7493 I-JSON: no string or member name may hold a lone surrogate, escaped or raw, and no number may
- * fall outside the IEEE 754 double range. `JSON.parse` keeps the first and turns the second into Infinity.
- * The walk is iterative, so a deep document cannot exhaust the stack.
- */
-function assertIJsonValues(root: unknown): void {
-  const stack: unknown[] = [root]
-  while (stack.length > 0) {
-    const item = stack.pop()
-    if (typeof item === 'string') {
-      if (LONE_SURROGATE.test(item)) throw new Error('I-JSON: a string holds a lone surrogate')
-    } else if (typeof item === 'number') {
-      if (!Number.isFinite(item)) throw new Error('I-JSON: a number is outside the IEEE 754 double range')
-    } else if (Array.isArray(item)) {
-      for (const child of item) stack.push(child)
-    } else if (item && typeof item === 'object') {
-      for (const [name, child] of Object.entries(item)) {
-        if (LONE_SURROGATE.test(name)) throw new Error('I-JSON: a member name holds a lone surrogate')
-        stack.push(child)
-      }
-    }
-  }
 }
 
 /**
@@ -1073,7 +913,7 @@ function assertJweEntity(entity: unknown, facetId: string): asserts entity is Um
   }
 }
 
-function assertFacetV03(facet: unknown): asserts facet is UmFacetV03 {
+function assertFacetV03(facet: unknown, sealedFacetProfile = false): asserts facet is UmFacetV03 {
   if (!facet || typeof facet !== 'object') throw new Error('facet must be an object')
   const obj = facet as Record<string, unknown>
   if (typeof obj['@id'] !== 'string' || obj['@id'].length === 0) {
@@ -1086,6 +926,12 @@ function assertFacetV03(facet: unknown): asserts facet is UmFacetV03 {
 
   const encryptionProfile = obj.encryptionProfile
   if (encryptionProfile !== undefined) {
+    // v0.6 (Base Section 2.3.1): only jwe-sealed-facet-v1, with exactly @id, @type, encryptionProfile and entity.
+    if (sealedFacetProfile) {
+      const surface = Pinned.sealedFacetSurfaceErrorV06(obj)
+      if (surface) throw new Error(`Encrypted facet: ${surface} (Base Section 2.3.1)`)
+      return
+    }
     if (encryptionProfile !== 'jwe-inline-v1') {
       throw new Error('facet.encryptionProfile must be "jwe-inline-v1" when present')
     }
@@ -1512,9 +1358,14 @@ export interface UmReceiptWarning {
 }
 
 /** Structured receipt object per v0.3 Section 3.3 / v0.4 Base Section 3.3. */
-interface UmReceiptFields<Resolution extends string, ProofStatus extends string> {
-  '@type': string | string[]
+interface UmReceiptFields<Resolution extends string, ProofStatus extends string> extends UmReceiptBody<Resolution, ProofStatus> {
   manifestId: string
+  receiptSignature?: UmSignatureV03
+}
+
+/** Every receipt member except `manifestId`, which v0.6 may omit (Base Section 3.3.1 source attribution). */
+interface UmReceiptBody<Resolution extends string, ProofStatus extends string> {
+  '@type': string | string[]
   outcome: UmReceiptOutcome
   signatureCheck: UmSignatureCheck
   freshnessCheck: UmFreshnessCheck
@@ -1529,7 +1380,6 @@ interface UmReceiptFields<Resolution extends string, ProofStatus extends string>
   warnings?: UmReceiptWarning[]
   receiptId?: string
   evaluatorId?: string
-  receiptSignature?: UmSignatureV03
   /**
    * Whether `signature.keyRef` was resolved to key material, per v0.4 Base
    * Section 1.6.4 / Section 3.3.1. `'unresolved'` caps `keyRef`-derived
@@ -1543,6 +1393,8 @@ interface UmReceiptFields<Resolution extends string, ProofStatus extends string>
   livenessStatus?: UmReceiptLivenessStatus
   /** Highest trust tier actually verified for relied-upon claims (v0.4 Base Section 3.3.1.1). */
   effectiveTrustTier?: UmTrustTier
+  /** Outcome for a present `postQuantumSignature` (v0.6 Base Section 3.3.1, EXT-T2 Section T2.3.3); omitted when absent. */
+  postQuantumSignatureCheck?: UmPostQuantumSignatureCheck
   events?: Array<Record<string, unknown>>
   [key: string]: unknown
 }
@@ -1598,6 +1450,12 @@ export function assertReceiptV03(value: unknown): asserts value is UmReceiptV03 
   const validFreshnessChecks: UmFreshnessCheck[] = ['fresh', 'expired', 'stale', 'not-evaluated']
   if (!validFreshnessChecks.includes(obj.freshnessCheck as UmFreshnessCheck)) {
     throw new Error('Receipt freshnessCheck must be one of fresh|expired|stale|not-evaluated')
+  }
+
+  const validPostQuantumChecks: UmPostQuantumSignatureCheck[] = ['valid', 'invalid', 'unsupported-profile', 'malformed', 'not-verified']
+  if (obj.postQuantumSignatureCheck !== undefined
+    && !validPostQuantumChecks.includes(obj.postQuantumSignatureCheck as UmPostQuantumSignatureCheck)) {
+    throw new Error('Receipt postQuantumSignatureCheck must be one of valid|invalid|unsupported-profile|malformed|not-verified')
   }
 
   if (!Array.isArray(obj.facetStatuses)) {
@@ -2428,7 +2286,7 @@ export type UmPointerV04 = UmPointerV03
  * - Tier 3 multi-party ceremony
  * - JWE algorithm constraints
  */
-interface UniversalManifestFields<Version extends '0.4' | '0.5'> {
+interface UniversalManifestFields<Version extends '0.4' | '0.5' | '0.6'> {
   '@context': JsonLdContext
   '@id': string
   '@type': JsonLdType
@@ -2455,8 +2313,13 @@ interface UniversalManifestFields<Version extends '0.4' | '0.5'> {
 
 export interface UniversalManifestV04 extends UniversalManifestFields<'0.4'> {}
 export interface UniversalManifestV05 extends UniversalManifestFields<'0.5'> {}
-type CurrentManifest = UniversalManifestFields<'0.4' | '0.5'>
-type CurrentVersion = '0.4' | '0.5'
+/** Draft v0.6: the v0.5 fields under the v0.6 context, plus the `postQuantumSignature` co-signature (EXT-T2 Section T2.3). */
+export interface UniversalManifestV06 extends UniversalManifestFields<'0.6'> {
+  postQuantumSignature?: Record<string, unknown>
+}
+type CurrentManifest = UniversalManifestFields<'0.4' | '0.5' | '0.6'>
+// Every version after v0.4 takes the v0.5 rules unless a branch names its version.
+type CurrentVersion = '0.4' | '0.5' | '0.6'
 
 // --- v0.4 validation helpers ---
 
@@ -2574,7 +2437,7 @@ function assertCeremonyProofV04(proof: unknown, version: CurrentVersion = '0.4')
       throw new Error('ceremonyProof.attesters entries must be non-empty strings')
     }
   }
-  if (version === '0.5') {
+  if (version !== '0.4') {
     const [minimum, total] = obj.threshold.split('-of-').map(value => BigInt(value))
     const distinct = new Set(obj.attesters).size
     if (minimum < 1n || total < 1n || minimum > total || distinct !== obj.attesters.length ||
@@ -2877,6 +2740,62 @@ export function requiredLivenessFloorRefusal(
   return undefined
 }
 
+/**
+ * The proof verdict and the usable liveness that the floors read, for the `livenessAttestation` of `doc` validated
+ * against `doc.subject`: through the installed contextual validator when there is one, otherwise through the legacy
+ * callback, which cannot satisfy a floor. Both the manifest root and a sealed-facet descriptor (Base Section 2.3.1,
+ * Floors) go through it.
+ */
+function livenessFloorInputs(doc: Record<string, unknown>, nowMs: number, validation: UmContextualLivenessValidatorV1 | undefined,
+  legacy: UmLivenessProofValidator | undefined): { contextual?: UmLivenessProofResultV1; proof: UmLivenessProofValidity; usable?: UmReceiptLivenessStatus } {
+  let contextual = validation?.evaluate(doc, nowMs)
+  const att = doc.livenessAttestation as Record<string, unknown> | undefined
+  if (contextual && att) {
+    const binding = contextual.binding
+    const proofValue = typeof att.proofValue === 'string' ? att.proofValue : ''
+    const carrierHash = proofValue.length <= 21846
+      ? createHash('sha256').update(Buffer.from(proofValue, 'base64url')).digest('hex') : undefined
+    if (binding.expectedSubject !== doc.subject || binding.attestedAt !== att.attestedAt
+      || binding.proofType !== att.proofType || (contextual.status === 'validated' && binding.carrierSha256 !== carrierHash)) {
+      contextual = { ...unexecutedLivenessV1(), status: 'failed', failureCode: 'result-binding-mismatch' }
+    }
+  }
+  const proof: UmLivenessProofValidity = !contextual ? livenessProofValidity(doc, legacy)
+    : contextual.status === 'absent' ? { kind: 'absent' }
+      : contextual.status === 'validated' ? { kind: 'validated', proofType: String(contextual.binding.proofType) }
+        : { kind: 'unvalidated', proofType: String(contextual.binding.proofType ?? ''), reason: 'contextual liveness proof did not validate' }
+  const usable = proof.kind === 'absent' ? undefined
+    : { freshnessClass: contextual?.usableFreshness ?? 'unknown', userVerified: contextual?.authenticatedFlags?.userVerified }
+  return { contextual, proof, usable }
+}
+
+/**
+ * Base Section 2.3.1, Floors: the `requiredAssuranceClass` and `requiredLiveness` floors of a decrypted encrypted facet,
+ * evaluated only against the `livenessAttestation` and `devices` carried in its sealed-facet descriptor and validated
+ * against the descriptor's `subject`. The manifest root's evidence, the presented class and another evaluator's receipt
+ * play no part. Undefined when both floors are met; otherwise the reason, and for an unmet assurance floor the class
+ * the descriptor's evidence determined. The same rule as Rust `sealed_facet_floor_refusal`.
+ */
+function sealedFacetFloorRefusalV06(facet: Record<string, unknown>, descriptor: Record<string, unknown>, nowMs: number,
+  validation: UmContextualLivenessValidatorV1 | undefined, legacy: UmLivenessProofValidator | undefined): { reason: string; determined?: UmAssuranceClass } | undefined {
+  const evidence: Record<string, unknown> = {}
+  for (const member of ['subject', 'livenessAttestation', 'devices']) if (descriptor[member] !== undefined) evidence[member] = descriptor[member]
+  const { proof, usable } = livenessFloorInputs(evidence, nowMs, validation, legacy)
+  const required = facet.requiredAssuranceClass
+  if (isAssuranceClass(required)) {
+    // This evaluator verifies no deviceAttestation, and a validated contextual proof attests user verification but no
+    // hardware provenance, so the descriptor's evidence determines software (EXT-T1 Section T1.3.3, every other case).
+    const determined: UmAssuranceClass = 'software'
+    if (ASSURANCE_CLASS_RANK[determined] < ASSURANCE_CLASS_RANK[required]) {
+      return { reason: `the sealed-facet descriptor's evidence determines assurance ${determined}, below requiredAssuranceClass ${required} `
+        + '(Base Section 2.3.1, EXT-T1 Section T1.3.3)', determined }
+    }
+  }
+  if (facet.requiredLiveness === undefined) return undefined
+  const refusal = requiredLivenessFloorRefusal(facet.requiredLiveness, usable, proof)
+  return refusal === undefined ? undefined : { reason: `sealed-facet descriptor evidence: ${refusal}` }
+}
+
 function assertRequiredAssuranceClassShape(value: unknown): asserts value is UmAssuranceClass {
   if (!REQUIRED_ASSURANCE_CLASSES.includes(value as UmAssuranceClass)) {
     throw new Error('requiredAssuranceClass must be one of software|hardware-uv|hardware-bound')
@@ -2926,7 +2845,7 @@ function assertClaimV04(claim: unknown, version: CurrentVersion = '0.4'): assert
     if (!Array.isArray(obj.boundDids) || obj.boundDids.length < 2) {
       throw new Error('identity.crossDidBinding claim must contain at least 2 boundDids')
     }
-    if (version === '0.5' && obj.bindingProof !== undefined && obj.boundDids.length !== 2) {
+    if (version !== '0.4' && obj.bindingProof !== undefined && obj.boundDids.length !== 2) {
       throw new Error('identity.crossDidBinding with bindingProof requires exactly 2 boundDids')
     }
     for (const did of obj.boundDids) {
@@ -3019,6 +2938,7 @@ export function assertStatusRefResponseV04(value: unknown): asserts value is UmS
 /** The v0.4 versioned namespace URI (Base Section 1.2.1, Appendix B). */
 export const UM_V04_NAMESPACE = 'https://universalmanifest.net/ns/v0.4'
 export const UM_V05_NAMESPACE = 'https://universalmanifest.net/ns/v0.5'
+export const UM_V06_NAMESPACE = 'https://universalmanifest.net/ns/v0.6'
 
 /** VP size limits per Base Section 6.4.3 / EXT-T1 Section T1.5.1. */
 const VP_EMBEDDED_LIMIT_BYTES = 50 * 1024
@@ -3152,7 +3072,7 @@ function assertSignatureV04(sigValue: unknown, version: CurrentVersion = '0.4'):
   // The schema requires a date-time, as Rust Core does. It is still not authenticated (Section 1.6.2).
   if (sig.created !== undefined) {
     if (typeof sig.created !== 'string') throw new Error('signature.created must be an ISO date-time')
-    if (version === '0.5') {
+    if (version !== '0.4') {
       if (!isRfc3339DateTimeV05(sig.created)) throw new Error('signature.created must be an RFC 3339 date-time')
     } else {
       assertIsoDateTime(sig.created, 'signature.created')
@@ -3251,7 +3171,7 @@ function verifySignatureV04(manifest: CurrentManifest, version: CurrentVersion =
     return
   }
 
-  const ok = version === '0.5'
+  const ok = version !== '0.4'
     ? verifyEd25519V05(Buffer.from(spki, 'base64'), Buffer.from(payload, 'utf8'), signatureBytes)
     : verify(suite.digest, Buffer.from(payload, 'utf8'), publicKey, signatureBytes)
 
@@ -3282,22 +3202,62 @@ interface KeyResolutionV05 {
   status: UmKeyRefResolutionV05
   resolve?: (keyRef: string) => string | undefined
   spki?: string
+  /** A target presentation's current pins whose subject is the manifest subject (Base Section 1.6.4 pinned branch). */
+  candidates?: Pinned.UmPinnedKeyRecordV06[]
+  /** The candidate under which the manifest signature verified; null when none did. */
+  pinned?: Pinned.UmPinnedKeyRecordV06 | null
 }
 
-function assertUniversalManifestCurrent(value: unknown, version: CurrentVersion, resolution?: KeyResolutionV05): asserts value is CurrentManifest {
+/** `value` is a JSON object whose members are all in `allowed` and pass their test. */
+function closedObjectV06(value: unknown, allowed: Record<string, (member: unknown) => boolean>): boolean {
+  return !!value && typeof value === 'object' && !Array.isArray(value)
+    && Object.entries(value).every(([name, member]) => Object.hasOwn(allowed, name) && allowed[name](member))
+}
+const oneOfV06 = (...values: unknown[]) => (member: unknown) => values.includes(member)
+const CORRELATOR_CLASS_V06 = oneOfV06('ephemeral', 'per-boot', 'per-install', 'per-unit')
+
+/**
+ * EXT-OPT Section O9.2 `localProvenance`: holder-asserted, closed at every level, and
+ * `attestedBy` is the only required member. Every other member is disclosed only under the
+ * request and permission decision, so none is forced.
+ */
+function isLocalProvenanceV06(value: unknown): boolean {
+  return closedObjectV06(value, {
+    attestedBy: oneOfV06('holder-device'),
+    keyProtection: oneOfV06('software', 'hardware-non-exportable', 'hardware-user-verified', 'unknown'),
+    remoteAttestation: oneOfV06('unavailable', 'not-attempted', 'failed'),
+    correlatorClass: CORRELATOR_CLASS_V06,
+    bootPosture: (posture) => closedObjectV06(posture, {
+      secureBoot: oneOfV06('full', 'reduced', 'permissive', 'none', 'unknown'),
+      debugInterfaces: oneOfV06('enabled', 'disabled', 'unknown'),
+      codeSigningCerts: oneOfV06('production', 'development', 'unknown'),
+      bootMedia: oneOfV06('internal', 'external', 'unknown'),
+      policyMutable: oneOfV06(true, false, 'unknown'),
+      correlatorClass: CORRELATOR_CLASS_V06,
+    }),
+    platformIdentity: (identity) => closedObjectV06(identity, {
+      deviceModel: (model) => typeof model === 'string' && model.length > 0,
+      correlatorClass: CORRELATOR_CLASS_V06,
+    }),
+  }) && (value as Record<string, unknown>).attestedBy === 'holder-device'
+}
+
+function assertUniversalManifestCurrent(value: unknown, version: CurrentVersion, resolution?: KeyResolutionV05,
+  seal?: { recipientCount: number; epks: string[] }): asserts value is CurrentManifest {
   if (!value || typeof value !== 'object') throw new Error('Manifest must be an object')
 
   const obj = value as Record<string, unknown>
 
   if (!('@context' in obj)) throw new Error('Missing @context')
-  // v0.5 binds packaged normative context bytes before interpreting UM fields.
+  // v0.5 and v0.6 bind packaged normative context bytes before interpreting UM fields.
   // Only trusted references may establish/reset an interpreted object's scope.
   if (version === '0.5') assertTrustedContextsV05(obj)
+  if (version === '0.6') assertTrustedContextsV06(obj)
   // Section 1.2.1: v0.4 manifests MUST use the versioned namespace; Section 6.10
   // rejects a manifest whose @context cannot be matched to the pinned context
   // (context substitution, CONFORMANCE Section 6.7).
   const contextValue = obj['@context']
-  const namespace = version === '0.5' ? UM_V05_NAMESPACE : UM_V04_NAMESPACE
+  const namespace = version === '0.6' ? UM_V06_NAMESPACE : version === '0.5' ? UM_V05_NAMESPACE : UM_V04_NAMESPACE
   const contextIncludesV04Namespace =
     contextValue === namespace ||
     (Array.isArray(contextValue) && contextValue.some((entry) => entry === namespace))
@@ -3325,10 +3285,11 @@ function assertUniversalManifestCurrent(value: unknown, version: CurrentVersion,
   assertOptionalTrustTier(obj.requiredTrustTier, 'requiredTrustTier')
 
   // Facets (reuse v0.3 facet validator) plus v0.4 per-facet floor shapes.
+  // v0.6 also reads `jwe-inline-hybrid-v1` (Base Section 2.4.4).
   if (obj.facets !== undefined) {
     if (!Array.isArray(obj.facets)) throw new Error('facets must be an array')
     for (const facet of obj.facets) {
-      assertFacetV03(facet)
+      assertFacetV03(facet, version === '0.6')
       const facetObj = facet as Record<string, unknown>
       const rl = facetObj.requiredLiveness
       if (rl !== undefined) assertRequiredLivenessShape(rl)
@@ -3370,11 +3331,21 @@ function assertUniversalManifestCurrent(value: unknown, version: CurrentVersion,
   if (obj.devices !== undefined && !Array.isArray(obj.devices)) {
     throw new Error('devices must be an array (reserved per v0.4 Section 1.4.6)')
   }
+  if (version === '0.6' && Array.isArray(obj.devices)) {
+    obj.devices.forEach((device, index) => {
+      if (device && typeof device === 'object' && Object.hasOwn(device, 'localProvenance')
+        && !isLocalProvenanceV06((device as Record<string, unknown>).localProvenance)) {
+        // The message never repeats the offending member or value (Base Section 3.3.1 minimization).
+        throw new Error(`devices[${index}].localProvenance does not match the closed EXT-OPT Section O9.2 shape`)
+      }
+    })
+  }
 
   // PresentationProof (optional)
   if (obj.presentationProof !== undefined) {
     assertPresentationProofV04(obj.presentationProof)
   }
+  if (version === '0.6') assertArriveRulesV06(obj, seal)
 
   // LivenessAttestation (optional)
   if (obj.livenessAttestation !== undefined) {
@@ -3426,7 +3397,32 @@ function assertUniversalManifestCurrent(value: unknown, version: CurrentVersion,
   // (ES256); the v0.4 signing input additionally excludes presentationProof and
   // postQuantumSignature — Base Section 1.6.3.
   assertSignatureV04(obj.signature, version)
-  if (version === '0.5' && resolution?.resolve) {
+  if (resolution?.candidates !== undefined) {
+    // Pinned verification branch (Base Section 1.6.4): the key is the pin's signingKey, keyRef is never resolved, and
+    // an embedded key that differs from the pinned key is not the pinned party's signature. When several pins carry
+    // the manifest subject, the signature is the pinned party's only if it verifies under one of them.
+    const sig = obj.signature as UmSignatureV04
+    resolution.pinned = null
+    if (resolution.candidates.length === 0) throw new Error('Signature verification failed: no current pin for the signing party, so the target presentation is from an unpaired party (Base Section 2.6)')
+    let first: unknown
+    for (const pin of resolution.candidates) {
+      try {
+        if (sig.algorithm !== pin.signingKey.algorithm) throw new Error('Signature verification failed: the profile is not the one the pinned signing key names (Base Section 1.6.4)')
+        if (sig.publicKeySpkiB64 && !Buffer.from(sig.publicKeySpkiB64, 'base64').equals(Buffer.from(pin.signingKey.publicKeySpkiB64, 'base64'))) {
+          throw new Error('signature.publicKeySpkiB64 is not the pinned signing key (Base Section 1.6.4)')
+        }
+        verifySignatureV04(obj as unknown as CurrentManifest, version, pin.signingKey.publicKeySpkiB64)
+      } catch (error) {
+        first ??= error
+        continue
+      }
+      resolution.pinned = pin
+      resolution.spki = pin.signingKey.publicKeySpkiB64
+      return
+    }
+    throw first
+  }
+  if (version !== '0.4' && resolution?.resolve) {
     resolution.status = 'unresolved'
     const sig = obj.signature as UmSignatureV04
     let spki: string | undefined
@@ -3562,9 +3558,1400 @@ export function evaluateUniversalManifestV05WithSubjectKeyAuthorization(
   return { ...result, subjectKeyAuthorization: authorization.diagnostic }
 }
 
+/**
+ * EXT-T2 Section T2.3.3 opt-in: verify `postQuantumSignature` under JCS + ML-DSA-65
+ * (pure, empty context) together with `signature`. Dual verification is conjunctive:
+ * any verdict other than `valid` rejects a manifest whose classical signature is valid.
+ */
+export function evaluateUniversalManifestV05WithMlDsa(value: unknown, context: UmEvaluationContextV05 = {}): UmEvaluationResultV05 {
+  return evaluateWithMlDsa(value, context, '0.5')
+}
+
+/**
+ * A deployment's declared time basis (Base Section 3.1.2): its time source, an
+ * uncertainty bound as an `xsd:duration` in days, hours, minutes and seconds only,
+ * and its rollback handling. A declaration, not evidence that the clock is trustworthy.
+ */
+export interface UmDeclaredTimeBoundV06 {
+  source: string
+  uncertainty: string
+  rollbackHandling: string
+}
+
+export interface UmEvaluationContextV06 extends UmEvaluationContextV05 {
+  /**
+   * When complete and well formed, the evaluator applies the uncertainty to the
+   * freshness comparison and records `timeStatus: "bounded"`; otherwise `"unbounded"`.
+   */
+  declaredTimeBound?: UmDeclaredTimeBoundV06
+  /**
+   * Permission to put `timeUncertainty` and `timeSource` in the receipt beside a
+   * `bounded` `timeStatus` (Base Section 3.3.1 diagnostic minimization). Default: not shared.
+   */
+  shareTimeBasis?: boolean
+  /**
+   * The caller declares that the receipt will go to a party other than the holder and the
+   * evaluator (Base Section 3.3.1). The shared-receipt omission rules for scoped references and
+   * `unprocessedEntries` then apply. Default: not shared.
+   */
+  shared?: boolean
+  /**
+   * The evaluation runs in a protected encounter (Base Section 3.3.1): the receipt is
+   * standalone, scoped to the encounter and signed with the encounter's author key.
+   */
+  protectedEncounter?: UmProtectedEncounterV06
+  /**
+   * The relying policy (EXT-OPT Section O2.7.3), local input. When present, each claim with
+   * `claimProof` gets a currentness result in its `claimStatuses` entry. `intendedPurpose`
+   * selects the accepted classes.
+   */
+  relyingPolicy?: UmRelyingPolicyV06
+  /**
+   * The status source a `claimProof` `statusRef` is dereferenced through, only under EXT-T1
+   * Section T1.5.2 step 4.4. Absent: required issuer state is unknown.
+   */
+  statusSupplier?: UmStatusSupplierV06
+  /**
+   * The evaluator's current pins (Base Section 2.6), each a stored record pinned at pairing. For a target presentation
+   * the manifest signature, the presentation proof and key authorization take the holder's keys only from the pin
+   * whose `subject` is the manifest `subject`, and `resolveKeyRef` is never called (pinned verification branch, Base
+   * Section 1.6.4).
+   */
+  pins?: UmPinV06[]
+  /**
+   * Sealed facets the caller decrypted with its own recipient key (`openSealedFacetV06`): the facet handle, the `kid`
+   * it decrypted under and the plaintext. The evaluator runs the Base Section 2.3.1 checks on each, then its consents
+   * and floors. A `jwe-sealed-facet-v1` facet not listed here is a sealed entry (`opaque`).
+   */
+  decryptedSealedFacets?: { facetId: string; kid: string; plaintext: Uint8Array }[]
+  /**
+   * Set by {@link evaluateSealedManifestV06}: the delivering seal's recipient count and recipient `epk` values
+   * (`x.y`), for the one-recipient rule of a sealed target presentation and the encrypted-facet `epk` rule (Base
+   * Sections 2.3.1 and 2.5).
+   */
+  sealedDocument?: { recipientCount: number; epks: string[] }
+  /**
+   * The EXT-EX request this evaluator accepted (`exchangeAcceptedRequest`), from its own records. When a target
+   * presentation's proof binds it to this request and the presentation provides no item, the receipt records one
+   * `not-projected` entry per `query` item, named by its request-item reference (Base Section 3.3.1).
+   */
+  acceptedRequest?: unknown
+}
+
+/** Signs a receipt's signing input with one key: 64 raw bytes (Ed25519, or ES256 as R || S). */
+export interface UmReceiptSignerV06 {
+  algorithm: 'Ed25519' | 'ES256'
+  /** The base64 SPKI DER public key, carried in `receiptSignature.publicKeySpkiB64`. */
+  publicKeySpkiB64: string
+  sign(signingInput: Uint8Array): Uint8Array
+}
+
+/**
+ * A protected encounter in a bilateral session (Base Section 3.3.1, EXT-OPT Section O4).
+ * The caller states that the encounter's peer authentication accepted the presented manifest
+ * as this encounter's contribution, and that `authorKey` is the key the session authenticated
+ * for this evaluator. `recordedPresentationIds` is the evaluator's own record of presentation
+ * `@id` values seen in other encounters.
+ */
+export interface UmProtectedEncounterV06 {
+  sessionId: string
+  evaluatorRole: 'initiator' | 'responder'
+  authorKey: UmReceiptSignerV06
+  exchangeId?: string
+  recordedPresentationIds?: readonly string[]
+}
+
+/** Base Section 3.3.1.1 evidence outcome. */
+export type UmEvidenceStatusV06 = 'verified' | 'failed' | 'not-evaluated' | 'unsupported'
+/** One evidence item: `ref` is a scoped reference (Base Section 3.3.1). */
+export interface UmReceiptEvidenceOutcomeV06 {
+  /** The scoped reference to the evidence item; absent when `manifestId` has a fragment. */
+  ref?: string
+  status: UmEvidenceStatusV06
+  reason?: string
+}
+export type UmTimeStatusV06 = 'bounded' | 'unbounded'
+
+/** A receipt signature under Signature Profile A or B (Base Section 3.3.1 receipt signing). */
+export interface UmReceiptSignatureV06 {
+  algorithm: 'Ed25519' | 'ES256'
+  canonicalization: 'JCS-RFC8785'
+  keyRef: string
+  created?: string
+  publicKeySpkiB64: string
+  value: string
+}
+
+/**
+ * A v0.6 receipt. `manifestId` is absent only beside `sourceAttribution: "not-established"`
+ * on a rejected receipt (Base Section 3.3.1).
+ */
+export interface UmReceiptV06 extends UmReceiptBody<UmKeyRefResolutionV05, UmPresentationProofStatusV05> {
+  manifestId?: string
+  /** The evaluator did not establish which input the receipt describes; never beside `manifestId`. */
+  sourceAttribution?: 'not-established'
+  exchangeId?: string
+  receiptSignature?: UmReceiptSignatureV06
+  deviceAttestationStatus?: UmReceiptEvidenceOutcomeV06[]
+  bindingProofStatus?: UmReceiptEvidenceOutcomeV06[]
+  ceremonyProofStatus?: UmReceiptEvidenceOutcomeV06[]
+  transparencyAnchorStatus?: UmReceiptEvidenceOutcomeV06[]
+  /** Base Section 3.3.1.1; this evaluator records only `trustTierUnsupported` (EXT-T1 Section T1.4 step 2d). */
+  crossDidBindingStatus?: 'verified' | 'failed' | 'trustTierUnsupported' | 'absent'
+  timeStatus?: UmTimeStatusV06
+  /** The declared uncertainty bound, an `xsd:duration`; only with `timeStatus: "bounded"` and `shareTimeBasis`. */
+  timeUncertainty?: string
+  /** The declared time source; only with `timeStatus: "bounded"` and `shareTimeBasis`. */
+  timeSource?: string
+}
+
+export interface UmEvaluationResultV06 {
+  receipt: UmReceiptV06
+  manifest?: UniversalManifestV06
+}
+
+/**
+ * Draft v0.6 evaluation: `manifestVersion: "0.6"` under the pinned v0.6 context, the v0.5
+ * stages, and `postQuantumSignature` verified by default, with the same verdicts, receipt
+ * field and reason codes as {@link evaluateUniversalManifestV05WithMlDsa}. Facets under
+ * `jwe-inline-v1` or `jwe-inline-hybrid-v1` without a key are `opaque`. A v0.5 manifest,
+ * or a v0.6 manifest under the v0.5 context, is rejected here.
+ */
+export function evaluateUniversalManifestV06(value: unknown, context: UmEvaluationContextV06 = {}): UmEvaluationResultV06 {
+  return evaluateUniversalManifestV06WithLivenessV1(value, context)
+}
+
+/**
+ * {@link evaluateUniversalManifestV06} with the caller's installed contextual liveness validator. It validates the root
+ * `livenessAttestation` and, for a decrypted encrypted facet with a liveness or assurance floor, the evidence inside its
+ * sealed-facet descriptor (Base Section 2.3.1, Floors). The validator's configuration comes from the caller's trusted
+ * boundary, never from the manifest. The same entry point as Rust `evaluate_manifest_v06_with_liveness_v1`.
+ */
+export function evaluateUniversalManifestV06WithLivenessV1(value: unknown, context: UmEvaluationContextV06 = {},
+  validation?: UmContextualLivenessValidatorV1): UmEvaluationResultV06 {
+  if (validation !== undefined && !(validation instanceof UmContextualLivenessValidatorV1)) throw new Error('V1 requires the installed contextual validator')
+  // The encounter carries a signer, which is not snapshot data; it is applied after evaluation.
+  const { protectedEncounter, ...rest } = context && typeof context === 'object' && !Array.isArray(context) ? context : {} as UmEvaluationContextV06
+  const encounterError = protectedEncounter === undefined ? undefined : protectedEncounterErrorV06(protectedEncounter)
+  if (encounterError) {
+    const receipt: UmReceiptV06 = { '@type': 'um:Receipt', outcome: 'rejected', signatureCheck: 'not-evaluated', freshnessCheck: 'not-evaluated',
+      facetStatuses: [], keyRefResolution: 'not-attempted', warnings: [{ code: 'um:reason:structure:malformed', message: `Evaluation context ${encounterError}` }] }
+    withholdSourceV06(receipt)
+    receipt.receiptId = freshIdentifierV06()
+    return { receipt }
+  }
+  const result = evaluateWithMlDsa(value, rest, '0.6', validation) as UmEvaluationResultV06
+  finalizeReceiptV06(result.receipt, value, rest, protectedEncounter)
+  return result
+}
+
+function evaluateWithMlDsa(value: unknown, context: UmEvaluationContextV05, version: '0.5' | '0.6',
+  validation?: UmContextualLivenessValidatorV1): UmEvaluationResultV05 {
+  let input: unknown
+  let snapshot: UmEvaluationContextV05
+  try {
+    input = structuredClone(value)
+    // A status supplier is a live source, not snapshot data (EXT-OPT Section O2.7.9).
+    const { resolveKeyRef, resolveRevocation, livenessProofValidator, statusSupplier, ...data } = (context ?? {}) as UmEvaluationContextV06
+    snapshot = { ...structuredClone(data), resolveKeyRef, resolveRevocation, livenessProofValidator,
+      ...(statusSupplier === undefined ? {} : { statusSupplier }) } as UmEvaluationContextV05
+  } catch {
+    const result = evaluateUniversalManifestV05(undefined)
+    result.receipt.warnings = [{ code: 'um:reason:structure:malformed', message: 'ML-DSA evaluation requires snapshot-safe input and context' }]
+    return result
+  }
+  return evaluateUniversalManifestV05Internal(input, snapshot, undefined, { verify: true }, version,
+    validation === undefined ? undefined : { validation, proof: unexecutedLivenessV1() })
+}
+
+/** The keys a sealed-document recipient holds: the P-256 half and the ML-KEM-768 half (Base Section 2.4.4). */
+export interface UmSealedRecipientKeysV06 {
+  p256: JweP256RecipientKey
+  mlkemSecretKey: JweMlKem768Key
+}
+
+/**
+ * A Base Section 2.5 step of opening a sealed document, in the order this evaluator runs it:
+ * the protected header; any other structural rule before key use (the closed JWE and
+ * recipient-header member sets, member encodings and lengths, `kid` rules); the recipient
+ * `epk`; the recipient `ek`; the opening with the presented key, including the `kid` lookup;
+ * the opened `cty`; the plaintext.
+ */
+export type UmSealedStepV06 = 'protected-header' | 'members' | 'epk' | 'ek' | 'open' | 'cty' | 'plaintext'
+
+/** The reason codes Base Section 2.5 gives a recipient for a refused sealed document. */
+export type UmSealedRefusalReasonV06 =
+  | 'um:reason:crypto:no-decryption-key'
+  | 'um:reason:crypto:unsupported-jwe-algorithms'
+  | 'um:reason:structure:malformed'
+
+/**
+ * A sealed document refused before any manifest was recovered. Base Section 2.5 defines no
+ * receipt for it, so a refusal is not a receipt and names no manifest. The members are those
+ * of the Rust `SealedRefusalV06::to_json`. `jweCode`, `step` and `message` are a local
+ * diagnostic: they can show which decryption step failed, which the single
+ * `no-decryption-key` reason is meant to hide, so share them only where that is permitted.
+ */
+export interface UmSealedRefusalV06 {
+  reason: UmSealedRefusalReasonV06
+  jweCode: JweErrorCode
+  step: UmSealedStepV06
+  /** The opened `cty`, present once the document has opened. */
+  cty?: string
+  message: string
+}
+
+/** A sealed manifest that opened and was evaluated, or a refusal with no receipt. */
+export type UmSealedEvaluationResultV06 =
+  | (UmEvaluationResultV06 & { cty: string; refusal?: undefined })
+  | { refusal: UmSealedRefusalV06; receipt?: undefined }
+
+/** The step at which opening refused with `error`; the Rust `SealedStepV06::of_open_error` classifies by the same code and member. */
+export function sealedStepV06(error: JweError): UmSealedStepV06 {
+  switch (error.code) {
+    case 'um:jwe:no-recipient-for-kid': case 'um:jwe:key-agreement-failed': case 'um:jwe:key-unwrap-failed':
+    case 'um:jwe:content-authentication-failed': case 'um:jwe:bad-recipient-key':
+      return 'open'
+    case 'um:jwe:unsupported-alg': case 'um:jwe:unsupported-enc': case 'um:jwe:unsupported-cty':
+      return 'protected-header'
+    case 'um:jwe:bad-ephemeral-key':
+      return 'epk'
+  }
+  switch (error.member) {
+    case 'protected': case 'alg': case 'enc': case 'cty': return 'protected-header'
+    case 'epk': case 'x': case 'y': return 'epk'
+    case JWE_HYBRID_V06_KEM_CIPHERTEXT_MEMBER: return 'ek'
+    default: return 'members'
+  }
+}
+
+/** The refusal for a sealed document refused at `step` with `error` (Base Section 2.5). */
+export function sealedRefusalV06(step: UmSealedStepV06, error: JweError, cty?: string): UmSealedRefusalV06 {
+  // Another alg or enc is an unsupported suite; an unlisted kid, a failed agreement, unwrap
+  // or tag means the presented key does not open the document (Base Section 2.5).
+  const reason: UmSealedRefusalReasonV06 =
+    error.code === 'um:jwe:unsupported-alg' || error.code === 'um:jwe:unsupported-enc' ? 'um:reason:crypto:unsupported-jwe-algorithms'
+      : error.isCryptographicRefusal || error.code === 'um:jwe:no-recipient-for-kid' || error.code === 'um:jwe:key-agreement-failed'
+        ? 'um:reason:crypto:no-decryption-key'
+        : 'um:reason:structure:malformed'
+  const prefix = `${error.code}: `
+  const message = error.message.startsWith(prefix) ? error.message.slice(prefix.length) : error.message
+  return { reason, jweCode: error.code, step, ...(cty === undefined ? {} : { cty }), message }
+}
+
+/**
+ * Base Section 2.5: open a sealed manifest instance with the recipient's keys, require
+ * `cty: "um+ld+json"`, then evaluate the exact plaintext bytes from Arrive with
+ * {@link evaluateUniversalManifestV06}. The seal adds confidentiality, not authority:
+ * the manifest's own signatures decide. A document that yields no manifest returns a
+ * {@link UmSealedRefusalV06} and no receipt: a seal that does not open, a broken header or
+ * member set, an `ek` that is not 1,088 bytes, an invalid `epk`, another `cty` (a sealed
+ * exchange document opens and is then refused for its `cty`), or a plaintext that is not
+ * exactly one JSON value.
+ */
+export function evaluateSealedManifestV06(
+  doc: unknown, kid: string, keys: UmSealedRecipientKeysV06, context: UmEvaluationContextV06 = {},
+): UmSealedEvaluationResultV06 {
+  let opened: { cty: string; payload: Uint8Array }
+  try {
+    opened = openSealedDocumentUncheckedV06(doc, kid, keys?.p256, keys?.mlkemSecretKey)
+  } catch (error) {
+    if (!(error instanceof JweError)) throw error
+    return { refusal: sealedRefusalV06(sealedStepV06(error), error) }
+  }
+  if (opened.cty !== SEALED_CTY_MANIFEST_V06) {
+    const error = new JweError('um:jwe:unsupported-cty',
+      `sealed document carries cty ${JSON.stringify(opened.cty)}, not "${SEALED_CTY_MANIFEST_V06}"; it is not a manifest (Base Section 2.5)`)
+    return { refusal: sealedRefusalV06('cty', error, opened.cty) }
+  }
+  let manifest: unknown
+  try {
+    manifest = parseIJsonDocument(new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(opened.payload))
+  } catch (cause) {
+    const error = new JweError('um:jwe:malformed-plaintext', `the opened um+ld+json payload is not one JSON value: ${(cause as Error).message}`)
+    return { refusal: sealedRefusalV06('plaintext', error, opened.cty) }
+  }
+  const recipients = (doc as { recipients: unknown[] }).recipients
+  const epks = recipients.map((entry) => {
+    const epk = (entry as { header: { epk: { x: string; y: string } } }).header.epk
+    return `${epk.x}.${epk.y}`
+  })
+  return { ...evaluateUniversalManifestV06(manifest, { ...context, sealedDocument: { recipientCount: recipients.length, epks } }), cty: opened.cty }
+}
+
+// ---------------------------------------------------------------------
+// v0.6 wire batch 4: pinned key records, pairing and sealed facets (Base Sections 2.3.1 and 2.6).
+// `pinned-v06.ts` holds the rules; these bind this package's JCS and I-JSON parser.
+// ---------------------------------------------------------------------
+
+/** The record signing input: `um:pinned-key-record:v1`, LF, then JCS of the record without both signatures (Base Section 2.6). */
+export function pinnedKeyRecordSigningInputV06(record: Record<string, unknown>): Uint8Array {
+  return Pinned.pinnedKeyRecordSigningInputV06(record, canonicalizeJson)
+}
+
+/** The record digest over the complete record (Base Section 2.6). */
+export function pinnedKeyRecordDigestV06(record: unknown): string {
+  return Pinned.pinnedKeyRecordDigestV06(record, canonicalizeJson)
+}
+
+/** Pairing check 3 (Base Section 2.6): undefined for a valid record, else the refusal code. */
+export function pinnedKeyRecordRefusalV06(record: unknown): Pinned.UmPinnedRefusalV06 | undefined {
+  return Pinned.pinnedKeyRecordRefusalV06(record, canonicalizeJson)
+}
+
+/** A write's signing input under a deployment's declared domain (Base Section 3.1.3.1, "Writes"). */
+export function pinnedWriteSigningInputV06(domain: string, write: Record<string, unknown>): Uint8Array {
+  return Pinned.pinnedWriteSigningInputV06(domain, write, canonicalizeJson)
+}
+
+/** A write commits only under a signature by the current pin recorded with its value (Base Section 3.1.3.1, "Writes"). */
+export function pinnedWriteVerifiesV06(write: unknown, domain: string, required: readonly string[], recordDigest: string, pins: readonly UmPinV06[]): boolean {
+  return Pinned.pinnedWriteVerifiesV06(write, domain, required, recordDigest, pins, canonicalizeJson)
+}
+
+/** Pair a record: the delivered digest, a valid record, a local name and no key reused under another local name (Base Section 2.6). */
+/** {@link Pinned.checkExchangeContributionV06} with this package's JCS and I-JSON parser (EXT-EX EX.1 to EX.8). */
+export function checkExchangeContributionV06(carriage: unknown, input: Pinned.UmExchangeReceiverInputV06): Pinned.UmExchangeReceiverResultV06 {
+  return Pinned.checkExchangeContributionV06(carriage, input, canonicalizeJson, parseIJsonDocument)
+}
+
+/** {@link Pinned.acceptedRequestItemsV06} with this package's JCS and I-JSON parser. */
+export function acceptedRequestItemsV06(acceptedRequest: unknown): { requestHash: string; items: string[] } | undefined {
+  return Pinned.acceptedRequestItemsV06(acceptedRequest, canonicalizeJson, parseIJsonDocument)
+}
+
+export function pairPinnedKeyRecordV06(record: string | unknown, pairingDigest: string, pins: readonly UmPinV06[], localName: string): Pinned.UmPairingResultV06 {
+  return Pinned.pairPinnedKeyRecordV06(record, pairingDigest, pins, localName, canonicalizeJson, parseIJsonDocument)
+}
+
+/** Base Section 1.6.3 applied to a sealed-facet descriptor, with `descriptorSignature` in the place of `signature`. */
+export function sealedFacetDescriptorSigningInputV06(descriptor: Record<string, unknown>): string {
+  return Pinned.sealedFacetDescriptorSigningInputV06(descriptor, canonicalizeJson)
+}
+
+const isLivenessAttestationV06 = (value: unknown) => {
+  try { assertLivenessAttestationV04(value); return true } catch { return false }
+}
+const SEALED_FACET_SHAPE_V06 = { liveness: isLivenessAttestationV06, provenance: isLocalProvenanceV06 }
+
+/** `$defs/sealedFacetDescriptor`, with this evaluator's livenessAttestation and localProvenance rules (Base Section 2.3.1). */
+export function sealedFacetDescriptorShapeErrorV06(value: unknown): string | undefined {
+  return Pinned.sealedFacetDescriptorShapeErrorV06(value, SEALED_FACET_SHAPE_V06)
+}
+
+/** Base Section 2.3.1 checks 1 to 5 on a decrypted sealed facet. */
+export function checkSealedFacetV06(input: Omit<Pinned.UmSealedFacetCheckV06, 'shape'>): Pinned.UmSealedFacetResultV06 {
+  return Pinned.checkSealedFacetV06({ ...input, shape: SEALED_FACET_SHAPE_V06 }, canonicalizeJson, parseIJsonDocument)
+}
+
+/** A facet object evaluated alone by its reader: checks 1, 3, 4 and 5 under the reader's pins (Base Section 2.3.1). */
+export function evaluateForwardedSealedFacetV06(facet: unknown, plaintext: Uint8Array, kid: string, pins: readonly UmPinV06[],
+  context: { now: Date; livenessValidation?: UmContextualLivenessValidatorV1 } & Pick<UmEvaluationContext, 'intendedScope' | 'intendedPurpose'>): { used: boolean; reason: string } {
+  const nowMs = context.now.getTime()
+  const validation = context.livenessValidation
+  if (validation !== undefined && !(validation instanceof UmContextualLivenessValidatorV1)) throw new Error('V1 requires the installed contextual validator')
+  return Pinned.evaluateForwardedSealedFacetV06(facet, plaintext, kid, pins, nowMs, canonicalizeJson, parseIJsonDocument,
+    (descriptor) => facetObjectConsentRefusalV06(descriptor, context, nowMs),
+    (descriptor, reconstructed) => sealedFacetFloorRefusalV06(reconstructed, descriptor, nowMs, validation, undefined)?.reason, SEALED_FACET_SHAPE_V06)
+}
+
+/**
+ * Base Section 2.3.1: a recipient that holds only the facet object evaluates the sealed-facet descriptor's consents
+ * against its intended operations and purpose before use, under the Section 3.1.4 rules. Undefined when every consent is
+ * satisfied. Otherwise the refusal code: `um:reason:consent:` followed by the first unsatisfied consent's status, or
+ * `um:reason:consent:missing` when the descriptor carries no consent. The same rule as Rust `facet_object_consent_refusal`.
+ */
+function facetObjectConsentRefusalV06(descriptor: Record<string, unknown>, context: Pick<UmEvaluationContext, 'intendedScope' | 'intendedPurpose'>,
+  nowMs: number): string | undefined {
+  const consents = Array.isArray(descriptor.consents) ? descriptor.consents as UmConsentV04[] : []
+  if (consents.length === 0) return 'um:reason:consent:missing'
+  for (const consent of consents) {
+    const { status } = consentStatusOf(consent, context, '0.6', nowMs)
+    if (status !== 'valid') return `um:reason:consent:${status}`
+  }
+  return undefined
+}
+
+/**
+ * Holder side: seal a sealed-facet descriptor as a `jwe-sealed-facet-v1` facet. The plaintext is the descriptor's JCS
+ * bytes, the facet `@id` is the descriptor's handle, and each recipient's keys are the caller's pin for it (Base
+ * Section 2.3.1, Recipient keys). Entropy order is that of {@link encryptJweHybridV06}.
+ */
+export function sealSealedFacetV06(descriptor: Record<string, unknown>, recipients: JweRecipientPublicHybridV06[],
+  entropy?: JweEntropySource): Record<string, unknown> {
+  const entity = encryptJweHybridV06(new TextEncoder().encode(canonicalizeJson(descriptor)), recipients, entropy)
+  return { '@id': descriptor['@id'], '@type': 'um:Facet', encryptionProfile: Pinned.SEALED_FACET_PROFILE_V06, entity }
+}
+
+export { HOLDER_CHECKS_V06 } from './holder-v06.js'
+export type { UmHolderApprovalsV06, UmHolderConfigV06, UmHolderExchangeRouteV06, UmHolderItemV06, UmHolderPartyPolicyV06, UmHolderRequestHashV06, UmHolderRouteV06, UmHolderSignerV06,
+  UmHolderStepV06, UmHolderV06, UmHolderWriteInputV06 } from './holder-v06.js'
+
+/**
+ * The holder side of target presentations (Base Sections 2.6 and 3.1.3.1, CONFORMANCE item 15), bound to this
+ * package's JCS and I-JSON parser, with every random value from the platform generator. The deployment supplies its
+ * route in `config.route`; there is no default, and a holder without a usable one answers every inbound message with
+ * the `no-route` step. It supplies the write signing input in `config.writeInput`; there is no default, and a holder
+ * without one refuses every write. The holder test mode, whose
+ * harness supplies the random source and reads the holder's state, is a separate test-only entry point
+ * (`holder-test-mode.js`) that this index does not export.
+ */
+export function createHolderV06(config: UmHolderConfigV06): UmHolderV06 {
+  return new UmHolderV06(config, webCryptoEntropy, canonicalizeJson, parseIJsonDocument)
+}
+
+/** RFC 8785 JCS text of a JSON value, as this package canonicalizes every signing input. */
+export function canonicalizeJcsV06(value: unknown): string {
+  return canonicalizeJson(value)
+}
+
+/**
+ * Base Section 1.6.4: the first pin for a target presentation's subject under whose signing key its manifest signature
+ * verifies. When several pins carry the subject, the signature is the pinned party's only if it verifies under one of
+ * them. The same rule as Rust `pinned::target_presentation_pin`.
+ */
+export function targetPresentationPinV06(manifest: unknown, pins: readonly Pinned.UmPinV06[] | undefined): Pinned.UmPinV06 | undefined {
+  const subject = manifest && typeof manifest === 'object' ? (manifest as Record<string, unknown>).subject : undefined
+  return Pinned.pinsForSubjectV06(pins, subject).find((pin) => {
+    try {
+      verifySignatureV04(manifest as CurrentManifest, '0.6', pin.record.signingKey.publicKeySpkiB64)
+      return true
+    } catch {
+      return false
+    }
+  })
+}
+
+/** A target presentation: a v0.6 manifest whose root `@type` array contains `um:TargetPresentation` (Base Section 3.1.3.1). */
+export function isTargetPresentationV06(value: unknown): boolean {
+  const type = value && typeof value === 'object' ? (value as Record<string, unknown>)['@type'] : undefined
+  return Array.isArray(type) && type.includes('um:TargetPresentation')
+}
+
+/**
+ * The batch-4 Arrive rules that need no key (Base Sections 2.3.1, 2.5 and 3.1.3.1): root `padding` is U+0020 only;
+ * no two encrypted-facet recipients share an `epk`, and none carries the delivering seal's `epk`; a target presentation
+ * has at most one recipient per encrypted facet and a `did-auth` `presentationProof`; a sealed target presentation came
+ * in a seal with exactly one recipient. Each encrypted facet's closed surface is checked with the facets.
+ */
+function assertArriveRulesV06(obj: Record<string, unknown>, seal?: { recipientCount: number; epks: string[] }): void {
+  if (obj.padding !== undefined && (typeof obj.padding !== 'string' || !/^ *$/.test(obj.padding))) {
+    throw new Error('padding must be U+0020 characters only (Base Section 2.5)')
+  }
+  const target = isTargetPresentationV06(obj)
+  const seen = new Set<string>(seal?.epks ?? [])
+  for (const facet of Array.isArray(obj.facets) ? obj.facets : []) {
+    if (!facet || typeof facet !== 'object' || !Object.hasOwn(facet, 'encryptionProfile')) continue
+    const epks = Pinned.sealedFacetEpksV06(facet)
+    if (target && epks.length > 1) throw new Error('an encrypted facet of a target presentation has exactly one recipient (Base Section 3.1.3.1)')
+    for (const epk of epks) {
+      if (seen.has(epk)) throw new Error('two encrypted-facet recipients, or a recipient and the delivering seal, carry the same epk (Base Section 2.3.1)')
+      seen.add(epk)
+    }
+  }
+  if (target) {
+    const proof = obj.presentationProof
+    if (!proof || typeof proof !== 'object' || (proof as Record<string, unknown>).proofType !== 'did-auth') {
+      throw new Error('a target presentation carries a presentationProof with proofType "did-auth" (Base Section 3.1.3.1)')
+    }
+    if (seal !== undefined && seal.recipientCount !== 1) {
+      throw new Error('a sealed target presentation came in a seal with more than one recipient (Base Section 2.5)')
+    }
+  }
+}
+
+// ---------------------------------------------------------------------
+// v0.6 receipt fields: scoped references, unprocessed entries, evidence
+// outcomes (Base Sections 3.3.1 and 3.3.1.1) and the time basis.
+// ---------------------------------------------------------------------
+
+/** RFC 3986 fragment characters, less the `%` that introduces an escape. */
+const FRAGMENT_SAFE_V06 = /[A-Za-z0-9\-._~!$&'()*+,;=:@/?]/
+
+/**
+ * Base Section 3.3.1 scoped reference: `manifestId`, `#`, then the RFC 6901 JSON Pointer
+ * to the item in its URI fragment form (RFC 6901 Section 6). It names a position, never an
+ * identifier the item carries. `undefined` when `manifestId` already has a fragment: a
+ * scoped reference requires a `manifestId` with no fragment.
+ */
+export function scopedReferenceV06(manifestId: string, path: ReadonlyArray<string | number>): string | undefined {
+  if (manifestId.includes('#')) return undefined
+  const pointer = path.map((token) => '/' + String(token).replaceAll('~', '~0').replaceAll('/', '~1')).join('')
+  let fragment = ''
+  for (const byte of new TextEncoder().encode(pointer)) {
+    const ch = String.fromCharCode(byte)
+    fragment += byte < 0x80 && FRAGMENT_SAFE_V06.test(ch) ? ch : '%' + byte.toString(16).toUpperCase().padStart(2, '0')
+  }
+  return `${manifestId}#${fragment}`
+}
+
+/**
+ * Root members this evaluator recognizes on the v0.6 wire: the `schema.json` envelope,
+ * and the receipt-manifest members of EXT-OPT Section O3 it reads.
+ */
+const KNOWN_ROOT_MEMBERS_V06 = new Set(['@context', '@id', '@type', 'manifestVersion', 'subject', 'issuedAt', 'expiresAt',
+  'requiredTrustTier', 'facets', 'claims', 'consents', 'devices', 'pointers', 'signature', 'presentationProof',
+  'livenessAttestation', 'postQuantumSignature', 'events', 'chainId', 'seq', 'prevHash', 'receiptSignature', 'transparencyAnchor', 'padding'])
+
+/** The claim components whose verification profiles this evaluator does not implement (EXT-T2, EXT-T3). */
+const CLAIM_EVIDENCE_V06 = [
+  ['bindingProof', 'bindingProofStatus', 'no operative verifier for this bindingProof profile (EXT-T2)'],
+  ['ceremonyProof', 'ceremonyProofStatus', 'no operative verifier for this ceremony aggregate (EXT-T3); a structural threshold check does not verify it'],
+] as const
+
+/** `xsd:duration` in days, hours, minutes and seconds, as milliseconds; `undefined` for any other form. */
+function durationMsV06(text: string): number | undefined {
+  const match = /^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?)?$/.exec(text)
+  if (!match || text === 'P' || text.endsWith('T')) return undefined
+  const [, d = '0', h = '0', m = '0', sec = '0'] = match
+  const ms = ((Number(d) * 24 + Number(h)) * 60 + Number(m)) * 60_000 + Number(sec) * 1000
+  return Number.isSafeInteger(Math.ceil(ms)) ? Math.ceil(ms) : undefined
+}
+
+/**
+ * The declared time bound when it is complete and well formed, with its uncertainty in
+ * milliseconds. Anything less leaves the evaluation unbounded (Base Section 3.3.1).
+ */
+function declaredTimeBoundV06(context: unknown): (UmDeclaredTimeBoundV06 & { uncertaintyMs: number }) | undefined {
+  const bound = (context as UmEvaluationContextV06 | undefined)?.declaredTimeBound
+  if (!bound || typeof bound !== 'object' || Array.isArray(bound)) return undefined
+  const { source, uncertainty, rollbackHandling } = bound
+  if (typeof source !== 'string' || source.length === 0 || typeof rollbackHandling !== 'string' || rollbackHandling.length === 0
+    || typeof uncertainty !== 'string') return undefined
+  const uncertaintyMs = durationMsV06(uncertainty)
+  return uncertaintyMs === undefined ? undefined : { source, uncertainty, rollbackHandling, uncertaintyMs }
+}
+
+/** An RFC 9562 UUID in its textual form, anywhere in a string. */
+const UUID_TEXT_V06 = /[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}/
+
+/**
+ * Whether a value would reveal a stable correlator in a shared receipt (Base Section 3.3.1,
+ * diagnostic minimization): it contains an identifier the input carries ({@link inputIdentifiersV06})
+ * or an RFC 9562 UUID in its textual form. A rule, not a proof: a value that passes may still be a
+ * tracking value this evaluator cannot recognize. The same rule as Rust `reveals_correlator`.
+ */
+function revealsCorrelatorV06(text: string, identifiers: ReadonlySet<string>): boolean {
+  return UUID_TEXT_V06.test(text) || [...identifiers].some((identifier) => text.includes(identifier))
+}
+
+/**
+ * Replace the v0.5-shaped `unprocessedEntries` with the v0.6 entries, add the four evidence
+ * outcome arrays and the time basis. Unprocessed entries and evidence outcomes are recorded
+ * only for a document whose signature verified, the evaluated view; a member with no entry
+ * is omitted. This evaluator verifies no bindingProof, ceremonyProof, deviceAttestation or
+ * transparencyAnchor profile, so each present item is `unsupported`, and it records
+ * `crossDidBindingStatus` only as `trustTierUnsupported`, for a cross-DID claim above the supported
+ * tier (EXT-T1 Section T1.4 step 2d). A `manifestId` with a fragment gives no scoped reference: every
+ * entry is still emitted, without `ref`. In a shared receipt (`context.shared`), an unprocessed
+ * entry whose `type` would reveal a stable correlator is omitted. No `ref` here can disclose
+ * hidden inventory: each points into `pointers`, `devices` or `claims` of the evaluated
+ * document, every item of which is in the evaluated view, so the path rule omits nothing.
+ */
+/**
+ * One consent entry against the evaluator's intent (Base Section 3.1.4): its status and, when it is not satisfied, the
+ * denial reason. Expired and withdrawn consent is treated as absent; scope, purpose and condition failures give the
+ * matching denial status.
+ */
+function consentStatusOf(consent: UmConsentV04, context: Pick<UmEvaluationContext, 'intendedScope' | 'intendedPurpose'>, version: string,
+  nowMs: number): { status: UmConsentStatusValue; denial?: string } {
+  const consentObj = consent as unknown as Record<string, unknown>
+  if (consent.withdrawnAt) return { status: 'withdrawn', denial: 'consent withdrawn' }
+  if (version !== '0.4' ? Date.parse(consent.expiresAt) <= nowMs : Date.parse(consent.expiresAt) < nowMs) return { status: 'expired', denial: 'consent expired' }
+  if (version !== '0.4' && nowMs < Date.parse(consent.grantedAt))
+    return { status: 'condition-violated', denial: 'consent validity window has not begun (before grantedAt)' }
+  // Section 1.4.4: a facet governed by a condition the evaluator cannot recognize or enforce MUST NOT be processed
+  // (fail closed). This reference evaluator implements no condition vocabulary.
+  if (Array.isArray(consentObj.conditions) && consentObj.conditions.length > 0)
+    return { status: 'condition-violated', denial: 'consent carries conditions this evaluator cannot enforce (fail closed, Section 1.4.4)' }
+  if (version !== '0.4'
+    ? !Array.isArray(context.intendedScope) || context.intendedScope.length === 0
+      || !Array.from(context.intendedScope).every((op) => typeof op === 'string' && op.length > 0 && consent.scope.includes(op))
+    : context.intendedScope && context.intendedScope.length > 0
+      && !context.intendedScope.every((op) => consent.scope.includes(op)))
+    return { status: 'scope-mismatch', denial: 'consent scope does not cover intended operation' }
+  if (version !== '0.4'
+    ? typeof context.intendedPurpose !== 'string' || context.intendedPurpose.length === 0 || consent.purpose !== context.intendedPurpose
+    : context.intendedPurpose && consent.purpose !== context.intendedPurpose)
+    return { status: 'purpose-mismatch', denial: 'consent purpose does not match intended purpose' }
+  return { status: 'valid' }
+}
+
+/** The `@id` of every encrypted facet of `doc`. */
+function encryptedFacetIdsV06(doc: unknown): Set<unknown> {
+  const facets = doc && typeof doc === 'object' ? (doc as Record<string, unknown>).facets : undefined
+  return new Set((Array.isArray(facets) ? facets : []).filter((f) => f && typeof f === 'object' && Object.hasOwn(f, 'encryptionProfile'))
+    .map((f) => (f as Record<string, unknown>)['@id']))
+}
+
+/** Base Section 3.3.1, "Encrypted facets in shared records": a shared record keeps an encrypted facet's entry only as opaque, processed or written. */
+function sharedRecordOmitsV06(doc: unknown, entry: UmReceiptFacetStatus): boolean {
+  return encryptedFacetIdsV06(doc).has(entry.facetId) && !['opaque', 'processed', 'written'].includes(entry.status)
+}
+
+function applyReceiptFieldsV06(receipt: UmReceiptV06, value: unknown, context: UmEvaluationContextV06): void {
+  delete receipt.unprocessedEntries
+  const doc = value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : undefined
+  if (doc && receipt.signatureCheck === 'valid') {
+    const ref = (...path: Array<string | number>) => scopedReferenceV06(receipt.manifestId ?? '', path)
+    // An entry keeps its kind, type or status without a scoped reference.
+    const withRef = <T extends object>(entry: T, at: string | undefined): T & { ref?: string } =>
+      at === undefined ? entry : { ...entry, ref: at }
+    const unprocessed: UmReceiptUnprocessedEntry[] = []
+    const evidence: Record<'deviceAttestationStatus' | 'bindingProofStatus' | 'ceremonyProofStatus' | 'transparencyAnchorStatus', UmReceiptEvidenceOutcomeV06[]> =
+      { deviceAttestationStatus: [], bindingProofStatus: [], ceremonyProofStatus: [], transparencyAnchorStatus: [] }
+    const entries = (field: string) => Array.isArray(doc[field]) ? (doc[field] as unknown[]) : []
+    const typeOf = (item: unknown) => {
+      const type = item && typeof item === 'object' ? (item as Record<string, unknown>)['@type'] : undefined
+      return typeof type === 'string' ? type : ''
+    }
+    for (const name of Object.keys(doc)) if (!KNOWN_ROOT_MEMBERS_V06.has(name)) unprocessed.push({ kind: 'member', type: name })
+    entries('pointers').forEach((pointer, i) => {
+      if (typeOf(pointer) !== 'um:agentDelegation') unprocessed.push(withRef({ kind: 'pointer', type: typeOf(pointer) }, ref('pointers', i)))
+    })
+    // No device entry is acted on, so each is recorded whole and none yields a deviceCapability entry.
+    entries('devices').forEach((device, i) => {
+      unprocessed.push(withRef({ kind: 'device', type: typeOf(device) }, ref('devices', i)))
+      if (device && typeof device === 'object' && (device as Record<string, unknown>).deviceAttestation !== undefined) {
+        evidence.deviceAttestationStatus.push(withRef({ status: 'unsupported' as const,
+          reason: 'no operative verifier for this deviceAttestation format (EXT-OPT Section O9.2)' }, ref('devices', i, 'deviceAttestation')))
+      }
+    })
+    entries('claims').forEach((claim, i) => {
+      if (!claim || typeof claim !== 'object') return
+      const record = claim as Record<string, unknown>
+      if (typeOf(claim) !== 'identity.crossDidBinding') {
+        unprocessed.push(withRef({ kind: 'claim', type: typeOf(claim) }, ref('claims', i)))
+        return
+      }
+      for (const [component, field, reason] of CLAIM_EVIDENCE_V06) {
+        if (record[component] === undefined) continue
+        unprocessed.push(withRef({ kind: 'claim', type: typeOf(claim) }, ref('claims', i, component)))
+        evidence[field].push(withRef({ status: 'unsupported' as const, reason }, ref('claims', i, component)))
+      }
+    })
+    if (jsonLdTypeIncludes(doc['@type'], 'um:Receipt') && doc.transparencyAnchor !== undefined) {
+      evidence.transparencyAnchorStatus.push(withRef({ status: 'unsupported' as const,
+        reason: 'no bound inclusion-proof structure to verify (EXT-OPT Section O3.4)' }, ref('transparencyAnchor')))
+    }
+    if (context.shared === true) {
+      const identifiers = inputIdentifiersV06(doc)
+      unprocessed.splice(0, unprocessed.length, ...unprocessed.filter((entry) => !revealsCorrelatorV06(entry.type, identifiers)))
+      // A shared record names an encrypted facet by its facetId and status only, and only as opaque, processed or
+      // written; any other result of a decrypted facet has no entry. No consent entry names it (Base Section 3.3.1,
+      // "Encrypted facets in shared records").
+      const encrypted = encryptedFacetIdsV06(doc)
+      receipt.facetStatuses = receipt.facetStatuses.flatMap((entry) => !encrypted.has(entry.facetId) ? [entry]
+        : sharedRecordOmitsV06(doc, entry) ? [] : [{ facetId: entry.facetId, status: entry.status }])
+      if (receipt.consentStatuses) {
+        receipt.consentStatuses = receipt.consentStatuses.filter((entry) => !encrypted.has(entry.facetId))
+        if (receipt.consentStatuses.length === 0) delete receipt.consentStatuses
+      }
+    }
+    if (unprocessed.length > 0) receipt.unprocessedEntries = unprocessed
+    for (const [field, items] of Object.entries(evidence)) if (items.length > 0) receipt[field] = items
+  }
+
+  // Any result computed against the evaluation time carries the time basis.
+  delete receipt.timeStatus
+  delete receipt.timeUncertainty
+  delete receipt.timeSource
+  // A claim's currentness result (EXT-OPT Section O2.7.4) is computed against the evaluation time.
+  const currentness = (receipt.claimStatuses ?? []).some((claim) => claim.reason?.startsWith('um:reason:currentness:') === true)
+  if (receipt.freshnessCheck !== 'not-evaluated' || (receipt.consentStatuses?.length ?? 0) > 0 || receipt.livenessStatus !== undefined
+    || currentness) {
+    const bound = declaredTimeBoundV06(context)
+    receipt.timeStatus = bound ? 'bounded' : 'unbounded'
+    if (bound && context.shareTimeBasis === true) {
+      receipt.timeUncertainty = bound.uncertainty
+      receipt.timeSource = bound.source
+    }
+  }
+}
+
+// ---------------------------------------------------------------------
+// v0.6 source attribution and protected-encounter receipts (Base Section 3.3.1).
+// ---------------------------------------------------------------------
+
+const UUID_SEGMENT_V06 = /^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$/
+
+/**
+ * The widest the final segment of `token` (after its last `:` or `/`) can be as encoded, in
+ * bits: 4 per hex character, 5 per base32 character, 6 per base64url character, 0 for an RFC
+ * 9562 UUID. A ceiling, never evidence of random generation (EXT-OPT Section O4.1). The same
+ * measure as Rust `bilateral::correlation_token_entropy_ceiling_bits`.
+ */
+export function identifierWidthCeilingBitsV06(token: string): number {
+  const segment = token.slice(Math.max(token.lastIndexOf(':'), token.lastIndexOf('/')) + 1)
+  if (UUID_SEGMENT_V06.test(segment)) return 0
+  const perChar = /^[0-9a-f]+$/.test(segment) ? 4 : /^[A-Z2-7]+$/.test(segment) ? 5 : /^[A-Za-z0-9_-]+$/.test(segment) ? 6 : 4
+  return [...segment].length * perChar
+}
+
+/** An identifier at least 128 bits wide as encoded and not an RFC 9562 UUID (EXT-OPT Section O4.1). */
+export function isEncounterScopedIdentifierV06(token: unknown): token is string {
+  return typeof token === 'string' && identifierWidthCeilingBitsV06(token) >= 128
+}
+
+/** A fresh identifier under the O4.1 generator rules: 128 bits from the platform CSPRNG, as 32 hex digits. */
+export function freshIdentifierV06(namespace = 'urn:um:receipt:'): string {
+  return namespace + randomBytes(16).toString('hex')
+}
+
+/** A receipt signer from a PKCS #8 DER private key (Ed25519, or P-256 for ES256). Test and reference use. */
+export function softwareReceiptSignerV06(algorithm: 'Ed25519' | 'ES256', pkcs8Der: Uint8Array): UmReceiptSignerV06 {
+  const privateKey = createPrivateKey({ key: Buffer.from(pkcs8Der), format: 'der', type: 'pkcs8' })
+  const publicKeySpkiB64 = (createPublicKey(privateKey).export({ format: 'der', type: 'spki' }) as Buffer).toString('base64')
+  assertSpkiMatchesSuiteV04(createPublicKey(privateKey), algorithm)
+  return {
+    algorithm, publicKeySpkiB64,
+    sign: (input) => new Uint8Array(algorithm === 'Ed25519'
+      ? signBytes(null, input, privateKey)
+      : signBytes('sha256', input, { key: privateKey, dsaEncoding: 'ieee-p1363' })),
+  }
+}
+
+/** The Base Section 3.3.1 receipt signing input: the receipt without `receiptSignature`, in JCS. */
+export function receiptSigningInputV06(receipt: Record<string, unknown>): string {
+  const { receiptSignature: _excluded, ...unsigned } = receipt
+  return canonicalizeJson(unsigned)
+}
+
+/** Whether `receiptSignature` verifies over the receipt under its stated profile; the key is not checked here. */
+export function receiptSignatureVerifiesV06(receipt: Record<string, unknown>): boolean {
+  const sig = receipt.receiptSignature as Record<string, unknown> | undefined
+  if (!sig || typeof sig !== 'object' || sig.canonicalization !== 'JCS-RFC8785' || typeof sig.value !== 'string'
+    || typeof sig.publicKeySpkiB64 !== 'string' || (sig.algorithm !== 'Ed25519' && sig.algorithm !== 'ES256')) return false
+  try {
+    const spki = Buffer.from(sig.publicKeySpkiB64, 'base64')
+    const key = createPublicKey({ key: spki, format: 'der', type: 'spki' })
+    assertSpkiMatchesSuiteV04(key, sig.algorithm)
+    const value = Buffer.from(sig.value, 'base64url')
+    const input = Buffer.from(receiptSigningInputV06(receipt), 'utf8')
+    if (value.length !== 64) return false
+    return sig.algorithm === 'Ed25519' ? verifyEd25519V05(spki, input, value)
+      : verify('sha256', input, { key, dsaEncoding: 'ieee-p1363' }, value)
+  } catch {
+    return false
+  }
+}
+
+/** Every per-item member a receipt without `manifestId` must not carry (Base Section 3.3.1). */
+const PER_ITEM_MEMBERS_V06 = ['consentStatuses', 'claimStatuses', 'unprocessedEntries', 'events',
+  'deviceAttestationStatus', 'bindingProofStatus', 'ceremonyProofStatus', 'transparencyAnchorStatus'] as const
+const CHAIN_MEMBERS_V06 = ['chainId', 'seq', 'prevHash', 'sessionKeyAuthorization'] as const
+
+/** The members whose string values name an item, party, key or target. The same list as Rust `input_identifiers`. */
+const IDENTIFIER_MEMBERS_V06 = ['@id', 'subject', 'keyRef', 'facetKeyRef', 'issuer', 'target', 'did', 'principal', 'kid']
+
+/**
+ * Every identifier string in `value`, at least 4 characters long, under {@link IDENTIFIER_MEMBERS_V06}:
+ * identifiers a protected receipt never copies into a warning, and a shared receipt never into an
+ * unprocessed entry's `type`.
+ */
+function inputIdentifiersV06(value: unknown, out = new Set<string>()): Set<string> {
+  if (Array.isArray(value)) value.forEach((item) => inputIdentifiersV06(item, out))
+  else if (value && typeof value === 'object') {
+    for (const [name, member] of Object.entries(value)) {
+      if (IDENTIFIER_MEMBERS_V06.includes(name) && typeof member === 'string' && member.length >= 4) out.add(member)
+      else inputIdentifiersV06(member, out)
+    }
+  }
+  return out
+}
+
+/** Source attribution not established: no manifestId, no per-item entries, the marker (Base Section 3.3.1). */
+function withholdSourceV06(receipt: UmReceiptV06): void {
+  delete receipt.manifestId
+  receipt.sourceAttribution = 'not-established'
+  receipt.facetStatuses = []
+  for (const member of PER_ITEM_MEMBERS_V06) delete receipt[member]
+}
+
+/**
+ * Base Section 3.3.1 item references in a protected encounter: each facet, consent and claim
+ * reference becomes the scoped reference to the item's position. An entry whose item cannot
+ * be found by its `@id` is dropped rather than copied.
+ */
+function scopeItemReferencesV06(receipt: UmReceiptV06, doc: Record<string, unknown>, manifestId: string): void {
+  const positions = (field: string) => {
+    const map = new Map<string, string>()
+    if (Array.isArray(doc[field])) (doc[field] as unknown[]).forEach((item, i) => {
+      const id = item && typeof item === 'object' ? (item as Record<string, unknown>)['@id'] : undefined
+      if (typeof id === 'string' && !map.has(id)) map.set(id, scopedReferenceV06(manifestId, [field, i]) as string)
+    })
+    return map
+  }
+  const facets = positions('facets'), consents = positions('consents'), claims = positions('claims')
+  // A target presentation's not-projected entry keeps its request-item reference (Base Section 3.3.1, "Item references").
+  receipt.facetStatuses = receipt.facetStatuses.flatMap((entry) => entry.status === 'not-projected' ? [entry]
+    : facets.has(entry.facetId) ? [{ ...entry, facetId: facets.get(entry.facetId) as string }] : [])
+  if (receipt.consentStatuses) receipt.consentStatuses = receipt.consentStatuses.flatMap((entry) =>
+    facets.has(entry.facetId) && consents.has(entry.consentRef)
+      ? [{ ...entry, facetId: facets.get(entry.facetId) as string, consentRef: consents.get(entry.consentRef) as string }] : [])
+  if (receipt.claimStatuses) receipt.claimStatuses = receipt.claimStatuses.flatMap((entry) =>
+    claims.has(entry.claimRef) ? [{ ...entry, claimRef: claims.get(entry.claimRef) as string }] : [])
+  if (receipt.events) {
+    const items = new Map([...facets, ...consents, ...claims])
+    receipt.events = receipt.events.map((event) => {
+      const { subjectRef, ...rest } = event
+      return typeof subjectRef === 'string' && items.has(subjectRef) ? { ...rest, subjectRef: items.get(subjectRef) } : rest
+    })
+  }
+}
+
+function protectedEncounterErrorV06(encounter: unknown): string | undefined {
+  const e = encounter as Partial<UmProtectedEncounterV06> | null
+  if (!e || typeof e !== 'object' || Array.isArray(e)) return 'protectedEncounter must be an object'
+  if (!isEncounterScopedIdentifierV06(e.sessionId)) return 'protectedEncounter.sessionId must be at least 128 bits wide as encoded and not a UUID (EXT-OPT Section O4.1)'
+  if (e.evaluatorRole !== 'initiator' && e.evaluatorRole !== 'responder') return 'protectedEncounter.evaluatorRole must be initiator or responder'
+  if (e.exchangeId !== undefined && !isEncounterScopedIdentifierV06(e.exchangeId)) return 'protectedEncounter.exchangeId must be at least 128 bits wide as encoded and not a UUID'
+  const key = e.authorKey
+  if (!key || (key.algorithm !== 'Ed25519' && key.algorithm !== 'ES256') || typeof key.publicKeySpkiB64 !== 'string' || typeof key.sign !== 'function')
+    return 'protectedEncounter.authorKey must be a receipt signer'
+  if (e.recordedPresentationIds !== undefined && (!Array.isArray(e.recordedPresentationIds) || e.recordedPresentationIds.some((id) => typeof id !== 'string')))
+    return 'protectedEncounter.recordedPresentationIds must be an array of strings'
+  return undefined
+}
+
+/**
+ * Apply Base Section 3.3.1 source attribution and, in a protected encounter, the
+ * protected-encounter receipt rules: a rejected receipt whose input `@id` is absent or not a
+ * string omits `manifestId`; in a protected encounter a manifest whose `@id` is not a safe
+ * encounter reference is rejected and its receipt omits `manifestId`; item references are
+ * scoped; `receiptId` is fresh; `evaluatorId` is `sessionId#role`; no chain member; warnings
+ * never repeat an input identifier; and the receipt is signed with the encounter author key.
+ */
+function finalizeReceiptV06(receipt: UmReceiptV06, value: unknown, context: UmEvaluationContextV06, encounter?: UmProtectedEncounterV06): void {
+  const doc = value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : undefined
+  const id = doc?.['@id']
+  const established = typeof id === 'string' && id.length > 0
+  if (!encounter) {
+    if (receipt.outcome === 'rejected' && !established) {
+      withholdSourceV06(receipt)
+      receipt.receiptId = freshIdentifierV06()
+    }
+    return
+  }
+  const identifiers = inputIdentifiersV06(doc)
+  const safe = receipt.signatureCheck === 'valid' && established && isEncounterScopedIdentifierV06(id)
+    && !(encounter.recordedPresentationIds ?? []).includes(id)
+  if (safe) {
+    identifiers.delete(id)
+    scopeItemReferencesV06(receipt, doc as Record<string, unknown>, id)
+  } else {
+    if (receipt.signatureCheck === 'valid') {
+      receipt.outcome = 'rejected'
+      receipt.warnings = [{ code: 'um:reason:structure:malformed',
+        message: 'the presented @id is not a safe encounter reference: it must be at least 128 bits wide as encoded, not a UUID, and not recorded in another encounter (Base Section 3.3.1)' },
+      ...(receipt.warnings ?? [])]
+    }
+    withholdSourceV06(receipt)
+  }
+  if (receipt.warnings) {
+    const ordered = [...identifiers].sort((a, b) => b.length - a.length)
+    receipt.warnings = receipt.warnings.map((warning) => ({ ...warning,
+      message: ordered.reduce((text, identifier) => text.split(identifier).join('[input identifier withheld]'), warning.message) }))
+  }
+  for (const member of CHAIN_MEMBERS_V06) delete receipt[member]
+  receipt.receiptId = freshIdentifierV06()
+  receipt.evaluatorId = `${encounter.sessionId}#${encounter.evaluatorRole}`
+  if (encounter.exchangeId !== undefined) receipt.exchangeId = encounter.exchangeId
+  else delete receipt.exchangeId
+  delete receipt.receiptSignature
+  const signature = encounter.authorKey.sign(new TextEncoder().encode(receiptSigningInputV06(receipt)))
+  receipt.receiptSignature = { algorithm: encounter.authorKey.algorithm, canonicalization: 'JCS-RFC8785',
+    keyRef: receipt.evaluatorId, ...(context.omitProcessedAt || !(context.now instanceof Date) ? {} : { created: nowIso(context.now) }),
+    publicKeySpkiB64: encounter.authorKey.publicKeySpkiB64, value: Buffer.from(signature).toString('base64url') }
+}
+
+/** What a verifier records about an encounter to attribute a receipt from it (Base Section 3.3.1). */
+export interface UmEncounterRecordV06 {
+  sessionId: string
+  /** The role of the receipt's author. */
+  authorRole: 'initiator' | 'responder'
+  /** The key the encounter's peer authentication verified for the author. */
+  authorKeySpkiB64: string
+}
+
+export interface UmProtectedReceiptVerdictV06 {
+  /** The receipt is well formed for a protected encounter and its signature verifies under its stated key. */
+  signatureValid: boolean
+  /** The signature verifies and its key is the author key on record: only then is the receipt attributed. */
+  attributed: boolean
+  reason?: string
+}
+
+/**
+ * Verify a receipt received from a protected encounter (Base Section 3.3.1): a standalone
+ * receipt with no chain member and no `sessionKeyAuthorization`, `evaluatorId` equal to
+ * `sessionId#role`, `receiptSignature.keyRef` equal to `evaluatorId`, a fresh-form `receiptId`,
+ * and `manifestId` or `sourceAttribution` but never both. A receipt signed by a key other than
+ * the recorded author key verifies but is unattributable.
+ */
+export function verifyProtectedEncounterReceiptV06(receipt: unknown, record: UmEncounterRecordV06): UmProtectedReceiptVerdictV06 {
+  const refuse = (reason: string): UmProtectedReceiptVerdictV06 => ({ signatureValid: false, attributed: false, reason })
+  if (!receipt || typeof receipt !== 'object' || Array.isArray(receipt)) return refuse('receipt is not an object')
+  const r = receipt as Record<string, unknown>
+  if (r['@type'] !== 'um:Receipt') return refuse('a protected-encounter receipt is a standalone um:Receipt, never a first-class receipt manifest')
+  for (const member of CHAIN_MEMBERS_V06) if (Object.hasOwn(r, member)) return refuse(`a protected-encounter receipt carries no ${member}`)
+  const evaluatorId = `${record.sessionId}#${record.authorRole}`
+  if (r.evaluatorId !== evaluatorId) return refuse('evaluatorId is not the session identifier followed by the author role')
+  if (!isEncounterScopedIdentifierV06(r.receiptId)) return refuse('receiptId is absent, narrower than 128 bits or a UUID')
+  if (Object.hasOwn(r, 'sourceAttribution')) {
+    if (r.sourceAttribution !== 'not-established' || Object.hasOwn(r, 'manifestId')) return refuse('sourceAttribution appears beside manifestId or with another value')
+    if (!Array.isArray(r.facetStatuses) || r.facetStatuses.length > 0 || PER_ITEM_MEMBERS_V06.some((m) => Object.hasOwn(r, m)))
+      return refuse('a receipt without manifestId carries no per-item entries')
+  } else if (!isEncounterScopedIdentifierV06(r.manifestId)) return refuse('manifestId is absent or not a safe encounter reference')
+  const sig = r.receiptSignature as Record<string, unknown> | undefined
+  if (!sig || typeof sig !== 'object') return refuse('receiptSignature is required')
+  if (sig.keyRef !== evaluatorId) return refuse('receiptSignature.keyRef must equal evaluatorId')
+  if (!receiptSignatureVerifiesV06(r)) return refuse('receiptSignature does not verify')
+  if (sig.publicKeySpkiB64 !== record.authorKeySpkiB64)
+    return { signatureValid: true, attributed: false, reason: 'signed by a key the encounter did not authenticate for its author: unattributable' }
+  return { signatureValid: true, attributed: true }
+}
+
+// ---------------------------------------------------------------------
+// v0.6 bilateral exchange: the interaction tier floor and each party's own decision (Base Sections 4.3 and 6.4.6).
+// The same rules as Rust `bilateral::negotiate_tier` and `PartyDecision::permits`.
+// ---------------------------------------------------------------------
+
+/** Sybil-critical or otherwise high-risk (MUST fail closed), or lower-risk (MAY degrade to restricted mode). A local policy input. */
+export type UmRiskClassV06 = 'high-risk' | 'lower-risk'
+/** The class of the operation a party is about to perform, a local policy input. Restricted mode excludes the first two. */
+export type UmOperationClassV06 = 'high-impact' | 'trust-transitive' | 'other'
+
+/** What one party demands of the counterparty, and its local policy for the action. */
+export interface UmPartyPolicyV06 {
+  requiredTrustTier: number
+  riskClass: UmRiskClassV06
+  restrictedModeAvailable: boolean
+}
+
+/** One party's independent decision: the tier it required (its own demand) and the tier it observed. */
+export interface UmPartyDecisionV06 {
+  decision: 'proceed' | 'fail-closed' | 'restricted'
+  required: number
+  observed: number
+}
+
+/** The interaction tier floor: the maximum of either party's `requiredTrustTier` (Base Sections 4.3 and 6.4.6). */
+export function interactionTierFloorV06(a: number, b: number): number {
+  return Math.max(a, b)
+}
+
+/**
+ * One party's policy evaluation against its own demand, with no reference to the other party's decision. Below its
+ * demand, a high-risk action fails closed, and a lower-risk action degrades to restricted mode when the party has one,
+ * else fails closed (Base Section 6.4.6). The floor is reported, not compared: the same rule as Rust.
+ */
+export function evaluatePartyPolicyV06(policy: UmPartyPolicyV06, observedTier: number): UmPartyDecisionV06 {
+  const required = policy.requiredTrustTier
+  const decision = observedTier >= required ? 'proceed'
+    : policy.riskClass === 'lower-risk' && policy.restrictedModeAvailable ? 'restricted' : 'fail-closed'
+  return { decision, required, observed: observedTier }
+}
+
+/** Whether a party performs an operation of this class after its decision: restricted mode permits only `other`. */
+export function partyDecisionPermitsV06(decision: UmPartyDecisionV06, operation: UmOperationClassV06): boolean {
+  return decision.decision === 'proceed' || (decision.decision === 'restricted' && operation === 'other')
+}
+
+// ---------------------------------------------------------------------
+// v0.6 bilateral session: participant routes and the challenge transcript (EXT-OPT Section O4.1).
+// ---------------------------------------------------------------------
+
+/** A key-route participant binding: a public key, no identifier. */
+export interface UmParticipantKeyV06 {
+  algorithm: 'Ed25519' | 'ES256'
+  publicKeySpkiB64: string
+}
+
+/** A participant: its role and exactly one of `did` (DID route) or `participantKey` (key route). */
+export type UmBilateralParticipantV06 =
+  | { role: 'initiator' | 'responder'; did: string; participantKey?: undefined }
+  | { role: 'initiator' | 'responder'; participantKey: UmParticipantKeyV06; did?: undefined }
+
+export interface UmBilateralSessionV06 extends Omit<UmBilateralSessionV04, 'participants'> {
+  participants: [UmBilateralParticipantV06, UmBilateralParticipantV06]
+}
+
+/** DID syntax with no path, query or fragment (`schema.json` `bilateralSession` participant `did`). */
+const DID_V06 = /^did:[a-z0-9]+:(?:[A-Za-z0-9._-]|%[0-9A-Fa-f]{2}|:)*(?:[A-Za-z0-9._-]|%[0-9A-Fa-f]{2})$/
+
+/**
+ * Assert an EXT-OPT Section O4.1 participant: closed, `role`, and exactly one route member.
+ * A `participantKey` is closed, names Ed25519 or ES256, and its SPKI algorithm matches.
+ */
+export function assertBilateralParticipantV06(value: unknown, index = 0): asserts value is UmBilateralParticipantV06 {
+  const at = `participants[${index}]`
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error(`${at} must be an object`)
+  const p = value as Record<string, unknown>
+  const extra = Object.keys(p).filter((name) => !['role', 'did', 'participantKey'].includes(name))
+  if (extra.length > 0) throw new Error(`${at} carries a member other than role and its one route member`)
+  if (p.role !== 'initiator' && p.role !== 'responder') throw new Error(`${at}.role must be initiator or responder`)
+  const routes = ['did', 'participantKey'].filter((name) => Object.hasOwn(p, name))
+  if (routes.length !== 1) throw new Error(`${at} must carry exactly one of did or participantKey`)
+  if (routes[0] === 'did') {
+    if (typeof p.did !== 'string' || !DID_V06.test(p.did)) throw new Error(`${at}.did must be a DID, not a DID URL or another URI`)
+    return
+  }
+  const key = p.participantKey as Record<string, unknown>
+  if (!key || typeof key !== 'object' || Array.isArray(key) || Object.keys(key).some((name) => !['algorithm', 'publicKeySpkiB64'].includes(name)))
+    throw new Error(`${at}.participantKey must be exactly {algorithm, publicKeySpkiB64}`)
+  if (key.algorithm !== 'Ed25519' && key.algorithm !== 'ES256') throw new Error(`${at}.participantKey.algorithm must be Ed25519 or ES256`)
+  if (typeof key.publicKeySpkiB64 !== 'string' || !/^[A-Za-z0-9+/]+={0,2}$/.test(key.publicKeySpkiB64))
+    throw new Error(`${at}.participantKey.publicKeySpkiB64 must be base64 SPKI DER`)
+  let publicKey
+  try {
+    publicKey = createPublicKey({ key: Buffer.from(key.publicKeySpkiB64, 'base64'), format: 'der', type: 'spki' })
+  } catch {
+    throw new Error(`${at}.participantKey.publicKeySpkiB64 is not an SPKI DER public key`)
+  }
+  assertSpkiMatchesSuiteV04(publicKey, key.algorithm)
+}
+
+/**
+ * Assert a v0.6 bilateral session object (EXT-OPT Section O4.1): the v0.4 session members,
+ * exactly one initiator and one responder under the participant rules, no two participants
+ * with the same DID or the same key, and `sessionId` and `exchangeId` at least 128 bits wide
+ * as encoded and not UUIDs.
+ */
+export function assertBilateralSessionV06(value: unknown): asserts value is UmBilateralSessionV06 {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Session must be an object')
+  const obj = value as Record<string, unknown>
+  if (!Array.isArray(obj.participants) || obj.participants.length !== 2)
+    throw new Error('Session participants must be an array of exactly 2 entries')
+  obj.participants.forEach((participant, index) => assertBilateralParticipantV06(participant, index))
+  const [a, b] = obj.participants as UmBilateralParticipantV06[]
+  if (a.role === b.role) throw new Error('Session participants must be one initiator and one responder')
+  if ((a.did !== undefined && a.did === b.did)
+    || (a.participantKey !== undefined && a.participantKey.publicKeySpkiB64 === b.participantKey?.publicKeySpkiB64))
+    throw new Error('Session participants carry the same DID or the same key')
+  for (const member of ['sessionId', 'exchangeId'] as const) {
+    if (typeof obj[member] === 'string' && !isEncounterScopedIdentifierV06(obj[member]))
+      throw new Error(`Session ${member} must be at least 128 bits wide as encoded and not an RFC 9562 UUID`)
+  }
+  assertBilateralSessionV04({ ...obj, participants: obj.participants.map((p) => ({ did: 'did:key:route-checked-above', ...p })) })
+  const unknown = Object.keys(obj).filter((name) => !['@type', 'sessionId', 'exchangeId', 'participants', 'initiatedAt', 'expiresAt', 'state'].includes(name))
+  if (unknown.length > 0) throw new Error('Session carries a member the session object does not define')
+}
+
+/** The domain separator before the transcript bytes (EXT-OPT Section O4.1). */
+export const BILATERAL_CHALLENGE_DOMAIN_V06 = 'um:bilateral-challenge:v1'
+
+/** A channel binding the transport exposed: its registered kind and the canonical base64url of its octets. */
+export interface UmChannelBindingV06 {
+  kind: string
+  value: string
+}
+
+/** The challenge inputs beyond the session object: both nonces, the signer's role and the channel binding or null. */
+export interface UmBilateralChallengeInputV06 {
+  initiatorNonce: string
+  responderNonce: string
+  signerRole: 'initiator' | 'responder'
+  channelBinding: UmChannelBindingV06 | null
+}
+
+/** Canonical unpadded base64url: re-encoding the decoded octets gives the same text. */
+function canonicalBase64UrlV06(text: unknown): Uint8Array | undefined {
+  if (typeof text !== 'string' || !/^[A-Za-z0-9_-]*$/.test(text)) return undefined
+  const bytes = Buffer.from(text, 'base64url')
+  return bytes.toString('base64url') === text ? new Uint8Array(bytes) : undefined
+}
+
+/**
+ * The EXT-OPT Section O4.1 challenge transcript: a plain JSON object, not JSON-LD. Refuses a
+ * nonce that is not canonical unpadded base64url of at least 16 octets, and a channel binding
+ * that is not exactly {kind, value} with a canonical base64url value.
+ */
+export function bilateralChallengeTranscriptV06(session: unknown, input: UmBilateralChallengeInputV06): Record<string, unknown> {
+  assertBilateralSessionV06(session)
+  for (const name of ['initiatorNonce', 'responderNonce'] as const) {
+    const bytes = canonicalBase64UrlV06(input?.[name])
+    if (!bytes || bytes.length < 16) throw new Error(`${name} must be canonical unpadded base64url of at least 16 octets`)
+  }
+  if (input.signerRole !== 'initiator' && input.signerRole !== 'responder') throw new Error('signerRole must be initiator or responder')
+  const binding = input.channelBinding
+  if (binding !== null && (!binding || typeof binding !== 'object' || Object.keys(binding).length !== 2
+    || typeof binding.kind !== 'string' || binding.kind.length === 0 || canonicalBase64UrlV06(binding.value) === undefined))
+    throw new Error('channelBinding must be null or exactly {kind, value} with a canonical base64url value')
+  const route = (role: 'initiator' | 'responder') => {
+    const p = session.participants.find((participant) => participant.role === role) as UmBilateralParticipantV06
+    return p.did !== undefined ? { [`${role}Did`]: p.did }
+      : { [`${role}Key`]: { algorithm: p.participantKey.algorithm, publicKeySpkiB64: p.participantKey.publicKeySpkiB64 } }
+  }
+  return {
+    '@type': 'um:BilateralChallenge',
+    sessionId: session.sessionId, exchangeId: session.exchangeId,
+    initiatedAt: session.initiatedAt, expiresAt: session.expiresAt,
+    ...route('initiator'), ...route('responder'),
+    initiatorNonce: input.initiatorNonce, responderNonce: input.responderNonce,
+    signerRole: input.signerRole,
+    channelBinding: binding === null ? null : { kind: binding.kind, value: binding.value },
+  }
+}
+
+/** The exact signed bytes: `um:bilateral-challenge:v1`, one LF, then the JCS transcript, no trailing octet. */
+export function bilateralChallengeSigningInputV06(session: unknown, input: UmBilateralChallengeInputV06): Uint8Array {
+  return new TextEncoder().encode(`${BILATERAL_CHALLENGE_DOMAIN_V06}\n${canonicalizeJson(bilateralChallengeTranscriptV06(session, input))}`)
+}
+
+/** One party's challenge response: `signerRole`, `algorithm`, `value`, and on the DID route `keyRef`. */
+export interface UmChallengeResponseV06 {
+  signerRole: 'initiator' | 'responder'
+  algorithm: string
+  value: string
+  keyRef?: string
+}
+
+/** What the caller's DID resolver returned for a `keyRef`: the SPKI base64 and every relationship that lists it. */
+export interface UmResolvedDidKeyV06 {
+  publicKeySpkiB64: string
+  relationships: string[]
+}
+
+/**
+ * The verifier's own inputs. `pins` are its pins in pairing order (Base Section 2.6). `resolveDidKey` is consulted only on
+ * the DID route without a pin. `trustedKeys` (SPKI base64) are keys trusted outside a pin; they identify no one.
+ */
+export interface UmChallengeVerificationOptionsV06 {
+  pins?: readonly UmPinV06[]
+  resolveDidKey?: (did: string, keyRef: string) => UmResolvedDidKeyV06 | undefined
+  trustedKeys?: readonly string[]
+}
+
+/** Why a response was refused; the same names as Rust `ChallengeRefusalV06::code`. */
+export type UmChallengeRefusalV06 = 'NonceNotCanonical' | 'NonceTooShort' | 'ChannelBindingMalformed' | 'RoleMismatch'
+  | 'UnrecognizedAlgorithm' | 'AlgorithmNotTheParticipantKeys' | 'KeyRefOnKeyRoute' | 'KeyRefNotOfParticipant' | 'DidKeyUnresolved'
+  | 'KeyNotForAuthentication' | 'AlgorithmNotThePinnedKeys' | 'PinnedSignatureRejected' | 'SignatureMalformed' | 'SignatureRejected'
+
+/** What a verified response establishes; `pinned-counterpart` is the only binding that identifies the participant. */
+export type UmCounterpartBindingV06 = 'key-control-only' | 'known-counterpart' | 'did-authentication-key' | 'pinned-counterpart'
+
+/**
+ * The per-participant result (EXT-OPT Section O4.1, Participant binding). Local names: identified by a pin, key control
+ * only (key route without a pin), DID authentication only (DID route without a pin), or refused.
+ */
+export type UmParticipantResultV06 = 'pin-identified' | 'key-control-only' | 'did-authentication-only' | 'refused'
+
+export interface UmChallengeVerdictV06 {
+  signer: 'initiator' | 'responder'
+  authenticated: boolean
+  binding: UmCounterpartBindingV06 | null
+  result: UmParticipantResultV06
+  /** True when the verifier held a current pin for this participant and verified under it (Base Section 1.6.4). */
+  pinnedBranch: boolean
+  pinLocalName: string | null
+  /** A protected-encounter receipt by this role must be signed with this key (Base Section 3.3.1). */
+  verifiedKeySpkiB64: string | null
+  refusal: UmChallengeRefusalV06 | null
+  warnings: string[]
+}
+
+const canonicalSpkiV06 = (b64: unknown): Buffer | undefined => {
+  if (typeof b64 !== 'string') return undefined
+  const bytes = Buffer.from(b64, 'base64')
+  return bytes.toString('base64') === b64 ? bytes : undefined
+}
+
+/**
+ * The verifier's current pins for a participant (EXT-OPT Section O4.1, Participant binding): on the DID route, those whose
+ * record `identifier` or `subject` is the participant's DID, both lookup hints only; on the key route, those whose
+ * `signingKey` is exactly `participantKey`. In the caller's order, after replaced pins are dropped. The same rule as Rust
+ * `counterpart_pins_v06`.
+ */
+export function bilateralCounterpartPinsV06(participant: UmBilateralParticipantV06, pins: readonly UmPinV06[] | undefined): UmPinV06[] {
+  return Pinned.currentPinsV06(pins).filter((pin) => {
+    if (participant.did !== undefined) return pin.record?.identifier === participant.did || pin.record?.subject === participant.did
+    const key = canonicalSpkiV06(pin.record?.signingKey?.publicKeySpkiB64)
+    return pin.record?.signingKey?.algorithm === participant.participantKey.algorithm && key !== undefined
+      && key.equals(Buffer.from(participant.participantKey.publicKeySpkiB64, 'base64'))
+  })
+}
+
+/**
+ * Verify `expectedSigner`'s EXT-OPT Section O4.1 response over a transcript the verifier builds from its own copy of the
+ * session, both nonces and its own channel-binding observation. When a current pin is for the counterpart
+ * (`bilateralCounterpartPinsV06`), the DID route takes the pinned verification branch of Base Section 1.6.4: the response
+ * verifies under one of those pins' signing keys, the DID is not resolved and the `authentication` check is replaced, and a
+ * response that verifies under none of them is refused with no fallback. On the key route a pin whose signing key is
+ * `participantKey` identifies the counterpart; without one the result is key control only. The same checks, in the same
+ * order, as Rust `verify_challenge_response_v06`.
+ */
+export function verifyBilateralChallengeResponseV06(session: unknown, input: Omit<UmBilateralChallengeInputV06, 'signerRole'>,
+  expectedSigner: 'initiator' | 'responder', response: UmChallengeResponseV06, options: UmChallengeVerificationOptionsV06 = {}): UmChallengeVerdictV06 {
+  assertBilateralSessionV06(session)
+  const warnings = input.channelBinding === null ? ['um:reason:transport:no-channel-binding'] : []
+  let pinnedBranch = false
+  const verdict = ((): { binding: UmCounterpartBindingV06; spki: string; localName: string | null } | UmChallengeRefusalV06 => {
+    for (const name of ['initiatorNonce', 'responderNonce'] as const) {
+      const bytes = canonicalBase64UrlV06(input[name])
+      if (!bytes) return 'NonceNotCanonical'
+      if (bytes.length < 16) return 'NonceTooShort'
+    }
+    const binding = input.channelBinding
+    if (binding !== null && (typeof binding?.kind !== 'string' || binding.kind.length === 0 || !canonicalBase64UrlV06(binding.value)?.length))
+      return 'ChannelBindingMalformed'
+    if (response.signerRole !== expectedSigner) return 'RoleMismatch'
+    if (response.algorithm !== 'Ed25519' && response.algorithm !== 'ES256') return 'UnrecognizedAlgorithm'
+    const participant = session.participants.find((p) => p.role === expectedSigner) as UmBilateralParticipantV06
+    const counterpartPins = bilateralCounterpartPinsV06(participant, options.pins)
+    const signatureOk = () => canonicalBase64UrlV06(response.value)?.length === 64
+    const message = () => bilateralChallengeSigningInputV06(session, { ...input, signerRole: expectedSigner })
+    let spki: string
+    let bound: UmCounterpartBindingV06
+    let localName: string | null = null
+    if (participant.participantKey !== undefined) {
+      if (response.keyRef !== undefined) return 'KeyRefOnKeyRoute'
+      if (response.algorithm !== participant.participantKey.algorithm) return 'AlgorithmNotTheParticipantKeys'
+      spki = participant.participantKey.publicKeySpkiB64
+      const own = Buffer.from(spki, 'base64')
+      if (counterpartPins.length > 0) {
+        bound = 'pinned-counterpart'
+        localName = counterpartPins[0].localName
+      } else {
+        bound = (options.trustedKeys ?? []).some((key) => Buffer.from(key, 'base64').equals(own)) ? 'known-counterpart' : 'key-control-only'
+      }
+    } else {
+      const did = participant.did
+      const keyRef = response.keyRef
+      if (typeof keyRef !== 'string' || !keyRef.startsWith(`${did}#`) || keyRef.length <= did.length + 1) return 'KeyRefNotOfParticipant'
+      if (counterpartPins.length > 0) {
+        // The pinned branch: no resolution, no `authentication` check, no fallback.
+        pinnedBranch = true
+        const usable = counterpartPins.filter((pin) => pin.record.signingKey.algorithm === response.algorithm)
+        if (usable.length === 0) return 'AlgorithmNotThePinnedKeys'
+        if (!signatureOk()) return 'SignatureMalformed'
+        const bytes = message()
+        const pin = usable.find((p) => Pinned.profileSignatureVerifiesV06(response.algorithm, p.record.signingKey.publicKeySpkiB64, bytes, response.value))
+        if (!pin) return 'PinnedSignatureRejected'
+        return { binding: 'pinned-counterpart', spki: pin.record.signingKey.publicKeySpkiB64, localName: pin.localName }
+      }
+      const resolved = options.resolveDidKey?.(did, keyRef)
+      if (!resolved) return 'DidKeyUnresolved'
+      if (!resolved.relationships.includes('authentication')) return 'KeyNotForAuthentication'
+      spki = resolved.publicKeySpkiB64
+      bound = 'did-authentication-key'
+    }
+    if (!signatureOk()) return 'SignatureMalformed'
+    if (!Pinned.profileSignatureVerifiesV06(response.algorithm, spki, message(), response.value)) return 'SignatureRejected'
+    pinnedBranch = localName !== null
+    return { binding: bound, spki, localName }
+  })()
+  if (typeof verdict === 'string') {
+    return { signer: expectedSigner, authenticated: false, binding: null, result: 'refused', pinnedBranch, pinLocalName: null,
+      verifiedKeySpkiB64: null, refusal: verdict, warnings }
+  }
+  const result: UmParticipantResultV06 = verdict.binding === 'pinned-counterpart' ? 'pin-identified'
+    : verdict.binding === 'did-authentication-key' ? 'did-authentication-only' : 'key-control-only'
+  return { signer: expectedSigner, authenticated: true, binding: verdict.binding, result, pinnedBranch, pinLocalName: verdict.localName,
+    verifiedKeySpkiB64: verdict.spki, refusal: null, warnings }
+}
+
+/** Both parties' verdicts over one transcript the verifier built. */
+export interface UmMutualAuthenticationV06 {
+  initiator: UmChallengeVerdictV06
+  responder: UmChallengeVerdictV06
+  /** True only when both responses verified. */
+  mutual: boolean
+}
+
+export function verifyMutualBilateralChallengeV06(session: unknown, input: Omit<UmBilateralChallengeInputV06, 'signerRole'>,
+  responses: { initiator: UmChallengeResponseV06; responder: UmChallengeResponseV06 }, options: UmChallengeVerificationOptionsV06 = {}): UmMutualAuthenticationV06 {
+  const initiator = verifyBilateralChallengeResponseV06(session, input, 'initiator', responses.initiator, options)
+  const responder = verifyBilateralChallengeResponseV06(session, input, 'responder', responses.responder, options)
+  return { initiator, responder, mutual: initiator.authenticated && responder.authenticated }
+}
+
+/**
+ * EXT-OPT Section O4.1 and Base Section 2.6: authenticating a bilateral-session counterpart is an operation that Section
+ * 2.6 lists, so only a pin counts as the earlier relationship. Undefined when `counterpart` is identified by a pin;
+ * otherwise why a protected operation that requires a known counterpart is refused. The same rule as Rust
+ * `MutualAuthenticationV06::permit_known_counterpart_operation`.
+ */
+export function knownCounterpartRefusalV06(mutual: UmMutualAuthenticationV06, counterpart: 'initiator' | 'responder'): string | undefined {
+  if (!mutual.mutual) return 'mutual authentication did not complete (EXT-OPT Section O4.1)'
+  const result = mutual[counterpart].result
+  if (result === 'pin-identified') return undefined
+  return result === 'did-authentication-only'
+    ? `the ${counterpart} signed with a key from DID resolution only; it identifies a paired party only when it equals the signing key of a current pin (EXT-OPT Section O4.1, Base Section 2.6)`
+    : `the ${counterpart} proved control of a key only; without a current pin for that key it is not an authenticated intended counterpart, and an intermediary may hold it (EXT-OPT Section O4.1)`
+}
+
+/** The v0.6 warning for a `signature.statusRef` the relying policy does not let the evaluator resolve. Rust `evaluate.rs` uses the same text. */
+const STATUS_REF_NOT_RESOLVED_V06 = 'Verify stage: signature.statusRef not resolved: the relying policy does not require manifest-instance '
+  + 'status or does not name the locator\'s host (Base Section 3.1.2)'
+
+const POST_QUANTUM_NOT_VERIFIED_V06: UmReceiptWarning = {
+  code: 'um:reason:crypto:post-quantum-not-verified',
+  message: 'postQuantumSignature is present and was NOT verified: this evaluation ran without an ML-DSA verifier, '
+    + 'so per EXT-T2 Section T2.3.3 it verified only the classical signature and ignored the post-quantum co-signature',
+}
+
+/** `check` is set once the classical signature stage has run on a manifest carrying `postQuantumSignature`. */
+interface PostQuantumStateV06 { verify: boolean; check?: UmPostQuantumSignatureCheck }
+
+/**
+ * EXT-T1 Section T1.5.2 steps 4.4 and 6, EXT-OPT Section O2.7, on the v0.6 manifest path. Runs only
+ * with a `relyingPolicy` and a claim that carries `claimProof`; each proof entry is evaluated on its own
+ * (step 4.5). This evaluator does not execute the proof chain, so no assertion time, expiry or proof result
+ * is authenticated, and the class is the one the policy's `claimClasses` names for the claim type. A proof
+ * entry's `statusRef` reaches the status supplier only under step 4.4. The entry keeps its status unless an
+ * established reason refutes the fact (`failed`); its `reason` becomes the first code, and every established
+ * code is a warning. The same rule as Rust `apply_claim_currentness`.
+ */
+function applyClaimCurrentnessV06(claim: Record<string, unknown>, context: UmEvaluationContextV06, now: Date,
+  status: UmReceiptClaimStatus, warnings: UmReceiptWarning[]): void {
+  const policy = context.relyingPolicy
+  if (policy === undefined || claim.claimProof === undefined) return
+  const proof = claim.claimProof
+  const entries: unknown[] = Array.isArray(proof) ? proof : [proof !== null && typeof proof === 'object' ? proof : undefined]
+  const text = (value: unknown, key: string) => {
+    const member = value !== null && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>)[key] : undefined
+    return typeof member === 'string' ? member : undefined
+  }
+  const claimType = typeof claim['@type'] === 'string' ? claim['@type'] : ''
+  const claimClass = policy.claimClasses && Object.hasOwn(policy.claimClasses, claimType) ? policy.claimClasses[claimType] : undefined
+  const found: UmCurrentnessReasonV06[] = []
+  for (const entry of entries) {
+    const result = evaluateCurrentnessV06({
+      credentialId: text(entry, '@id') ?? text(claim, '@id'), issuer: text(claim, 'issuer'), class: claimClass,
+      statusRef: text(entry, 'statusRef'), proof: 'not-performed',
+    }, policy, context.intendedPurpose, BigInt(now.getTime()) * 1_000_000n, context.declaredTimeBound, context.statusSupplier)
+    found.push(...result.reasons)
+  }
+  const reasons = orderedReasonsV06(found)
+  if (reasons.length === 0) return
+  if (reasons.some((code) => REFUTES_FACT_V06.includes(code))) status.status = 'failed'
+  status.reason = reasons[0]
+  for (const code of reasons)
+    warnings.push({ code, message: `Compose stage: claim ${status.claimRef}: credential currentness (EXT-OPT Section O2.7.4)` })
+}
+
+function contextErrorV06(context: UmEvaluationContextV06): string | undefined {
+  const bound = context.declaredTimeBound
+  if (bound !== undefined && (bound === null || typeof bound !== 'object' || Array.isArray(bound)))
+    return 'Evaluation context declaredTimeBound must be an object'
+  if (context.shareTimeBasis !== undefined && typeof context.shareTimeBasis !== 'boolean')
+    return 'Evaluation context shareTimeBasis must be boolean'
+  if (context.shared !== undefined && typeof context.shared !== 'boolean')
+    return 'Evaluation context shared must be boolean'
+  if (context.relyingPolicy !== undefined) {
+    const policyError = relyingPolicyErrorV06(context.relyingPolicy)
+    if (policyError) return policyError
+  }
+  return undefined
+}
+
 function evaluateUniversalManifestV05Internal(
   value: unknown, context: UmEvaluationContextV05,
   authorization?: { document: unknown; diagnostic: UmSubjectKeyAuthorizationV05 },
+  postQuantum: PostQuantumStateV06 = { verify: false },
+  version: '0.5' | '0.6' = '0.5',
+  local?: { validation?: UmContextualLivenessValidatorV1; proof: UmLivenessProofResultV1 },
 ): UmEvaluationResultV05 {
   // Runtime callers may bypass the TypeScript context shape. Missing intent
   // cannot grant consent, and an invalid clock cannot establish a time window.
@@ -3577,7 +4964,9 @@ function evaluateUniversalManifestV05Internal(
         ? 'Evaluation context offlineKeyResolution must be boolean'
         : context.offlineKeyResolution === true && context.resolveKeyRef !== undefined
           ? 'Evaluation context cannot combine offlineKeyResolution and resolveKeyRef'
-          : undefined
+          : version === '0.6' && contextErrorV06(context)
+            ? contextErrorV06(context)
+            : undefined
   if (contextError) {
     const manifestId = value && typeof value === 'object' && '@id' in value && typeof value['@id'] === 'string' ? value['@id'] : ''
     return { receipt: {
@@ -3588,15 +4977,26 @@ function evaluateUniversalManifestV05Internal(
       warnings: [{ code: 'um:reason:structure:malformed', message: contextError }],
     } }
   }
-  const resolution: KeyResolutionV05 = { status: 'not-attempted',
-    resolve: context.offlineKeyResolution === true ? resolveOfflineDidKey : context.resolveKeyRef }
-  const result = evaluateUniversalManifestV04Internal(value, context, undefined, '0.5', resolution, authorization)
+  // A target presentation takes the holder's key only from the pin for its subject; no resolver is called (Base Section 1.6.4).
+  const target = version === '0.6' && isTargetPresentationV06(value)
+  const resolution: KeyResolutionV05 = target
+    ? { status: 'not-attempted', candidates: Pinned.pinsForSubjectV06((context as UmEvaluationContextV06).pins, (value as Record<string, unknown>).subject).map((p) => p.record) }
+    : { status: 'not-attempted', resolve: context.offlineKeyResolution === true ? resolveOfflineDidKey : context.resolveKeyRef }
+  const result = evaluateUniversalManifestV04Internal(value, context, local, version, resolution, authorization, postQuantum)
   result.receipt.keyRefResolution ??= resolution.status
+  // Recorded on every terminating path after the signature stage, as Rust `evaluate.rs` does.
+  if (postQuantum.check !== undefined) {
+    result.receipt.postQuantumSignatureCheck = postQuantum.check
+    if (postQuantum.check === 'not-verified' && !result.receipt.warnings?.some((w) => w.code === POST_QUANTUM_NOT_VERIFIED_V06.code)) {
+      result.receipt.warnings = [{ ...POST_QUANTUM_NOT_VERIFIED_V06 }, ...(result.receipt.warnings ?? [])]
+    }
+  }
   if (result.receipt.signatureCheck === 'valid') result.receipt.effectiveTrustTier ??= 0
   if (value && typeof value === 'object') {
     const proof = (value as Record<string, unknown>).presentationProof
     result.receipt.presentationProofStatus ??= proof === undefined ? 'absent' : 'not-evaluated'
   }
+  if (version === '0.6') applyReceiptFieldsV06(result.receipt as UmReceiptV06, value, context)
   return result as UmEvaluationResultV05
 }
 
@@ -3748,6 +5148,7 @@ function evaluateUniversalManifestV04Internal(
   local?: { validation?: UmContextualLivenessValidatorV1; proof: UmLivenessProofResultV1 },
   version: CurrentVersion = '0.4', resolution?: KeyResolutionV05,
   authorization?: { document: unknown; diagnostic: UmSubjectKeyAuthorizationV05 },
+  postQuantum?: PostQuantumStateV06,
 ): { receipt: CurrentReceipt; manifest?: CurrentManifest } {
   const now = context.now ?? new Date()
   const warnings: UmReceiptWarning[] = []
@@ -3774,7 +5175,7 @@ function evaluateUniversalManifestV04Internal(
   const manifestId = typeof obj['@id'] === 'string' ? obj['@id'] : ''
 
   // Base Section 6.3 resource limits, on the v0.5 path only. v0.4 is published and keeps its rules.
-  const exceeded = version === '0.5' ? resourceLimitExceededV05(value) : undefined
+  const exceeded = version !== '0.4' ? resourceLimitExceededV05(value) : undefined
   if (exceeded) {
     return {
       receipt: {
@@ -3819,7 +5220,7 @@ function evaluateUniversalManifestV04Internal(
   let signatureCheck: UmSignatureCheck = 'not-evaluated'
   let freshnessCheck: UmFreshnessCheck = 'not-evaluated'
   try {
-    assertUniversalManifestCurrent(value, version, resolution)
+    assertUniversalManifestCurrent(value, version, resolution, version === '0.6' ? (context as UmEvaluationContextV06).sealedDocument : undefined)
     signatureCheck = 'valid'
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err)
@@ -3850,6 +5251,13 @@ function evaluateUniversalManifestV04Internal(
         : signatureCheck === 'invalid'
           ? 'um:reason:crypto:signature-invalid'
           : 'um:reason:structure:malformed'
+    // A supporting evaluator verifies both signatures (EXT-T2 Section T2.3.3); the classical failure alone rejects.
+    if (postQuantum?.verify && signatureCheck !== 'not-evaluated' && Object.hasOwn(obj, 'postQuantumSignature')) {
+      postQuantum.check = verifyPostQuantumSignatureV06(obj.postQuantumSignature, computeSigningInputV04(obj)).check
+    }
+    // Without a verifier a present co-signature is still recorded (Base Section 3.3.1, Standard ruling 2026-11-09).
+    const notVerified = postQuantum !== undefined && !postQuantum.verify && Object.hasOwn(obj, 'postQuantumSignature')
+    if (notVerified) postQuantum.check = 'not-verified'
     return {
       receipt: {
         '@type': 'um:Receipt',
@@ -3859,7 +5267,8 @@ function evaluateUniversalManifestV04Internal(
         freshnessCheck: 'not-evaluated',
         facetStatuses: [],
         ...(context.omitProcessedAt ? {} : { processedAt: nowIso(now) }),
-        warnings: [{ code: verifyFailureCode, message: `Verify stage: ${message}` }],
+        warnings: [{ code: verifyFailureCode, message: `Verify stage: ${message}` },
+          ...(notVerified ? [{ ...POST_QUANTUM_NOT_VERIFIED_V06 }] : [])],
       },
     }
   }
@@ -3868,13 +5277,52 @@ function evaluateUniversalManifestV04Internal(
 
   // Key selection may resolve a signing method in v0.5. Neither resolution nor
   // embedded self-consistency establishes subject/issuer identity authority.
-  const keyRefResolution = version === '0.5' ? (resolution?.status ?? 'not-attempted') : 'unresolved'
+  const keyRefResolution = version !== '0.4' ? (resolution?.status ?? 'not-attempted') : 'unresolved'
+
+  // EXT-T2 Section T2.3.3: without a verifier the co-signature is ignored for acceptance and recorded;
+  // with one, dual verification is conjunctive.
+  if (postQuantum && Object.hasOwn(obj, 'postQuantumSignature')) {
+    if (!postQuantum.verify) {
+      postQuantum.check = 'not-verified'
+      warnings.push({ ...POST_QUANTUM_NOT_VERIFIED_V06 })
+    } else {
+      let verdict = verifyPostQuantumSignatureV06(obj.postQuantumSignature, computeSigningInputV04(obj))
+      // A pin with a post-quantum key: a co-signature under any other key fails (Base Section 2.6, Use).
+      const pinnedPq = resolution?.pinned?.postQuantumSignature?.publicKeySpkiB64
+      if (verdict.check === 'valid' && pinnedPq !== undefined && (obj.postQuantumSignature as Record<string, unknown>).publicKeySpkiB64 !== pinnedPq) {
+        verdict = { check: 'invalid', message: 'postQuantumSignature is not made with the pinned post-quantum key (Base Section 2.6)' }
+      }
+      postQuantum.check = verdict.check
+      if (verdict.check !== 'valid') {
+        return {
+          receipt: {
+            '@type': 'um:Receipt',
+            manifestId,
+            outcome: 'rejected',
+            signatureCheck,
+            freshnessCheck: 'not-evaluated',
+            keyRefResolution,
+            facetStatuses: [],
+            ...(context.omitProcessedAt ? {} : { processedAt: nowIso(now) }),
+            warnings: [{
+              code: verdict.check === 'unsupported-profile' ? 'um:reason:crypto:unsupported-profile'
+                : verdict.check === 'invalid' ? 'um:reason:crypto:post-quantum-invalid' : 'um:reason:structure:malformed',
+              message: `Verify stage: ${verdict.message}`,
+            }],
+          },
+        }
+      }
+    }
+  }
 
   const issuedMs = Date.parse(manifest.issuedAt)
   const expiresMs = Date.parse(manifest.expiresAt)
   const nowMs = now.getTime()
   const SKEW_MS = 60_000
-  if (issuedMs - nowMs > SKEW_MS) {
+  // v0.6 with a declared bound reads now as [now - u, now + u] and is fresh only when
+  // the whole interval is (Base Section 3.1.2). Without one, u is 0, as before.
+  const uncertaintyMs = version === '0.6' ? declaredTimeBoundV06(context)?.uncertaintyMs ?? 0 : 0
+  if (issuedMs - (nowMs - uncertaintyMs) > SKEW_MS) {
     freshnessCheck = 'stale'
     return {
       receipt: {
@@ -3893,7 +5341,7 @@ function evaluateUniversalManifestV04Internal(
       manifest,
     }
   }
-  if (nowMs > expiresMs) {
+  if (nowMs + uncertaintyMs > expiresMs) {
     freshnessCheck = 'expired'
     return {
       receipt: {
@@ -3931,7 +5379,11 @@ function evaluateUniversalManifestV04Internal(
   // Revocation status (EXT-OPT Section O2.3 semantics)
   let revocationStatus: UmRevocationStatus = 'unchecked'
   if (manifest.signature.statusRef) {
-    if (context.resolveRevocation) {
+    // v0.6 (Base Section 3.1.2 verify stage item 3, EXT-OPT Section O2.1): the locator is resolved only when the
+    // relying policy requires manifest-instance status and names its host. Otherwise it is never fetched.
+    if (version === '0.6' && !manifestStatusResolutionPermittedV06(manifest.signature.statusRef, (context as UmEvaluationContextV06).relyingPolicy)) {
+      warnings.push({ code: 'um:reason:status:unchecked', message: STATUS_REF_NOT_RESOLVED_V06 })
+    } else if (context.resolveRevocation) {
       revocationStatus = context.resolveRevocation(
         manifest.signature.statusRef,
         manifest.signature.revocationCursor
@@ -3975,12 +5427,20 @@ function evaluateUniversalManifestV04Internal(
   // Stage-2 sub-step 2b: presentation-proof verification (EXT-T1 Section T1.4).
   let presentationProofStatus: UmPresentationProofStatus | 'not-evaluated' | undefined
   const presentationProof = manifest.presentationProof
-  if (typeof context.verifierChallenge === 'string' && context.verifierChallenge.length > 0) {
+  // Base Section 3.1.3.1: a target presentation answers one of this evaluator's requests only when its proof verifies
+  // under the pinned key, its challenge is that request's hash, its audience is this recipient's kid and its created
+  // equals issuedAt. The request hash is verifierChallenge, the recipient's kid verifierAudience.
+  const targetV06 = version === '0.6' && isTargetPresentationV06(manifest)
+  const challengeGiven = typeof context.verifierChallenge === 'string' && context.verifierChallenge.length > 0
+  if (challengeGiven || targetV06) {
     let rejectReason: string | undefined
-    if (!presentationProof) {
+    if (!challengeGiven) {
+      presentationProofStatus = 'not-evaluated'
+      rejectReason = 'a target presentation answers none of this evaluator\'s requests: no request hash was given (Base Section 3.1.3.1)'
+    } else if (!presentationProof) {
       // The evaluator issued a challenge and no proof is present: replay-suspect;
       // record "missing-required" and reject for interactive verification (EXT-T1 Section T1.2).
-      presentationProofStatus = version === '0.5' ? 'absent' : 'missing-required'
+      presentationProofStatus = version !== '0.4' ? 'absent' : 'missing-required'
       rejectReason =
         'presentationProof absent for a verifier-issued challenge — replay-suspect, rejected for interactive verification (EXT-T1 Section T1.2)'
     } else if (presentationProof.challenge !== context.verifierChallenge) {
@@ -3993,9 +5453,12 @@ function evaluateUniversalManifestV04Internal(
     ) {
       presentationProofStatus = 'failed'
       rejectReason = 'presentationProof.audience does not match this verifier (EXT-T1 Section T1.4 sub-step 2b)'
-    } else if (version === '0.5' && !context.verifierAudience) {
+    } else if (version !== '0.4' && !context.verifierAudience) {
       presentationProofStatus = 'not-evaluated'
       rejectReason = 'Interactive verification requires the intended verifier audience'
+    } else if (targetV06 && presentationProof.created !== manifest.issuedAt) {
+      presentationProofStatus = 'failed'
+      rejectReason = 'presentationProof.created does not equal issuedAt in a target presentation (Base Section 3.1.3.1)'
     } else if (presentationProof.proofType === 'did-auth') {
       // The reference implementation validates the did-auth mechanics: an
       // Ed25519 signature by the manifest signing key over the signing-input
@@ -4011,7 +5474,7 @@ function evaluateUniversalManifestV04Internal(
       // sd-jwt-kb / bbs-derived proof mechanics are not implemented by this
       // evaluator; an unvalidatable proof cannot be accepted for interactive
       // verification (fail closed, EXT-T1 Section T1.4 sub-step 2b).
-      presentationProofStatus = version === '0.5' ? 'not-evaluated' : 'failed'
+      presentationProofStatus = version !== '0.4' ? 'not-evaluated' : 'failed'
       rejectReason = `presentationProof.proofType "${presentationProof.proofType}" cannot be validated by this evaluator — treated as failed for interactive verification (EXT-T1 Section T1.4 sub-step 2b)`
     }
     if (rejectReason) {
@@ -4074,37 +5537,17 @@ function evaluateUniversalManifestV04Internal(
   }
   // One proof result supplies the floors and local observations. The receipt's
   // historical holder/temporal echo remains a separate serialization concern.
-  let contextual = local?.validation?.evaluate(manifest as unknown as Record<string, unknown>, nowMs)
-  if (contextual && manifest.livenessAttestation) {
-    const att = manifest.livenessAttestation
-    const binding = contextual.binding
-    const carrierHash = att.proofValue.length <= 21846
-      ? createHash('sha256').update(Buffer.from(att.proofValue, 'base64url')).digest('hex') : undefined
-    if (binding.expectedSubject !== manifest.subject || binding.attestedAt !== att.attestedAt
-      || binding.proofType !== att.proofType || (contextual.status === 'validated' && binding.carrierSha256 !== carrierHash)) {
-      contextual = { ...unexecutedLivenessV1(), status: 'failed', failureCode: 'result-binding-mismatch' }
-    }
-  }
-  let livenessProof: UmLivenessProofValidity
+  const { contextual, proof: livenessProof, usable: usableLiveness } = livenessFloorInputs(
+    manifest as unknown as Record<string, unknown>, nowMs, local?.validation, context.livenessProofValidator)
   if (contextual) {
     local!.proof = contextual
-    livenessProof = contextual.status === 'absent' ? { kind: 'absent' }
-      : contextual.status === 'validated' ? { kind: 'validated', proofType: String(contextual.binding.proofType) }
-        : { kind: 'unvalidated', proofType: String(contextual.binding.proofType ?? ''), reason: 'contextual liveness proof did not validate' }
-  } else {
-    livenessProof = livenessProofValidity(manifest, context.livenessProofValidator)
-    if (local) {
-      const absent = livenessProof.kind === 'absent'
-      local.proof = { ...unexecutedLivenessV1(),
-        status: absent ? 'absent' : context.livenessProofValidator && livenessProof.kind === 'unvalidated' && livenessProof.reason !== 'legacy-context-unbound' ? 'failed' : 'not-evaluated',
-        binding: manifest.livenessAttestation ? { expectedSubject: manifest.subject, attestedAt: manifest.livenessAttestation.attestedAt, proofType: manifest.livenessAttestation.proofType } : {},
-        checksExecuted: absent ? [] : ['legacy-adapter'],
-        failureCode: absent ? undefined : context.livenessProofValidator ? (livenessProof.kind === 'unvalidated' && livenessProof.reason === 'legacy-context-unbound' ? 'legacy-context-unbound' : 'legacy-validator-failed') : 'validator-unavailable' }
-    }
-  }
-  const usableLiveness: UmReceiptLivenessStatus | undefined = livenessProof.kind === 'absent' ? undefined : {
-    freshnessClass: contextual?.usableFreshness ?? 'unknown',
-    userVerified: contextual?.authenticatedFlags?.userVerified,
+  } else if (local) {
+    const absent = livenessProof.kind === 'absent'
+    local.proof = { ...unexecutedLivenessV1(),
+      status: absent ? 'absent' : context.livenessProofValidator && livenessProof.kind === 'unvalidated' && livenessProof.reason !== 'legacy-context-unbound' ? 'failed' : 'not-evaluated',
+      binding: manifest.livenessAttestation ? { expectedSubject: manifest.subject, attestedAt: manifest.livenessAttestation.attestedAt, proofType: manifest.livenessAttestation.proofType } : {},
+      checksExecuted: absent ? [] : ['legacy-adapter'],
+      failureCode: absent ? undefined : context.livenessProofValidator ? (livenessProof.kind === 'unvalidated' && livenessProof.reason === 'legacy-context-unbound' ? 'legacy-context-unbound' : 'legacy-validator-failed') : 'validator-unavailable' }
   }
 
   // Agent-delegation temporal and fail-closed checks (Section 6.5.1;
@@ -4162,7 +5605,7 @@ function evaluateUniversalManifestV04Internal(
   // A configured capability ceiling is not achieved trust. This v0.5 evaluator
   // executes no Tier1+ identity/claim-binding chain, even after a key lookup.
   const maxSupportedTier = context.maxSupportedTrustTier ?? 0
-  const implementedTrustTier = version === '0.5' ? 0 : maxSupportedTier
+  const implementedTrustTier = version !== '0.4' ? 0 : maxSupportedTier
   const presentedAssuranceClass = isAssuranceClass(context.presentedAssuranceClass)
     ? context.presentedAssuranceClass
     : 'software'
@@ -4206,6 +5649,7 @@ function evaluateUniversalManifestV04Internal(
   const claimStatuses: UmReceiptClaimStatus[] = []
   let holderBindingStatus: UmHolderBindingStatus | undefined
   let effectiveTrustTier: UmTrustTier | undefined
+  let crossDidBindingStatus: 'trustTierUnsupported' | undefined
   if (Array.isArray(manifest.claims)) {
     for (const claim of manifest.claims) {
       const claimObj = claim as Record<string, unknown>
@@ -4224,6 +5668,9 @@ function evaluateUniversalManifestV04Internal(
       if (claimTier > maxSupportedTier) {
         // Section 6.4.5: no implemented verification profile for the required
         // tier — treat as unverifiable, record trustTierUnsupported, never downgrade.
+        // v0.6: a cross-DID claim records it in crossDidBindingStatus too (EXT-T1
+        // Section T1.4 step 2d, Base Section 6.4.5), as Rust `evaluate.rs` does.
+        if (version === '0.6' && claimObj['@type'] === 'identity.crossDidBinding') crossDidBindingStatus = 'trustTierUnsupported'
         claimStatuses.push({
           claimRef,
           status: 'trustTierUnsupported',
@@ -4247,7 +5694,7 @@ function evaluateUniversalManifestV04Internal(
         effectiveTrustTier = 0
         continue
       }
-      if (version === '0.5' && claimTier > implementedTrustTier) {
+      if (version !== '0.4' && claimTier > implementedTrustTier) {
         claimStatuses.push({
           claimRef, status: 'trustTierUnsupported', tier: 0,
           reason: `claim requiredTrustTier ${claimTier} has no implemented identity/claim-binding verification chain (achieved Tier0)`,
@@ -4263,6 +5710,7 @@ function evaluateUniversalManifestV04Internal(
           tier: 0,
           reason: 'unrecognized claim @type — present but unverifiable above Tier 0 (Section 1.4.3)',
         })
+        if (version === '0.6') applyClaimCurrentnessV06(claimObj, context as UmEvaluationContextV06, now, claimStatuses.at(-1)!, warnings)
         continue
       }
       claimStatuses.push({
@@ -4271,6 +5719,7 @@ function evaluateUniversalManifestV04Internal(
         tier: 0,
         reason: 'claim-proof verification chain not executed by this evaluator (EXT-T1 Section T1.5.1)',
       })
+      if (version === '0.6') applyClaimCurrentnessV06(claimObj, context as UmEvaluationContextV06, now, claimStatuses.at(-1)!, warnings)
     }
   }
 
@@ -4296,7 +5745,33 @@ function evaluateUniversalManifestV04Internal(
   const consentStatuses: UmReceiptConsentStatus[] = []
   const decryptableSet = new Set(context.decryptableFacetIds ?? [])
 
-  for (const facet of projectedFacets) {
+  for (const projected of projectedFacets) {
+    // v0.6 (Base Section 2.3.1): a decrypted jwe-sealed-facet-v1 facet passes checks 1 to 5 before any use; then the
+    // reconstructed facet and the descriptor's consents stand in for the facet and the root consents. A failed check
+    // refuses the facet as consent-denied with um:reason:structure:malformed and no consent entry.
+    let facet = projected
+    let governing = consents
+    let sealedDescriptor: Record<string, unknown> | undefined
+    if (version === '0.6' && (projected.encryptionProfile as string | undefined) === Pinned.SEALED_FACET_PROFILE_V06) {
+      const ctx = context as UmEvaluationContextV06
+      const opened = Array.isArray(ctx.decryptedSealedFacets) ? ctx.decryptedSealedFacets.find((entry) => entry?.facetId === projected['@id']) : undefined
+      if (!opened) {
+        facetStatuses.push({ facetId: projected['@id'], status: 'opaque', reason: 'no decryption key' })
+        continue
+      }
+      const checked = Pinned.checkSealedFacetV06({ handle: projected['@id'], kid: opened.kid, plaintext: opened.plaintext,
+        recipientCount: Pinned.sealedFacetEpksV06(projected).length, targetPresentation: targetV06, keyAuthorization: targetV06, pins: ctx.pins,
+        manifest: { id: manifest['@id'], subject: manifest.subject, issuedAt: manifest.issuedAt, expiresAt: manifest.expiresAt,
+          signingAlgorithm: manifest.signature.algorithm, signingSpki: resolution?.spki ?? manifest.signature.publicKeySpkiB64 },
+        shape: SEALED_FACET_SHAPE_V06 }, canonicalizeJson, parseIJsonDocument)
+      if (!checked.ok) {
+        facetStatuses.push({ facetId: projected['@id'], status: 'consent-denied', reason: 'um:reason:structure:malformed' })
+        continue
+      }
+      facet = checked.facet as unknown as typeof projected
+      governing = (Array.isArray(checked.descriptor.consents) ? checked.descriptor.consents : []) as typeof consents
+      sealedDescriptor = checked.descriptor
+    }
     const facetId = facet['@id']
     const facetTier = Math.max(manifestTier, facet.requiredTrustTier ?? 0)
     const requiredAssuranceClass = facet.requiredAssuranceClass ?? 'software'
@@ -4307,10 +5782,20 @@ function evaluateUniversalManifestV04Internal(
       if (facetTier > implementedTrustTier) {
         facetStatuses.push({
           facetId,
-          name: facet.name,
+          name: projected.name,
           status: 'trustTierUnsupported',
           reason: `facet requiredTrustTier ${facetTier} exceeds evaluator capability ${implementedTrustTier}`,
         })
+        return true
+      }
+      // A sealed facet's liveness and assurance floors take only the evidence inside its descriptor
+      // (Base Section 2.3.1, Floors).
+      if (sealedDescriptor !== undefined) {
+        const refusal = sealedFacetFloorRefusalV06(facet as unknown as Record<string, unknown>, sealedDescriptor, nowMs,
+          local?.validation, context.livenessProofValidator)
+        if (refusal === undefined) return false
+        facetStatuses.push({ facetId, name: projected.name, status: 'assuranceInsufficient', reason: refusal.reason,
+          ...(refusal.determined !== undefined ? { assuranceStatus: { assertedClass: refusal.determined, met: false } } : {}) })
         return true
       }
 
@@ -4320,7 +5805,7 @@ function evaluateUniversalManifestV04Internal(
       ) {
         facetStatuses.push({
           facetId,
-          name: facet.name,
+          name: projected.name,
           status: 'assuranceInsufficient',
           reason: `presented assurance ${presentedAssuranceClass} is below requiredAssuranceClass ${requiredAssuranceClass}`,
           assuranceStatus: {
@@ -4384,7 +5869,7 @@ function evaluateUniversalManifestV04Internal(
           }
           facetStatuses.push({
             facetId,
-            name: facet.name,
+            name: projected.name,
             status: 'assuranceInsufficient',
             reason: livenessRefusal,
           })
@@ -4393,23 +5878,25 @@ function evaluateUniversalManifestV04Internal(
       }
       return false
     }
-    if (version !== '0.5' && withholdForFloors()) continue
+    if (version === '0.4' && withholdForFloors()) continue
 
-    if (facet.encryptionProfile === 'jwe-inline-v1' && !decryptableSet.has(facetId)) {
+    // A jwe-inline-v1 facet without a key is a sealed entry (a v0.6 manifest cannot carry one: Base Section 2.3.1).
+    const sealedProfile = facet.encryptionProfile === 'jwe-inline-v1'
+    if (sealedProfile && !decryptableSet.has(facetId)) {
       facetStatuses.push({
         facetId,
-        name: facet.name,
+        name: projected.name,
         status: 'opaque',
         reason: 'no decryption key',
       })
       continue
     }
 
-    const matchingConsents = consents.filter((c) => c.facetRef === facetId)
+    const matchingConsents = governing.filter((c) => c.facetRef === facetId)
     if (matchingConsents.length === 0) {
       facetStatuses.push({
         facetId,
-        name: facet.name,
+        name: projected.name,
         status: 'consent-missing',
         reason: 'no matching consent entry',
       })
@@ -4419,46 +5906,10 @@ function evaluateUniversalManifestV04Internal(
     let allValid = true
     let denialReason: string | undefined
     for (const consent of matchingConsents) {
-      // Section 3.1.4 outcome→status mapping: expired/withdrawn consent is
-      // treated as absent; scope, purpose, and condition failures record the
-      // matching denial status alongside the facet status "consent-denied".
-      let status: UmConsentStatusValue = 'valid'
-      const consentObj = consent as unknown as Record<string, unknown>
-      if (consent.withdrawnAt) {
-        status = 'withdrawn'
+      const { status, denial } = consentStatusOf(consent, context, version, nowMs)
+      if (denial !== undefined) {
         allValid = false
-        denialReason = 'consent withdrawn'
-      } else if (version === '0.5' ? Date.parse(consent.expiresAt) <= nowMs : Date.parse(consent.expiresAt) < nowMs) {
-        status = 'expired'
-        allValid = false
-        denialReason = 'consent expired'
-      } else if (version === '0.5' && nowMs < Date.parse(consent.grantedAt)) {
-        status = 'condition-violated'
-        allValid = false
-        denialReason = 'consent validity window has not begun (before grantedAt)'
-      } else if (Array.isArray(consentObj.conditions) && consentObj.conditions.length > 0) {
-        // Section 1.4.4: a facet governed by a condition the evaluator cannot
-        // recognize or enforce MUST NOT be processed (fail closed). This
-        // reference evaluator implements no condition vocabulary.
-        status = 'condition-violated'
-        allValid = false
-        denialReason = 'consent carries conditions this evaluator cannot enforce (fail closed, Section 1.4.4)'
-      } else if (
-        version === '0.5'
-          ? !Array.isArray(context.intendedScope) || context.intendedScope.length === 0
-            || !Array.from(context.intendedScope).every((op) => typeof op === 'string' && op.length > 0 && consent.scope.includes(op))
-          : context.intendedScope && context.intendedScope.length > 0
-            && !context.intendedScope.every((op) => consent.scope.includes(op))
-      ) {
-        status = 'scope-mismatch'
-        allValid = false
-        denialReason = 'consent scope does not cover intended operation'
-      } else if (version === '0.5'
-        ? typeof context.intendedPurpose !== 'string' || context.intendedPurpose.length === 0 || consent.purpose !== context.intendedPurpose
-        : context.intendedPurpose && consent.purpose !== context.intendedPurpose) {
-        status = 'purpose-mismatch'
-        allValid = false
-        denialReason = 'consent purpose does not match intended purpose'
+        denialReason = denial
       }
       consentStatuses.push({
         facetId,
@@ -4469,12 +5920,12 @@ function evaluateUniversalManifestV04Internal(
     }
 
     if (allValid) {
-      if (version === '0.5' && withholdForFloors()) continue
-      facetStatuses.push({ facetId, name: facet.name, status: 'processed' })
+      if (version !== '0.4' && withholdForFloors()) continue
+      facetStatuses.push({ facetId, name: projected.name, status: 'processed' })
     } else {
       facetStatuses.push({
         facetId,
-        name: facet.name,
+        name: projected.name,
         status: 'consent-denied',
         reason: denialReason ?? 'consent check failed',
       })
@@ -4482,21 +5933,27 @@ function evaluateUniversalManifestV04Internal(
   }
 
   // Stage 5: Compose
+  // Base Section 3.3.1: a shared receipt's outcome is composed as if the encrypted facets whose entries it omits were
+  // not in the manifest. An opaque entry stays, so it still counts as sealed. One exception: when the full outcome is
+  // rejected, the shared receipt's outcome is also rejected.
+  const sharedV06 = version === '0.6' && (context as UmEvaluationContextV06).shared === true
+  const composed = sharedV06 ? facetStatuses.filter((f) => !sharedRecordOmitsV06(manifest, f)) : facetStatuses
   let outcome: UmReceiptOutcome = 'accepted'
-  const hasFailed = facetStatuses.some((f) =>
+  const hasFailed = composed.some((f) =>
     f.status === 'consent-denied'
     || f.status === 'trustTierUnsupported'
     || f.status === 'assuranceInsufficient'
   )
-  const hasAssuranceInsufficient = facetStatuses.some((f) => f.status === 'assuranceInsufficient')
-  const hasProcessed = facetStatuses.some((f) => f.status === 'processed' || f.status === 'written')
-  const hasSealed = facetStatuses.some((f) =>
+  // A locked facet that nothing could open, with nothing else released.
+  const withheldOnly = (statuses: UmReceiptFacetStatus[]) => statuses.some((f) => f.status === 'assuranceInsufficient')
+    && !statuses.some((f) => f.status === 'processed' || f.status === 'written')
+  const hasSealed = composed.some((f) =>
     f.status === 'opaque' || f.status === 'consent-missing'
   )
   // Section 6.4.5: an unverifiable claim (trustTierUnsupported) degrades the
   // outcome to accepted-partial when other items can still be processed.
   const hasUnsupportedClaim = claimStatuses.some((c) => c.status === 'trustTierUnsupported')
-  if (hasAssuranceInsufficient && !hasProcessed) outcome = 'rejected'
+  if (withheldOnly(composed) || withheldOnly(facetStatuses)) outcome = 'rejected'
   else if (hasFailed) outcome = 'accepted-partial'
   else if (hasSealed) outcome = 'accepted-partial'
   else if (hasUnsupportedClaim) outcome = 'accepted-partial'
@@ -4506,6 +5963,18 @@ function evaluateUniversalManifestV04Internal(
   // Section 3.1.5: noted non-critical conditions surface as accepted-with-warnings
   // (delegation fail-closed defaults, suspended status, unenforced statusRef).
   if (outcome === 'accepted' && warnings.length > 0) outcome = 'accepted-with-warnings'
+
+  // Base Section 3.3.1: a target presentation whose proof binds it to the accepted request gets one not-projected entry,
+  // in a receipt that is not shared, per requested item it can be shown not to provide. Only a presentation with no
+  // facet and no claim shows that for every item; otherwise the evaluator cannot tell which item is missing and records
+  // none. The entry does not change the outcome (Base Section 3.1.5).
+  if (targetV06 && presentationProofStatus === 'verified' && (context as UmEvaluationContextV06).shared !== true) {
+    const request = acceptedRequestItemsV06((context as UmEvaluationContextV06).acceptedRequest)
+    const provided = (Array.isArray(manifest.facets) ? manifest.facets.length : 0) + (Array.isArray(manifest.claims) ? manifest.claims.length : 0)
+    if (request && request.requestHash === context.verifierChallenge && provided === 0) {
+      for (const facetId of request.items) facetStatuses.push({ facetId, status: 'not-projected' })
+    }
+  }
 
   // Stage 6: Receipt
   const receipt: CurrentReceipt = {
@@ -4520,6 +5989,7 @@ function evaluateUniversalManifestV04Internal(
     ...(claimStatuses.length > 0 ? { claimStatuses } : {}),
     ...(consentStatuses.length > 0 ? { consentStatuses } : {}),
     ...(unprocessedEntries.length > 0 ? { unprocessedEntries } : {}),
+    ...(crossDidBindingStatus !== undefined ? { crossDidBindingStatus } : {}),
     ...(holderBindingStatus !== undefined ? { holderBindingStatus } : {}),
     ...(presentationProofStatus !== undefined ? { presentationProofStatus } : {}),
     ...(livenessStatus !== undefined ? { livenessStatus } : {}),
@@ -4570,7 +6040,9 @@ function verifyDidAuthPresentationProof(
   ])
 
   try {
-    if (version === '0.5') return verifyEd25519V05(Buffer.from(spki, 'base64'), payload, Buffer.from(proof.proofValue, 'base64url'))
+    // v0.6 Signature Profile B: the did-auth signature is ES256 raw R || S over the same concatenation (EXT-T1 Section T1.2).
+    if (version === '0.6' && sig.algorithm === 'ES256') return Pinned.profileSignatureVerifiesV06('ES256', spki, payload, proof.proofValue)
+    if (version !== '0.4') return verifyEd25519V05(Buffer.from(spki, 'base64'), payload, Buffer.from(proof.proofValue, 'base64url'))
     return verify(null, payload, publicKey, Buffer.from(proof.proofValue, 'base64url'))
   } catch {
     return false

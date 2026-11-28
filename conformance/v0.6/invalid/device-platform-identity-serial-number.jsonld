@@ -1,0 +1,30 @@
+{
+  "@context": "https://universalmanifest.net/ns/v0.6",
+  "@id": "urn:uuid:7d3c0b52-6a1e-4f0c-9b8d-0000000042c8",
+  "@type": "um:Manifest",
+  "manifestVersion": "0.6",
+  "subject": "did:example:alice-v05",
+  "issuedAt": "2026-06-01T00:00:00.000Z",
+  "expiresAt": "2030-06-01T00:00:00.000Z",
+  "devices": [
+    {
+      "@type": "um:Device",
+      "@id": "urn:uuid:7d3c0b52-6a1e-4f0c-9b8d-0000000042d8",
+      "localProvenance": {
+        "attestedBy": "holder-device",
+        "platformIdentity": {
+          "deviceModel": "MacBookPro18,2",
+          "serialNumber": "C02XXXXXXXXX"
+        }
+      }
+    }
+  ],
+  "signature": {
+    "algorithm": "Ed25519",
+    "canonicalization": "JCS-RFC8785",
+    "keyRef": "did:example:alice-v05#keys-1",
+    "created": "2026-06-01T00:00:00.000Z",
+    "publicKeySpkiB64": "MCowBQYDK2VwAyEAvWsBD/ov/5zQwtkxvssqOFz/Ejca8C0NfnAJ9z0iBZY=",
+    "value": "nIkEQZyCBtXdnwHldECpO4Xr74faHD2Uf48od30vQhKYawHDyAGf9uuSQsloS8QpzwG10IkQ_hnuV_fvIYeGBA"
+  }
+}

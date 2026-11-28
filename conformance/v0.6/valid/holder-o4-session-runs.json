@@ -1,0 +1,379 @@
+{
+  "holder": {
+    "subject": "did:example:holder-v06",
+    "lifetimeSeconds": 3600,
+    "notProvided": "partial",
+    "labelTable": {
+      "allergies": "Allergies",
+      "visit-notes": "Visit notes",
+      "reader-notes": "Reader notes",
+      "memory": "Agent memory"
+    },
+    "parties": {
+      "R": {
+        "read": [
+          "allergies",
+          "visit-notes",
+          "reader-notes",
+          "memory"
+        ],
+        "write": [
+          "allergies"
+        ],
+        "create": [
+          "memory"
+        ]
+      }
+    }
+  },
+  "worlds": [
+    {
+      "name": "U",
+      "container": [
+        {
+          "kind": "visit-notes",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Visit notes",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Visit notes",
+              "note": "bring the referral letter"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "W",
+      "container": [
+        {
+          "kind": "visit-notes",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Visit notes",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Visit notes",
+              "note": "bring the referral letter"
+            }
+          }
+        },
+        {
+          "kind": "allergies",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Allergies",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Allergies",
+              "substance": "canary-allergy-penicillin"
+            }
+          },
+          "withheld": true
+        }
+      ]
+    },
+    {
+      "name": "A",
+      "container": [
+        {
+          "kind": "visit-notes",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Visit notes",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Visit notes",
+              "note": "bring the referral letter"
+            }
+          }
+        },
+        {
+          "kind": "allergies",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Allergies",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Allergies",
+              "substance": "canary-allergy-penicillin"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "now": "2026-06-01T00:01:00Z",
+      "message": {
+        "messageType": "um:test-holder-session",
+        "challenge": {
+          "session": {
+            "@type": "um:BilateralSession",
+            "sessionId": "urn:um:session:5148edbdd19516d630834abeba7400d1",
+            "exchangeId": "urn:um:exchange:c68f4718c29652f9c361f069164ae15f",
+            "participants": [
+              {
+                "role": "initiator",
+                "participantKey": {
+                  "algorithm": "Ed25519",
+                  "publicKeySpkiB64": "MCowBQYDK2VwAyEAo6VTebBmo1xYOmNvmUrtV+Z/u3D6WrlpzgDt0VtAgQQ="
+                }
+              },
+              {
+                "role": "responder",
+                "participantKey": {
+                  "algorithm": "Ed25519",
+                  "publicKeySpkiB64": "MCowBQYDK2VwAyEAR0Gqb3S2Z5GTi44nsCgqmri/dnjSaUxXDe1z+LixHZ4="
+                }
+              }
+            ],
+            "initiatedAt": "2026-06-01T00:00:00Z",
+            "expiresAt": "2026-06-01T00:05:00Z",
+            "state": "initiated"
+          },
+          "nonces": {
+            "initiator": "tWv-lINSlq2a7uMj29WlNA",
+            "responder": "VuVNEpcJhBxvkiTpW1sKmA"
+          },
+          "channelBinding": null,
+          "responses": {
+            "initiator": {
+              "signerRole": "initiator",
+              "algorithm": "Ed25519",
+              "value": "SDFIuKpUSJYeigCkKuodRkQxLTMsAX4wGDRFO5Qew0ZNoHFU5iU23yudIqYimj0EbC_YfkXPzaFi0xDCX4lLBw"
+            }
+          }
+        },
+        "request": {
+          "messageType": "um:test-holder-request",
+          "holder": "did:example:holder-v06",
+          "purpose": "visit-preparation",
+          "nonce": "s-0",
+          "items": [
+            {
+              "kind": "visit-notes",
+              "operations": [
+                "read"
+              ]
+            },
+            {
+              "kind": "allergies",
+              "operations": [
+                "read"
+              ]
+            }
+          ],
+          "signature": {
+            "algorithm": "Ed25519",
+            "value": "jXxWsmWzo8dQhUHABfRbNSj1EB3GIsVKAIgYerpcpgrTCjg333mmzAl_hzf2FhnPR7KiRJiONhSIKkLCSN1rCw"
+          }
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:02:00Z",
+      "message": {
+        "messageType": "um:test-holder-session",
+        "challenge": {
+          "session": {
+            "@type": "um:BilateralSession",
+            "sessionId": "urn:um:session:a3bff6dbc65754a41b6072f68c1dd252",
+            "exchangeId": "urn:um:exchange:67eec1c284e50027faad7493618ea0a8",
+            "participants": [
+              {
+                "role": "initiator",
+                "did": "did:example:clinic-v06"
+              },
+              {
+                "role": "responder",
+                "participantKey": {
+                  "algorithm": "Ed25519",
+                  "publicKeySpkiB64": "MCowBQYDK2VwAyEAR0Gqb3S2Z5GTi44nsCgqmri/dnjSaUxXDe1z+LixHZ4="
+                }
+              }
+            ],
+            "initiatedAt": "2026-06-01T00:00:00Z",
+            "expiresAt": "2026-06-01T00:05:00Z",
+            "state": "initiated"
+          },
+          "nonces": {
+            "initiator": "KOE-b5O0bmUOLyhZlDHdVQ",
+            "responder": "4qV7-13UngmvW_uE5NcRFQ"
+          },
+          "channelBinding": null,
+          "responses": {
+            "initiator": {
+              "signerRole": "initiator",
+              "algorithm": "Ed25519",
+              "value": "g_3E6Nujv2Aw_p2AD3aeatOFFD1RZus2Vj-wIRERP7bADE5EQDmYdCtsR1EFIhFtKeBEY43T4RR6qjxFc0LlBQ",
+              "keyRef": "did:example:clinic-v06#key-1"
+            }
+          }
+        },
+        "request": {
+          "messageType": "um:test-holder-request",
+          "holder": "did:example:holder-v06",
+          "purpose": "visit-preparation",
+          "nonce": "s-1",
+          "items": [
+            {
+              "kind": "visit-notes",
+              "operations": [
+                "read"
+              ]
+            },
+            {
+              "kind": "allergies",
+              "operations": [
+                "read"
+              ]
+            }
+          ],
+          "signature": {
+            "algorithm": "Ed25519",
+            "value": "FUfRdNVHmEEVLbe7zIOJ6SyCFqey8nrSHfSjQxRdkXp3EwIXYB6dpJx_Ip3CPLxxYu7sCqDbtyzK0_CbtehrAw"
+          }
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:03:00Z",
+      "message": {
+        "messageType": "um:test-holder-session",
+        "challenge": {
+          "session": {
+            "@type": "um:BilateralSession",
+            "sessionId": "urn:um:session:a340de0ec9f540187e400991544ef15e",
+            "exchangeId": "urn:um:exchange:eb68d9edd0c8671894f6c5092b50df97",
+            "participants": [
+              {
+                "role": "initiator",
+                "participantKey": {
+                  "algorithm": "Ed25519",
+                  "publicKeySpkiB64": "MCowBQYDK2VwAyEAgLHv7daPb3AgFXa2p4rs7Reo2DqPPRWTy6Wjg3R1bu0="
+                }
+              },
+              {
+                "role": "responder",
+                "participantKey": {
+                  "algorithm": "Ed25519",
+                  "publicKeySpkiB64": "MCowBQYDK2VwAyEAR0Gqb3S2Z5GTi44nsCgqmri/dnjSaUxXDe1z+LixHZ4="
+                }
+              }
+            ],
+            "initiatedAt": "2026-06-01T00:00:00Z",
+            "expiresAt": "2026-06-01T00:05:00Z",
+            "state": "initiated"
+          },
+          "nonces": {
+            "initiator": "MF0RXHCKKQ5CLjqZEKrLAA",
+            "responder": "l4XZHYqJV9k6PWxueKM8Rg"
+          },
+          "channelBinding": null,
+          "responses": {
+            "initiator": {
+              "signerRole": "initiator",
+              "algorithm": "Ed25519",
+              "value": "XwlcnDIGTDkcXHv--07mqSQv3WB2AtLCNWrWUromlcEr-9o8TPMV_WBSBSdNNQRkfJAdB-sM6sg7Zkk4n6JTDQ"
+            }
+          }
+        },
+        "request": {
+          "messageType": "um:test-holder-request",
+          "holder": "did:example:holder-v06",
+          "purpose": "visit-preparation",
+          "nonce": "s-2",
+          "items": [
+            {
+              "kind": "visit-notes",
+              "operations": [
+                "read"
+              ]
+            },
+            {
+              "kind": "allergies",
+              "operations": [
+                "read"
+              ]
+            }
+          ],
+          "signature": {
+            "algorithm": "Ed25519",
+            "value": "vdybLdThGo0NUsZrYdGEcZAhnTfWbrS2OFxl05iVl84ot4wNgBSSBqpw7M6daFkDxg6YC7AqiHxYOIRsqvwIAg"
+          }
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:04:00Z",
+      "message": {
+        "messageType": "um:test-holder-session",
+        "challenge": {
+          "session": {
+            "@type": "um:BilateralSession",
+            "sessionId": "urn:um:session:14d8719263200b10573d6f8a4d285d85",
+            "exchangeId": "urn:um:exchange:10d56e36659e7e593cffcf93b0f1a1a4",
+            "participants": [
+              {
+                "role": "initiator",
+                "participantKey": {
+                  "algorithm": "Ed25519",
+                  "publicKeySpkiB64": "MCowBQYDK2VwAyEAo6VTebBmo1xYOmNvmUrtV+Z/u3D6WrlpzgDt0VtAgQQ="
+                }
+              },
+              {
+                "role": "responder",
+                "participantKey": {
+                  "algorithm": "Ed25519",
+                  "publicKeySpkiB64": "MCowBQYDK2VwAyEAR0Gqb3S2Z5GTi44nsCgqmri/dnjSaUxXDe1z+LixHZ4="
+                }
+              }
+            ],
+            "initiatedAt": "2026-06-01T00:00:00Z",
+            "expiresAt": "2026-06-01T00:05:00Z",
+            "state": "initiated"
+          },
+          "nonces": {
+            "initiator": "DWZYCrcJ0PD0OtXthPYQSQ",
+            "responder": "SpU_RpH4gbsLdD3ZcxvQ-g"
+          },
+          "channelBinding": null,
+          "responses": {
+            "initiator": {
+              "signerRole": "initiator",
+              "algorithm": "Ed25519",
+              "value": "5gApmUO50DsYOCzR_rMmLtsJzquuNgURzpc3IiE23sbjaJ-p0lkIBBrk1bwIfyRcermjCWzwEDbCFJpnRNOpAg"
+            }
+          }
+        },
+        "request": {
+          "messageType": "um:test-holder-request",
+          "holder": "did:example:holder-v06",
+          "purpose": "visit-preparation",
+          "nonce": "s-3",
+          "items": [
+            {
+              "kind": "visit-notes",
+              "operations": [
+                "read"
+              ]
+            },
+            {
+              "kind": "allergies",
+              "operations": [
+                "read"
+              ]
+            }
+          ],
+          "signature": {
+            "algorithm": "Ed25519",
+            "value": "lzDhCQYr1tj_RtWEdPw1Y1gHLjco5PovAuz6RPXliz2rqx2a-gaAoyHdXhuB1PWQGkaYLQ7u8OmFR677YyYWDQ"
+          }
+        }
+      }
+    }
+  ]
+}

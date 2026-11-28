@@ -1,0 +1,29 @@
+{
+  "@context": "https://universalmanifest.net/ns/v0.6",
+  "@id": "urn:uuid:7d3c0b52-6a1e-4f0c-9b8d-0000000050a1",
+  "@type": "um:Manifest",
+  "manifestVersion": "0.6",
+  "subject": "did:example:alice-v05",
+  "issuedAt": "2026-06-01T00:00:00.000Z",
+  "expiresAt": "2030-06-01T00:00:00.000Z",
+  "claims": [
+    {
+      "@id": "urn:uuid:7d3c0b52-6a1e-4f0c-9b8d-0000000050b1",
+      "@type": "credential.ageOver18",
+      "issuer": "did:example:issuer-v06",
+      "claimProof": {
+        "@id": "urn:uuid:7d3c0b52-6a1e-4f0c-9b8d-0000000050c0",
+        "proofType": "DataIntegrityProof",
+        "statusRef": "https://status.example/v06/credentials/50c0"
+      }
+    }
+  ],
+  "signature": {
+    "algorithm": "Ed25519",
+    "canonicalization": "JCS-RFC8785",
+    "keyRef": "did:example:alice-v05#keys-1",
+    "created": "2026-06-01T00:00:00.000Z",
+    "publicKeySpkiB64": "MCowBQYDK2VwAyEAvWsBD/ov/5zQwtkxvssqOFz/Ejca8C0NfnAJ9z0iBZY=",
+    "value": "0o1oSASJmY7O3WTxpW3PAJHtVb-v-vbRcvpafXbePjUlYiIN3y43ndRoEzxo--L367sVgXDSyD9pRJvwzyPFAA"
+  }
+}

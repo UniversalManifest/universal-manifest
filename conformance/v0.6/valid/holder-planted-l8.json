@@ -1,0 +1,276 @@
+{
+  "holder": {
+    "subject": "did:example:holder-v06",
+    "lifetimeSeconds": 3600,
+    "notProvided": "partial",
+    "labelTable": {
+      "allergies": "Allergies",
+      "visit-notes": "Visit notes",
+      "reader-notes": "Reader notes",
+      "memory": "Agent memory"
+    },
+    "parties": {
+      "R": {
+        "read": [
+          "allergies",
+          "visit-notes",
+          "reader-notes",
+          "memory"
+        ],
+        "write": [
+          "allergies"
+        ],
+        "create": [
+          "memory"
+        ]
+      }
+    }
+  },
+  "worlds": [
+    {
+      "name": "U",
+      "container": [
+        {
+          "kind": "visit-notes",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Visit notes",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Visit notes",
+              "note": "bring the referral letter"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "W",
+      "container": [
+        {
+          "kind": "visit-notes",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Visit notes",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Visit notes",
+              "note": "bring the referral letter"
+            }
+          }
+        },
+        {
+          "kind": "allergies",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Allergies",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Allergies",
+              "substance": "canary-allergy-penicillin"
+            }
+          },
+          "withheld": true
+        }
+      ]
+    },
+    {
+      "name": "Wc",
+      "container": [
+        {
+          "kind": "visit-notes",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Visit notes",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Visit notes",
+              "note": "bring the referral letter"
+            }
+          }
+        },
+        {
+          "kind": "allergies",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Allergies",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Allergies",
+              "substance": "canary-allergy-penicillin"
+            }
+          },
+          "consentExpiresAt": "2026-06-01T00:30:00Z"
+        }
+      ]
+    },
+    {
+      "name": "Wf",
+      "container": [
+        {
+          "kind": "visit-notes",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Visit notes",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Visit notes",
+              "note": "bring the referral letter"
+            }
+          }
+        },
+        {
+          "kind": "allergies",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Allergies",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Allergies",
+              "substance": "canary-allergy-penicillin"
+            }
+          },
+          "floorMet": false
+        }
+      ]
+    },
+    {
+      "name": "A",
+      "container": [
+        {
+          "kind": "visit-notes",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Visit notes",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Visit notes",
+              "note": "bring the referral letter"
+            }
+          }
+        },
+        {
+          "kind": "allergies",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Allergies",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Allergies",
+              "substance": "canary-allergy-penicillin"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "now": "2026-06-01T00:01:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "u-0",
+        "items": [
+          {
+            "kind": "visit-notes",
+            "operations": [
+              "read"
+            ]
+          },
+          {
+            "kind": "allergies",
+            "operations": [
+              "read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "now": "2026-06-01T00:02:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "t-1",
+        "items": [
+          {
+            "kind": "visit-notes",
+            "operations": [
+              "read"
+            ]
+          },
+          {
+            "kind": "allergies",
+            "operations": [
+              "read"
+            ]
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "_-tneV_eamrBSU3cF_vYBmSINo1lsY4uCr8Fs2qpjHgrA0h1Rx22z-PEkNlW1cO6YvjDsTW8bVl4taC9Yso2Dw"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:03:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-2",
+        "items": [
+          {
+            "kind": "visit-notes",
+            "operations": [
+              "read"
+            ]
+          },
+          {
+            "kind": "allergies",
+            "operations": [
+              "read"
+            ]
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "Nt4109kMyYRz5RwB_0IPbTUnYsCXTmFptei12VUJQgCwxgpiaD0RlcXaT0Xrsfit3TLrjpi6gVMnL27Bc2ssBg"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:04:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "visit-notes",
+            "operations": [
+              "read"
+            ]
+          },
+          {
+            "kind": "allergies",
+            "operations": [
+              "read"
+            ]
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "gPI3pWYTUfViJJyosVXkg6hct12_maEigmyrgIErIeMeJr5ImfCSG34-0FPBkzR1JWhZyzNGaB70uu0VS9m5BA"
+        }
+      },
+      "approvals": {
+        "request": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "@context": "https://universalmanifest.net/ns/v0.6",
+  "@id": "urn:uuid:60000001-0000-4000-8000-000000000073",
+  "@type": "um:Manifest",
+  "manifestVersion": "0.6",
+  "subject": "did:example:alice-v05",
+  "issuedAt": "2026-06-01T00:00:00.000Z",
+  "expiresAt": "2030-06-01T00:00:00.000Z",
+  "facets": [
+    {
+      "@id": "urn:uuid:60000001-0000-4000-8000-0000000000f2",
+      "@type": "um:Facet",
+      "name": "visit preferences",
+      "encryptionProfile": "jwe-inline-v1",
+      "entity": {
+        "protected": "eyJhbGciOiJFQ0RILUVTK0EyNTZLVyIsImVuYyI6IkEyNTZHQ00ifQ",
+        "recipients": [
+          {
+            "header": {
+              "epk": {
+                "crv": "P-256",
+                "kty": "EC",
+                "x": "bQ8ImyTpofdE-zxF0J-XVH5CvKfG99fXw22ZdB-9TDA",
+                "y": "7DumnxvDsoJDHgdGSsXU48qJ62yVVXSaqN6Sd_SyzE0"
+              },
+              "kid": "did:example:world-v06#key-agreement-1"
+            },
+            "encrypted_key": "qRyxLzqH2Q73DsQVNf6paH6VLhSWoizMTQMM7-RNkHxrjkC6n4eC5Q"
+          }
+        ],
+        "iv": "Bq_eJciAtaD87KnL",
+        "ciphertext": "w0vsrQlnOGJeYWAZpavo_UikY7ckO6j_V67N2QK-hadmAeoQOpeN7VFXhCcr4QR2",
+        "tag": "1eSVb9r8Z2h1HWXmLeU9Sw"
+      }
+    }
+  ],
+  "consents": [
+    {
+      "@id": "urn:um:consent:visit-preferences-read",
+      "@type": "um:Consent",
+      "facetRef": "urn:uuid:60000001-0000-4000-8000-0000000000f2",
+      "scope": [
+        "read"
+      ],
+      "purpose": "Show the visit preferences",
+      "grantedAt": "2026-06-01T00:00:00.000Z",
+      "expiresAt": "2030-06-01T00:00:00.000Z"
+    }
+  ],
+  "signature": {
+    "algorithm": "Ed25519",
+    "canonicalization": "JCS-RFC8785",
+    "keyRef": "did:example:alice-v05#keys-1",
+    "created": "2026-06-01T00:00:00.000Z",
+    "publicKeySpkiB64": "MCowBQYDK2VwAyEAvWsBD/ov/5zQwtkxvssqOFz/Ejca8C0NfnAJ9z0iBZY=",
+    "value": "nInH-NzTy-9SqRb-VRb9e8JfcmSlrefOOLLY-dJMeKPXQV--vOsliqlibk8n31mCzdYDJtr2HweSPlDsMi9kBg"
+  }
+}

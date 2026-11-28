@@ -1,0 +1,44 @@
+{
+  "@context": "https://universalmanifest.net/ns/v0.6",
+  "@id": "urn:uuid:7d3c0b52-6a1e-4f0c-9b8d-0000000039b2",
+  "@type": "um:Manifest",
+  "manifestVersion": "0.6",
+  "subject": "did:example:alice-v05",
+  "issuedAt": "2026-06-01T00:00:00.000Z",
+  "expiresAt": "2030-06-01T00:00:00.000Z",
+  "claims": [
+    {
+      "@type": "identity.crossDidBinding",
+      "issuer": "did:web:notary-a.example",
+      "boundDids": [
+        "did:example:a",
+        "did:example:b",
+        "did:example:c"
+      ],
+      "attester": "did:web:notary-a.example",
+      "attestationMethod": "Multi-party ceremony",
+      "attestedAt": "2026-06-01T00:00:00.000Z",
+      "requiredTrustTier": 3,
+      "ceremonyProof": {
+        "type": "ThresholdAttestationProof",
+        "threshold": "2-of-3",
+        "attesters": [
+          "did:example:a",
+          "did:example:b",
+          "did:example:c"
+        ],
+        "ceremonyId": "urn:um:ceremony:2026-06-01-abc",
+        "aggregateProof": "zAggregateProofBytes"
+      }
+    }
+  ],
+  "requiredTrustTier": 3,
+  "signature": {
+    "algorithm": "Ed25519",
+    "canonicalization": "JCS-RFC8785",
+    "keyRef": "did:example:alice-v05#keys-1",
+    "created": "2026-06-01T00:00:00.000Z",
+    "publicKeySpkiB64": "MCowBQYDK2VwAyEAvWsBD/ov/5zQwtkxvssqOFz/Ejca8C0NfnAJ9z0iBZY=",
+    "value": "cTP9r4wT4n4MQ5QLViMe_0I0e4k6aFfZjc2xKILJe4mz46vxr6vKYZ7PlRej7iLXneZzXtU6C-fXGboaxUNjBg"
+  }
+}

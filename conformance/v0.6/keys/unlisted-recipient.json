@@ -1,0 +1,8 @@
+{
+  "warning": "PUBLIC TEST MATERIAL NEVER FOR REAL DATA",
+  "description": "Draft v0.6 sealed-document fixture recipient key (Base Sections 2.4.4 and 2.5). The P-256 private scalar and the 64-byte FIPS 203 ML-KEM-768 seed d || z are published so any adapter can open the sealed fixtures. NEVER FOR REAL DATA.",
+  "kid": "did:example:world-v06#key-agreement-2",
+  "p256PrivateScalarHex": "72150ecc7d8fcbbeea02b5ec3021292a202d2466cb99c28baa1ae8371f122a39",
+  "p256PublicX963Hex": "04c0eb91b8c35215047cd86cacc1c64e3ffd72c97f482087a9af47de8d70c606e1fd309a8353fa0288494eedf7a3c81a5f9119f3089fbba2c19049a37c9f7dfc58",
+  "mlkem768SeedHex": "4035f39362352f4caf2b08dde354c3a60df3e830bb3273affe40e0a84257a9bccd9e0f789c2616782f69ef216998c3e8df3558f311b10ccb0bd0a9ed5590e559"
+}

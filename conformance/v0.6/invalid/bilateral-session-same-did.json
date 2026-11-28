@@ -1,0 +1,18 @@
+{
+  "@type": "um:BilateralSession",
+  "sessionId": "urn:um:session:9f2c7b1e40a6d38f5c0b74e2a1d6938c",
+  "exchangeId": "urn:um:exchange:3d81f0a6c5b2947e18d63f0a7b4c25e9",
+  "participants": [
+    {
+      "did": "did:key:z6MkVenue",
+      "role": "initiator"
+    },
+    {
+      "did": "did:key:z6MkVenue",
+      "role": "responder"
+    }
+  ],
+  "initiatedAt": "2026-05-22T10:00:00Z",
+  "expiresAt": "2026-05-22T10:05:00Z",
+  "state": "manifests-exchanged"
+}

@@ -8,12 +8,18 @@ Uses validators from:
 ## Command mode
 
 Reads fixture JSON from stdin and writes a standardized JSON result to stdout.
-Both entry points pass the original bytes to `evaluateFixture`, which decodes
+Both entry points pass the original bytes to `evaluateFixtureAsync`, which decodes
 UTF-8 and calls the reference package's `parseIJsonDocument` before selecting a
 validation surface. Duplicate member names, including escaped-equal names,
 reject at ingestion; they are never collapsed by a preliminary `JSON.parse`.
 Direct object callers of `evaluateFixture` remain supported, but cannot test
 duplicate-member rejection because the raw evidence is already lost.
+
+`evaluateFixture` is synchronous and serves every mode except suite 0.6
+`claim` entries (EXT-T1 Section T1.5.5). A claim entry runs the asynchronous
+`um:method:holder-bound-bbs` receiver, so it needs `evaluateFixtureAsync`,
+which serves every mode; `evaluateFixture` rejects a claim entry with a reason
+that names `evaluateFixtureAsync`.
 
 Run manually:
 

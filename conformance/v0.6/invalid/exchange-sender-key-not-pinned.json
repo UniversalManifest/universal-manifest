@@ -1,0 +1,88 @@
+{
+  "carriageType": "um:exchange-carriage",
+  "carriageVersion": 1,
+  "format": "um:exchange-contribution",
+  "formatVersion": 1,
+  "frameBytes": "eyJmcmFtZSI6InRlc3QgZXhjaGFuZ2UgY29udHJpYnV0aW9uIn0",
+  "frameHash": "tZguBmKS7gDedCmeNZ6D8dB0t-cQtOwOCLVK7j1pmCQ",
+  "signature": {
+    "signatureProfile": {
+      "id": "um:exchange-signature:ed25519",
+      "version": 1,
+      "algorithm": "Ed25519",
+      "inputMapping": "plain-Ed25519(frameBytes)",
+      "keyEncoding": "raw-Ed25519-32"
+    },
+    "signatureBytes": "LASuieUqBoCRrLBKQINKNRMr32Uv8Q4gCoVFjJipUR8OFh5WwG32q5sWn1wl6FuMznOHnvAkrCzqwuGNtPs7ls",
+    "signerBindingDigest": "oORhbzWx3tmEmE_YgJsB24AOqFyVVr5nuy20acasl9Y"
+  },
+  "authorityRecords": [
+    {
+      "recordType": "um:exchange-authority-record",
+      "recordVersion": 1,
+      "role": "sender",
+      "actorRef": "did:example:sender",
+      "route": "did",
+      "actorIdentifier": "did:example:sender",
+      "keyRef": "did:example:sender#key-1",
+      "keyMaterial": {
+        "encodingProfile": "raw-Ed25519-32",
+        "encodingVersion": "1",
+        "bytes": "gLHv7daPb3AgFXa2p4rs7Reo2DqPPRWTy6Wjg3R1bu0"
+      },
+      "authorizationMethod": {
+        "id": "um:test:authorization",
+        "version": "1",
+        "parametersDigest": "M-Ods-0qqg-aSTHm2aho4n-pj2NASwqXbJb9TRkXfEc"
+      },
+      "trustPolicy": {
+        "ref": "um:test:policy",
+        "version": "1",
+        "digest": "nlfSdFKMVw6V1UHUK_AX2cFqQCRja-vv7ovMzYnbnbo"
+      },
+      "authorityRef": "um:test:authority",
+      "relationship": "um:test:relationship",
+      "useContext": {
+        "method": "um:test:use",
+        "version": 1,
+        "sessionId": "session-1",
+        "exchangeId": "exchange-1",
+        "counterpartRef": "did:example:recipient",
+        "audienceRef": "did:example:recipient",
+        "permissionTuple": {
+          "recipient": "did:example:recipient",
+          "action": "read",
+          "resource": {
+            "kind": "facet",
+            "ref": "urn:uuid:60000001-0000-4000-8000-0000000000f1",
+            "controllerRef": "did:example:sender",
+            "mappingRef": "um:test:mapping"
+          },
+          "purpose": "test",
+          "retention": {
+            "recordExpiresAt": "2027-01-01T00:00:00.000Z",
+            "receiptExpiresAt": "2027-01-01T00:00:00.000Z"
+          },
+          "conditions": [],
+          "validity": {
+            "notBefore": "2026-01-01T00:00:00.000Z",
+            "expiresAt": "2027-01-01T00:00:00.000Z"
+          },
+          "usePolicy": "um:test:use-policy"
+        }
+      },
+      "roleSubjectRef": null,
+      "validity": {
+        "notBefore": "2026-01-01T00:00:00.000Z",
+        "expiresAt": "2027-01-01T00:00:00.000Z"
+      },
+      "currentness": {
+        "sourceRef": "um:test:source",
+        "lineageRef": "um:test:lineage",
+        "version": "1"
+      },
+      "basisEvidence": []
+    }
+  ],
+  "evidence": []
+}

@@ -1,0 +1,265 @@
+{
+  "holder": {
+    "subject": "did:example:holder-v06",
+    "lifetimeSeconds": 3600,
+    "notProvided": "partial",
+    "labelTable": {
+      "allergies": "Allergies",
+      "visit-notes": "Visit notes",
+      "reader-notes": "Reader notes",
+      "memory": "Agent memory"
+    },
+    "parties": {
+      "R": {
+        "read": [
+          "allergies",
+          "visit-notes",
+          "reader-notes",
+          "memory"
+        ],
+        "write": [
+          "allergies"
+        ],
+        "create": [
+          "memory"
+        ]
+      },
+      "T": {
+        "read": [
+          "visit-notes"
+        ],
+        "write": [],
+        "create": []
+      }
+    }
+  },
+  "worlds": [
+    {
+      "name": "held",
+      "container": [
+        {
+          "kind": "reader-notes",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Reader notes",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Reader notes",
+              "note": "canary-reader-notes-for-T"
+            }
+          }
+        },
+        {
+          "kind": "visit-notes",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Visit notes",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Visit notes",
+              "note": "bring the referral letter"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "withheld",
+      "container": [
+        {
+          "kind": "reader-notes",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Reader notes",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Reader notes",
+              "note": "canary-reader-notes-for-T"
+            }
+          },
+          "withheld": true
+        },
+        {
+          "kind": "visit-notes",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Visit notes",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Visit notes",
+              "note": "bring the referral letter"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "unavailable",
+      "container": [
+        {
+          "kind": "visit-notes",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Visit notes",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Visit notes",
+              "note": "bring the referral letter"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "now": "2026-06-01T00:01:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-0",
+        "items": [
+          {
+            "kind": "reader-notes",
+            "operations": [
+              "read"
+            ],
+            "reader": "0kXIcbASCZhZ8wN4CZWHHrqBKeG8hefA6GuAdFXeqPA"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "GfzRzvHsaAIxeYG7ZCZgp7fKEr5iwL_YfAFO6woaLu64X5ULJuMalafAAWAK3Ga2bF7gJpx0TyUq_apjrO7qBA"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:02:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "reader-notes",
+            "operations": [
+              "read"
+            ],
+            "reader": "0kXIcbASCZhZ8wN4CZWHHrqBKeG8hefA6GuAdFXeqPA",
+            "stableTarget": "new"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "0z1GSd40zLt-mN350Ff7cg01dtQth3CwXVxC1yg0bHLgk7ZUapBWyRA_FkIO7aHMybO_O2PA4gYPjVstH5MCBg"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:03:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-2",
+        "items": [
+          {
+            "kind": "reader-notes",
+            "operations": [
+              "read"
+            ],
+            "reader": "0kXIcbASCZhZ8wN4CZWHHrqBKeG8hefA6GuAdFXeqPA"
+          },
+          {
+            "kind": "visit-notes",
+            "operations": [
+              "read"
+            ],
+            "reader": "0kXIcbASCZhZ8wN4CZWHHrqBKeG8hefA6GuAdFXeqPA"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "9-EtwU2sy3-INBb82e8OmUjjv56eNiMZeq2VIlUER2lziQL8DZPv_AkU_p0U9f_SxvUOY6rixaUVEHGbYtivBg"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:04:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-3",
+        "items": [
+          {
+            "kind": "visit-notes",
+            "operations": [
+              "read"
+            ]
+          }
+        ],
+        "group": [
+          "LyHQuWBcrZkN6FU9PXrIg4F5P9BJH8OlCC3LSxc2WM4",
+          "0kXIcbASCZhZ8wN4CZWHHrqBKeG8hefA6GuAdFXeqPA"
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "8NzyX801jVsiPX6z7P450afAoVgLQx9ugkinj5OXWpgZRSoNhDcZb_u5gAwKQnavY4OM1YmwrvbAzo6BEVgBCQ"
+        }
+      }
+    },
+    {
+      "remove": "T"
+    },
+    {
+      "now": "2026-06-01T00:06:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-5",
+        "items": [
+          {
+            "kind": "reader-notes",
+            "operations": [
+              "read"
+            ],
+            "reader": "0kXIcbASCZhZ8wN4CZWHHrqBKeG8hefA6GuAdFXeqPA"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "yfIAB3rZhQ7m6KxGE88uScQzmzIXKKuDpkMEN4EalNVnvL7RAIPfAXv4-QpJ_ngOLiaFvMYZFoI9aCFHSkH_Cg"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:07:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-6",
+        "items": [
+          {
+            "kind": "visit-notes",
+            "operations": [
+              "read"
+            ]
+          }
+        ],
+        "group": [
+          "LyHQuWBcrZkN6FU9PXrIg4F5P9BJH8OlCC3LSxc2WM4",
+          "0kXIcbASCZhZ8wN4CZWHHrqBKeG8hefA6GuAdFXeqPA"
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "klpzBi--zqSGqO5HS3qxtvTqBJ_3M-JOISdGgACxgHQpzKM4H_tis_cKoLX3qifwdsWVPTI2LD6HePl5KU2RDw"
+        }
+      }
+    }
+  ]
+}

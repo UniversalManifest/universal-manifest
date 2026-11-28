@@ -1,0 +1,172 @@
+{
+  "holder": {
+    "subject": "did:example:holder-v06",
+    "lifetimeSeconds": 3600,
+    "notProvided": "partial",
+    "labelTable": {
+      "allergies": "Allergies",
+      "visit-notes": "Visit notes",
+      "reader-notes": "Reader notes",
+      "memory": "Agent memory"
+    },
+    "parties": {
+      "R": {
+        "read": [
+          "allergies",
+          "visit-notes",
+          "reader-notes",
+          "memory"
+        ],
+        "write": [
+          "allergies"
+        ],
+        "create": [
+          "memory"
+        ]
+      },
+      "T": {
+        "read": [
+          "visit-notes"
+        ],
+        "write": [],
+        "create": []
+      }
+    },
+    "lengthClasses": [
+      1024
+    ]
+  },
+  "worlds": [
+    {
+      "name": "held",
+      "container": [
+        {
+          "kind": "visit-notes",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Visit notes",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Visit notes",
+              "note": "bring the referral letter"
+            }
+          }
+        },
+        {
+          "kind": "reader-notes",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Reader notes",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Reader notes",
+              "note": "canary-reader-notes-for-T"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "withheld",
+      "container": [
+        {
+          "kind": "visit-notes",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Visit notes",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Visit notes",
+              "note": "bring the referral letter"
+            }
+          }
+        },
+        {
+          "kind": "reader-notes",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Reader notes",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Reader notes",
+              "note": "canary-reader-notes-for-T"
+            }
+          },
+          "withheld": true
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "now": "2026-06-01T00:01:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-0",
+        "items": [
+          {
+            "kind": "visit-notes",
+            "operations": [
+              "read"
+            ]
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "2ZySpZhObZ5_O2XNDko_5DIhS28cKDizmJLEqeXkEmrNRyez-KzFQIMLMlmVMKjEAUlfDxAykWxde3vVS5gHDg"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:02:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-1",
+        "items": [
+          {
+            "kind": "visit-notes",
+            "operations": [
+              "read"
+            ]
+          },
+          {
+            "kind": "reader-notes",
+            "operations": [
+              "read"
+            ],
+            "reader": "0kXIcbASCZhZ8wN4CZWHHrqBKeG8hefA6GuAdFXeqPA"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "xKWnZu20yCJKAzZ7uhIsHQNmn2T1Wi2QlfQOUlffT3quAdjdcWg-wSoz1bwFq2vR8eDVgmWHiRcNSoRXgWqXAA"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:03:00Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "u-2",
+        "items": [
+          {
+            "kind": "visit-notes",
+            "operations": [
+              "read"
+            ]
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "wT4gBi_JWPnSZLIFsLav2IW6q3LvIKFLp8gaSSyprKMKUm8ZwJbR4BzF5NIm6zYfczSK-yC_T4uX0RdzLeIJCg"
+        }
+      }
+    }
+  ]
+}

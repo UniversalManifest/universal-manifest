@@ -1,0 +1,220 @@
+{
+  "holder": {
+    "subject": "did:example:holder-v06",
+    "lifetimeSeconds": 3600,
+    "notProvided": "partial",
+    "labelTable": {
+      "allergies": "Allergies",
+      "visit-notes": "Visit notes",
+      "reader-notes": "Reader notes",
+      "memory": "Agent memory"
+    },
+    "parties": {
+      "R": {
+        "read": [
+          "allergies",
+          "visit-notes",
+          "reader-notes",
+          "memory"
+        ],
+        "write": [
+          "allergies"
+        ],
+        "create": [
+          "memory"
+        ]
+      },
+      "T": {
+        "read": [
+          "visit-notes"
+        ],
+        "write": [],
+        "create": []
+      }
+    }
+  },
+  "worlds": [
+    {
+      "name": "held",
+      "container": [
+        {
+          "kind": "allergies",
+          "facet": {
+            "@type": "um:Facet",
+            "name": "Allergies",
+            "entity": {
+              "@type": "um:Entity",
+              "name": "Allergies",
+              "substance": "canary-allergy-penicillin"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "unavailable",
+      "container": []
+    }
+  ],
+  "steps": [
+    {
+      "now": "2026-06-01T00:00:30Z",
+      "message": {
+        "messageType": "um:test-holder-request",
+        "holder": "did:example:holder-v06",
+        "purpose": "visit-preparation",
+        "nonce": "r-0",
+        "items": [
+          {
+            "kind": "allergies",
+            "operations": [
+              "read",
+              "write.update"
+            ],
+            "stableTarget": "new"
+          }
+        ],
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "Z48xl0XoaK50S49835eeZSpVdZ_HoviKz0SzCm_Aja1CavFo73ukK5YlJSpqxM--lTrQQVextH1OQamtQjFuDw"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:01:00Z",
+      "message": {
+        "messageType": "um:test-holder-write",
+        "holder": "did:example:holder-v06",
+        "target": "tag:universalmanifest.net,2026:h:SaYrfbfibIcm23-TBWNq-FGc4X8pE5U_dFfAAevPdfw",
+        "operation": "write.update",
+        "purpose": "visit-preparation",
+        "nonce": "GM808kWCySzwBqanqJMHIQ",
+        "content": {
+          "substance": "penicillin, confirmed"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "value": "FmpPRrlSzoHcTehMrli650ypBTERo5Ua2vpMkDwa9Tggm53cj_mnb52AuIgoG5f0CB47rG6YbFVC3BBhb227Ag"
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:01:30Z",
+      "message": {
+        "messageType": "um:test-holder-session",
+        "challenge": {
+          "session": {
+            "@type": "um:BilateralSession",
+            "sessionId": "urn:um:session:e144f9b7560b6b3383baa3328a59b138",
+            "exchangeId": "urn:um:exchange:cf988ea974553043bf6ad0c76bc961d0",
+            "participants": [
+              {
+                "role": "initiator",
+                "participantKey": {
+                  "algorithm": "Ed25519",
+                  "publicKeySpkiB64": "MCowBQYDK2VwAyEAo6VTebBmo1xYOmNvmUrtV+Z/u3D6WrlpzgDt0VtAgQQ="
+                }
+              },
+              {
+                "role": "responder",
+                "participantKey": {
+                  "algorithm": "Ed25519",
+                  "publicKeySpkiB64": "MCowBQYDK2VwAyEAR0Gqb3S2Z5GTi44nsCgqmri/dnjSaUxXDe1z+LixHZ4="
+                }
+              }
+            ],
+            "initiatedAt": "2026-06-01T00:00:00Z",
+            "expiresAt": "2026-06-01T00:05:00Z",
+            "state": "initiated"
+          },
+          "nonces": {
+            "initiator": "383obNgZd-cn83rEP5yyBg",
+            "responder": "Npg-_laYLwd0cgtMWnz5wQ"
+          },
+          "channelBinding": null,
+          "responses": {
+            "initiator": {
+              "signerRole": "initiator",
+              "algorithm": "Ed25519",
+              "value": "Z1II6YhXNCelO_19MKtrxI66Et3QRY-X3sM7wG3-vCUGrC0u4JR1b5J_hidawHiJRJSRHE0uA6w6r3W4nuKxDg"
+            }
+          }
+        },
+        "write": {
+          "messageType": "um:test-holder-write",
+          "holder": "did:example:holder-v06",
+          "target": "tag:universalmanifest.net,2026:h:SaYrfbfibIcm23-TBWNq-FGc4X8pE5U_dFfAAevPdfw",
+          "operation": "write.update",
+          "purpose": "visit-preparation",
+          "nonce": "AvgAPDSFlc5T9R3ILlhkUw",
+          "content": {
+            "substance": "penicillin, confirmed twice"
+          },
+          "signature": {
+            "algorithm": "Ed25519",
+            "value": "CFTepmJwUpT98MbM0AKMps4rTpI6HvrYfkGLoIlIZfy9Wd0E1pp-_w7b-S2_AFaILpJZd9pkvoh5UN_io4zOCw"
+          }
+        }
+      }
+    },
+    {
+      "now": "2026-06-01T00:02:00Z",
+      "message": {
+        "messageType": "um:test-holder-session",
+        "challenge": {
+          "session": {
+            "@type": "um:BilateralSession",
+            "sessionId": "urn:um:session:a90c687e3db92e6d9e5da77dcb1a595b",
+            "exchangeId": "urn:um:exchange:29cfd0f42a0a4b92db6bed79fcb420f8",
+            "participants": [
+              {
+                "role": "initiator",
+                "participantKey": {
+                  "algorithm": "Ed25519",
+                  "publicKeySpkiB64": "MCowBQYDK2VwAyEAo6VTebBmo1xYOmNvmUrtV+Z/u3D6WrlpzgDt0VtAgQQ="
+                }
+              },
+              {
+                "role": "responder",
+                "participantKey": {
+                  "algorithm": "Ed25519",
+                  "publicKeySpkiB64": "MCowBQYDK2VwAyEAR0Gqb3S2Z5GTi44nsCgqmri/dnjSaUxXDe1z+LixHZ4="
+                }
+              }
+            ],
+            "initiatedAt": "2026-06-01T00:00:00Z",
+            "expiresAt": "2026-06-01T00:05:00Z",
+            "state": "initiated"
+          },
+          "nonces": {
+            "initiator": "CCcy0drSG6rJSCienm52Jw",
+            "responder": "szCT6JBXfREXAYYop-cFDQ"
+          },
+          "channelBinding": null,
+          "responses": {
+            "initiator": {
+              "signerRole": "initiator",
+              "algorithm": "Ed25519",
+              "value": "MzFNYoX6Y4pBS6xpizrMuDHv7XrpZyWX-zk9W0aQRyGtVJFSvZLy1bAWdDa7_DZrIveDDeQcRK8TS1AuI2FxBw"
+            }
+          }
+        },
+        "write": {
+          "messageType": "um:test-holder-write",
+          "holder": "did:example:holder-v06",
+          "target": "tag:universalmanifest.net,2026:h:T_2dcpOunfc5RMG4B_GwNVL4wQtYKUKrY1C1MblDKyY",
+          "operation": "write.update",
+          "purpose": "visit-preparation",
+          "nonce": "Zj1v-1FRqBSqgG_s__nKiA",
+          "content": {
+            "substance": "none known"
+          },
+          "signature": {
+            "algorithm": "Ed25519",
+            "value": "6KTliI23WM0uNkGZ3q1B5dvtHcoMUztud7Hu8HqyEjDt9Zh5eGvFX-HPSBIRZCs0gJNCbSpT3OtA0PcNQtufBQ"
+          }
+        }
+      }
+    }
+  ]
+}

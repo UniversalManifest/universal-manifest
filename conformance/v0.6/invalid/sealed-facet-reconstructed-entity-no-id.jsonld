@@ -1,0 +1,45 @@
+{
+  "@context": "https://universalmanifest.net/ns/v0.6",
+  "@id": "urn:uuid:60000001-0000-4000-8000-000000000199",
+  "@type": "um:Manifest",
+  "manifestVersion": "0.6",
+  "subject": "did:example:alice-v05",
+  "issuedAt": "2026-06-01T00:00:00.000Z",
+  "expiresAt": "2030-06-01T00:00:00.000Z",
+  "facets": [
+    {
+      "@id": "tag:universalmanifest.net,2026:h:XH2STn1hKt5dz-qBM4nUqGgklLAe7h6wFgWTjtIKPIw",
+      "@type": "um:Facet",
+      "encryptionProfile": "jwe-sealed-facet-v1",
+      "entity": {
+        "protected": "eyJhbGciOiJVTS1FQ0RILUVTLVAyNTYrTUxLRU03NjgrQTI1NktXIiwiZW5jIjoiQTI1NkdDTSJ9",
+        "recipients": [
+          {
+            "header": {
+              "ek": "IAobkUKgRG2VoSTRgt81Ee7EWvvXOV_SxMweFnIzU4GH85SIBu2wxoJLShu19P4QrXhBmKQq6LbmeW0ovuyKsVPhpNNxSDph1HkODO0EYTF3AJG2WAFA40fZurfxSCgrCBL8zqKuPOuJsnUcUm2HIlnUofxz35QGEUxLI5cqTayVVCPL8aRH8KVAaXZfL5tThlZC8fJ7B13oHTQ2FL9y3opPOfWeosG122bb8FQ1BgMu1ZDODWS_7TgD03ZTnr2rvutEKB5pnZNFNYDev-TmpTtFL0Jtd7hpLj4Rj7CRiIZhzqMV9KHcGUHumI2C1Eo1msmsW_xQrtsIL1xuu7NNZGpNVHPRQ3Ks_oEHA4p1Etl-k_kL3jYlz8ULzbLo7cv0Zh8rV0vrpQVdorxg14L5l_k5X073Ut8CeJLrJjQKvAJbGp8KCKZvUPud90ctqvth8ZMQA44byILx9konbTb8A_TzZbjRrETi9mXQ6iCPYDbPsmP7kb15OLhfeIbP5gFP65oukJ16YRRDVrt9j4z6bSiiGWqtM59pOfJ_INbAKO8tp69yefOEMCBj8xn7XjAtGPQsBl9jGe3nCrQMc52OPB9xWWOGoudZH4BSeCjrISCLeJGHpoEjSyhDN2QghiwcjNzaVQIPCk_Da5yQ4niMXAcUvgL_YoQKZmyGe-n6OwOvUV6_D0JY3Nw509TyGQPUG_92NlwNSLmgUCeqQRW96vSN-owhpXJDtQeAM_Sq64F4k1QFl5xICTbtJHiD-UwY0mP_cMy7vnPZoNxmDNtszss8itLwBoYL5rlL24qzq3U92fWNBYnut9nK4Up0XDqrL8MeYr1aTp2im_x0G3GFBiiTRWGaQGkXJGbunRHK1e7nsUUi3-YSpK6PSeqoZ_fIK_d9kGzelQRLdIKr2ZeFz_bUoRYhfhmIqyA8mr9wEOO_GRCzt99M61rHFljyK7p8-se2a87Zao9bk7hhTYPG5FRqgUBzxUDwcPWT21Vql2OV4ObbPfluXhIJvuy6WVV4L8tn_QfEBJAVHVuy6uJTfJRQtuE9jMujSC72OQ7LNOhTI239Cn4Fm3imk7olmlB4VT2d2ZJ7nHSJYYlr1jCzYmlAa_MsW02yovUv1YVqZ_-0XJ3I-5mXxsSr_Ue0LU3XWeCvrltT3DHCCi9bS1GSbT_Etuvawkd3azhAKJMe3BTr-13uIFJ-jjBIQQjCkH5huVM67AsTVbv4uwvAj189DByCaWrHMhY20xBnntYE7Jd7zRZyM5TB7Ntim4O2ymyqtyvQ1aIj5cAfwRfC0T-xxcnh33IPAa48qjE79QW-kcs5ZlzJLS0kyTJjk3dI7xLOMZVA6q6EtnGpV9G73rEmQx0vmDL-xwSwvi1obSy53m4CSKKs22Bi3E6POohzy4SVuZ-w8eoju5ECzpOaISv2qQHf5m1GdSG5BDdZh4VGEbU",
+              "epk": {
+                "crv": "P-256",
+                "kty": "EC",
+                "x": "XD8ypKixb8LlzBiPdqjAmOxnCL0oGitrGD7CSkPUgL4",
+                "y": "8ugclMJwqBD6gcoGNWH4QwnfZNVdD02A1j2ADmgIfQ0"
+              },
+              "kid": "did:example:world-v06#key-agreement-1"
+            },
+            "encrypted_key": "9kJrSyJ52CWR5sGSMO4KNHwDdsGYnsUV6FeeHrC-vQ01jo9d3pf5Fw"
+          }
+        ],
+        "iv": "Ki8BSZnvffeirGtQ",
+        "ciphertext": "66FyfAYK8bRVitE2ITwPkwN4nG0VcdLfejnyWlwMbXWcOPK6IvElJxQrbDnFmNTGrZrD8JITHbK-7vAfPiQWxS-yyDPYXFT3PwR2SGS7JjULlPki-1KweLE0JzL7lEhgh4hwdzeI_r2wRjabwEBkZy9dd6_NRRMNR3RVzrza3tnetcCgUys3nk8D3I-rTT0a0NUTOahuyk9G7ZcwWI6qf4Yz-4cGQLanP_KkDhjooCJaNOMWqE3nlN4F0UO33DnEpfBQPkMAxA6NVBBWJ61mAQkK2SqTJGGPVRSCMTErXMdLkVieOB3ioFSmBngCdCCmNyiIGAUtWKA_E8GT6vNh3lKgRdOmshIXSulXXBGVPn4lInJazQBENNkQryIDVOhdlvJ27yTB_Hk0zNBoYoFpnRjfthFf1-wxoTa7iIG14UWIbvMpljt5E9H6AKfoCejDZZ0-r2YuzKpH_A38Rwcvlpe7OgdfD1el9heV-MHvfNxXEAa-FK-mBBe7R2G-1-yfgOoTHYdfOWIgymywiatjJ6mzCd2KG_WbkFOfBR2htEx26fLDhZYLbwv3Qi1W_L_l82NSaKClU3VDqPUmkpTp1_kvaoWTAXouc6baJW68s2nkT4Q72F30s_N1LVhpKFEDTYBj8SvQHGAykew-tpsUcqygVtRnCJ5phmIunn1d5R8Q81mTWUjNAIccL5uthccwFhRXizFQf4Sr56EANGMWU58L0ZS0ue_yYghSlquZhFuPSSryUWsj8NEbPqqW68Zbf5eUOMp0FKZpp0ix9d1BcndsKxxZyL9LJNpCt3wbeyIB7ZYGfaG0Qp7RRs_iVuFOtgi4SB4IwN910hauxeFuXBjxDx3kMO-nf7HjEmfzWtdXpseODJYfbkFpD_PvwJ_GLeYoHy8Z363YDLwpWZvsgfDgDX6PXBpOHsFCyFVrKjSPsvAXF8T7ua9YWNbjZ9dNvKhIaoydptcaYHzn89pJEhs_PnRFppzASxb8DuHZwtfye5AnCVaI_pIvTA",
+        "tag": "VK9ABcFGgFN8xGnyD-AqQQ"
+      }
+    }
+  ],
+  "signature": {
+    "algorithm": "Ed25519",
+    "canonicalization": "JCS-RFC8785",
+    "keyRef": "did:example:alice-v05#keys-1",
+    "created": "2026-06-01T00:00:00.000Z",
+    "publicKeySpkiB64": "MCowBQYDK2VwAyEAvWsBD/ov/5zQwtkxvssqOFz/Ejca8C0NfnAJ9z0iBZY=",
+    "value": "0-H8cRr9TJgviDDEJuYtHhHZuv8e9Gs4qsBNJf8SXjOUJE_I_XiEWXEmdVYbxwXYrepsmOV17YxQOb7pPbrKCA"
+  }
+}
