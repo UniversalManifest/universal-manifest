@@ -16,7 +16,7 @@ Include:
 
 | Version | Status |
 |---------|--------|
-| v0.6    | Released (`v0.6.0`); reports are accepted |
+| v0.6    | Released (`v0.6.0`; use the code of `v0.6.2` or later); reports are accepted |
 | v0.5    | Released (`v0.5.0`); reports are accepted |
 | v0.4    | Published; reports are accepted |
 | v0.3    | Previous version |
@@ -28,6 +28,29 @@ A published version's context and schema never change. A correction to a publish
 ## Response
 
 Reports are read and assessed by the maintainers. No fixed response time is promised.
+
+## Fixed in v0.6.2
+
+These faults are in the TypeScript code of `packages/universal-manifest`. The [v0.6.2 release notes](https://github.com/UniversalManifest/universal-manifest/releases/tag/v0.6.2) give the details and the steps for older versions.
+
+| Fault | Affected releases |
+|-------|-------------------|
+| The evaluator could accept a withdrawn manifest although the policy required manifest-instance status | v0.6.0, v0.6.1 |
+| A consent whose `conditions` is not a list did not stop the facet | v0.5.0, v0.6.0, v0.6.1 |
+| A receipt of a protected encounter copied the holder's name of a facet | v0.6.0, v0.6.1 |
+| The exchange receiver accepted malformed requests, and the holder granted some of them and returned the data | v0.6.0, v0.6.1 |
+| Input that is nested too deeply made exchange, write and holder functions throw | v0.6.0, v0.6.1 |
+
+v0.5.0 has no policy setting that requires status, and v0.6.2 adds none for v0.5 manifests.
+
+## Known limits in v0.6.2
+
+- `livenessStatus` in a receipt can say `live` although no presence proof was validated. Do not use it as evidence of a person's presence. Set `requiredLiveness` on the facet and install the validator.
+- Two facets with the same `@id` can mix up their results. Refuse such a manifest before evaluation.
+- A receipt of a protected encounter can still carry text that the holder chose, in `unprocessedEntries` and in messages. Keep these receipts private.
+- The evaluator does not enforce unlock windows, a PREVIEW feature. Do not use them for access control.
+- The holder takes the user's approval as given unless the app passes a refusal. See the release notes.
+- `canonicalizeJcsV06`, `pinnedKeyRecordDigestV06` and the functions whose name ends in `SigningInputV06` throw on input that is nested too deeply. See the release notes.
 
 ## Known issue in v0.2 to v0.4
 
