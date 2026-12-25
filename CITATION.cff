@@ -7,8 +7,8 @@ authors:
     given-names: Grig
     affiliation: SumSet Tech LLC
   - name: "SumSet Tech LLC and the Universal Manifest contributors"
-version: "0.6.2"
-date-released: "2026-12-24"
+version: "0.6.3"
+date-released: "2026-12-25"
 license: Apache-2.0
 repository-code: "https://github.com/UniversalManifest/universal-manifest"
 url: "https://universalmanifest.net/spec/v0.6/"
@@ -20,12 +20,12 @@ keywords:
 preferred-citation:
   type: standard
   title: "Universal Manifest Specification"
-  version: "0.6.2"
+  version: "0.6.3"
   authors:
     - family-names: Bilham
       given-names: Grig
   institution:
     name: SumSet Tech LLC
   year: 2026
-  date-released: "2026-12-24"
-  url: "https://github.com/UniversalManifest/universal-manifest/tree/v0.6.2"
+  date-released: "2026-12-25"
+  url: "https://github.com/UniversalManifest/universal-manifest/tree/v0.6.3"
