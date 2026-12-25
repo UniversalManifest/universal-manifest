@@ -256,7 +256,7 @@ function deploymentWriteRoute(write: UmHolderWriteInputV06 | undefined, jcs: Jcs
   const { domain, input, members } = write
   if (domain !== undefined && input === undefined) {
     if (!text(domain) || (Pinned.RESERVED_SIGNING_DOMAINS_V06 as readonly string[]).includes(domain)) return NO_WRITE_ROUTE
-    return { input: (w) => Pinned.pinnedWriteSigningInputV06(domain, w, jcs),
+    return { input: (w) => Pinned.receivedSigningInputV06(domain, w, jcs),
       verifies: (w, recordDigest, pins) => Pinned.pinnedWriteVerifiesV06(w, domain, members, recordDigest, pins, jcs), checks: [] }
   }
   if (input === undefined || domain !== undefined) return NO_WRITE_ROUTE
@@ -334,6 +334,13 @@ interface Plan { purpose: string; challenge: string; pin: Pinned.UmPinV06; diges
 
 /** What one build makes: the sealed presentation, the table changes it commits, and its own checks. */
 interface Built { outbound: Obj; mints: Mint[]; renewed: { mint: Mint; consent: Mint['consent'] }[]; checks: string[] }
+
+/**
+ * The most containers one inside another that `handle` reads in a message, the message included. It is this package's own
+ * bound, not a rule of the specification: far above any real message, and far below the depth at which JCS or
+ * `structuredClone` exhausts the stack, so a write that commits can also be stored and presented.
+ */
+const MAX_MESSAGE_DEPTH = 1000
 
 const jcs2 = (value: unknown, jcs: Jcs) => (value === undefined ? undefined : jcs(value))
 const isObj = (value: unknown): value is Obj => value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -436,7 +443,7 @@ export class UmHolderV06 {
 
   /** The first current pin, in pairing order, whose signing key verifies the message under `domain`. */
   private authenticate(message: Obj, domain: string): Pinned.UmPinV06 | undefined {
-    return this.authenticateInput(message, Pinned.pinnedWriteSigningInputV06(domain, message, this.jcs), this.currentPins())
+    return this.authenticateInput(message, Pinned.receivedSigningInputV06(domain, message, this.jcs), this.currentPins())
   }
 
   /** The first of `pins`, in order, whose signing key verifies the message's signature over `input`. */
@@ -498,6 +505,8 @@ export class UmHolderV06 {
     // No route: no refusal document of the holder's own, so it answers nothing, draws nothing and seals nothing.
     if (!this.route) return { response: 'no-route', outbound: null, prompts: [], checks: [] }
     const deployment = this.route
+    // Before any route reads it: a message nested past the bound gets the one fixed refusal, never a throw.
+    if (Pinned.nestsDeeperThanV06(message, MAX_MESSAGE_DEPTH)) return this.refusal([HOLDER_CHECKS_V06.unpairedResponse])
     if (isObj(message) && message.messageType === deployment.requestType) return this.handleRequest(message, now, approvals)
     if (isObj(message) && message.messageType === deployment.writeType) return this.handleWrite(message, now)
     if (isObj(message) && typeof message.protected === 'string' && Array.isArray(message.recipients)) return this.handleExchange(message, now, approvals)
@@ -589,9 +598,13 @@ export class UmHolderV06 {
     }
     const pin = carriage && this.currentPins().find((p) => Pinned.exchangeSenderMatchesPinV06(carriage, p))
     const signature = carriage && isObj(carriage.signature) ? carriage.signature : undefined
-    const body = pin && carriage && signature && Pinned.profileSignatureVerifiesV06(pin.record.signingKey.algorithm, pin.record.signingKey.publicKeySpkiB64,
+    const verified = pin && carriage && signature && Pinned.profileSignatureVerifiesV06(pin.record.signingKey.algorithm, pin.record.signingKey.publicKeySpkiB64,
       Buffer.from(String(carriage.frameBytes), 'base64url'), signature.signatureBytes)
-      ? Pinned.exchangeFrameBodyV06(carriage.frameBytes, carriage.frameHash, this.jcs, this.parse) : undefined
+    const decoded = verified ? Pinned.exchangeFrameBodyV06(carriage?.frameBytes, carriage?.frameHash, this.jcs, this.parse) : undefined
+    // EXT-EX EX.0 and EX.1: a frame whose body is not a closed `exchangeBody` is no request, and gets the one fixed refusal.
+    const body = Pinned.exchangeBodyShapeHolds(decoded) ? decoded : undefined
+    // The sender is paired and the request is malformed: the same outward refusal, with its own local reason.
+    if (verified && !body) return this.refusal([C.exchangeSender, C.acceptUnderPin])
     const input = body && isObj(body.input) ? body.input : undefined
     const binding = input && isObj(input.exchangeBinding) ? input.exchangeBinding : undefined
     const tuple = input && isObj(input.permissionTuple) ? input.permissionTuple : undefined

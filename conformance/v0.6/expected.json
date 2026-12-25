@@ -9934,7 +9934,7 @@
     },
     {
       "filename": "valid/status-ref-host-not-listed.jsonld",
-      "expectedResult": "accept",
+      "expectedResult": "reject",
       "validationMode": "evaluation",
       "evaluationContext": {
         "now": "2026-06-01T00:01:00.000Z",
@@ -9950,7 +9950,7 @@
           "status": "active"
         }
       },
-      "expectedReceiptOutcome": "accepted-with-warnings",
+      "expectedReceiptOutcome": "rejected",
       "expectedSignatureCheck": "valid",
       "expectedFreshnessCheck": "fresh",
       "expectedWarningsContain": [
@@ -9958,7 +9958,7 @@
       ],
       "expectedRevocationStatus": "unchecked",
       "expectedResolverCalls": 0,
-      "reason": "The policy requires manifest-instance status, but its authority list names only status.example.org, not status.example; hosts match exactly, with no suffix match. The locator is not fetched: no resolver call, and revocationStatus is unchecked (Base Section 3.1.2, EXT-OPT Section O2.1).",
+      "reason": "The policy requires manifest-instance status, but its authority list names only status.example.org, not status.example; hosts match exactly, with no suffix match. The locator is not fetched: no resolver call, and revocationStatus is unchecked (Base Section 3.1.2, EXT-OPT Section O2.1). Required manifest status was not established. Reject before projection (Base §1.6.6, EXT-OPT O2.4).",
       "category": "status",
       "specVersion": "0.6",
       "conformanceLevel": "extended",
@@ -9991,7 +9991,8 @@
             "requirement": "Verify stage item 3: revocation status is resolved only if signature.statusRef is present, the evaluator implements revocation-aware verification, the relying policy requires manifest-instance status, and the policy's authority list names that locator's host; a locator taken from the manifest alone is never fetched, and an evaluator that does not resolve the locator records unchecked (EXT-OPT Section O2.1)"
           }
         }
-      ]
+      ],
+      "expectedFacetStatusCount": 0
     },
     {
       "filename": "valid/status-ref-policy-not-required.jsonld",
@@ -14671,7 +14672,7 @@
     },
     {
       "filename": "valid/status-ref-http-locator.jsonld",
-      "expectedResult": "accept",
+      "expectedResult": "reject",
       "validationMode": "evaluation",
       "evaluationContext": {
         "now": "2026-06-01T00:01:00.000Z",
@@ -14687,7 +14688,7 @@
           "status": "active"
         }
       },
-      "expectedReceiptOutcome": "accepted-with-warnings",
+      "expectedReceiptOutcome": "rejected",
       "expectedSignatureCheck": "valid",
       "expectedFreshnessCheck": "fresh",
       "expectedWarningsContain": [
@@ -14695,7 +14696,7 @@
       ],
       "expectedRevocationStatus": "unchecked",
       "expectedResolverCalls": 0,
-      "reason": "The policy requires manifest-instance status and lists status.example, but the locator is http, not https: the evaluator uses HTTP GET only for a permitted HTTPS locator, so it is not fetched; no resolver call, revocationStatus unchecked and the warning um:reason:status:unchecked (EXT-OPT Section O2.1).",
+      "reason": "The policy requires manifest-instance status and lists status.example, but the locator is http, not https: the evaluator uses HTTP GET only for a permitted HTTPS locator, so it is not fetched; no resolver call, revocationStatus unchecked and the warning um:reason:status:unchecked (EXT-OPT Section O2.1). Required manifest status was not established. Reject before projection (Base §1.6.6, EXT-OPT O2.4).",
       "category": "status",
       "specVersion": "0.6",
       "conformanceLevel": "extended",
@@ -14728,11 +14729,12 @@
             "requirement": "Verify stage item 3: revocation status is resolved only if signature.statusRef is present, the evaluator implements revocation-aware verification, the relying policy requires manifest-instance status, and the policy's authority list names that locator's host; a locator taken from the manifest alone is never fetched, and an evaluator that does not resolve the locator records unchecked (EXT-OPT Section O2.1)"
           }
         }
-      ]
+      ],
+      "expectedFacetStatusCount": 0
     },
     {
       "filename": "valid/status-ref-userinfo-locator.jsonld",
-      "expectedResult": "accept",
+      "expectedResult": "reject",
       "validationMode": "evaluation",
       "evaluationContext": {
         "now": "2026-06-01T00:01:00.000Z",
@@ -14748,7 +14750,7 @@
           "status": "active"
         }
       },
-      "expectedReceiptOutcome": "accepted-with-warnings",
+      "expectedReceiptOutcome": "rejected",
       "expectedSignatureCheck": "valid",
       "expectedFreshnessCheck": "fresh",
       "expectedWarningsContain": [
@@ -14756,7 +14758,7 @@
       ],
       "expectedRevocationStatus": "unchecked",
       "expectedResolverCalls": 0,
-      "reason": "The locator https://status.example@other.example/ has the userinfo status.example and the host other.example. A locator with userinfo matches no listed host, and its host other.example is not listed either: no resolver call, revocationStatus unchecked and the warning um:reason:status:unchecked (EXT-OPT Section O2.1).",
+      "reason": "The locator https://status.example@other.example/ has the userinfo status.example and the host other.example. A locator with userinfo matches no listed host, and its host other.example is not listed either: no resolver call, revocationStatus unchecked and the warning um:reason:status:unchecked (EXT-OPT Section O2.1). Required manifest status was not established. Reject before projection (Base §1.6.6, EXT-OPT O2.4).",
       "category": "status",
       "specVersion": "0.6",
       "conformanceLevel": "extended",
@@ -14789,7 +14791,8 @@
             "requirement": "Verify stage item 3: revocation status is resolved only if signature.statusRef is present, the evaluator implements revocation-aware verification, the relying policy requires manifest-instance status, and the policy's authority list names that locator's host; a locator taken from the manifest alone is never fetched, and an evaluator that does not resolve the locator records unchecked (EXT-OPT Section O2.1)"
           }
         }
-      ]
+      ],
+      "expectedFacetStatusCount": 0
     },
     {
       "filename": "invalid/target-presentation-pin-other-subject.json",
@@ -15373,7 +15376,7 @@
     },
     {
       "filename": "valid/status-ref-userinfo-listed-host.jsonld",
-      "expectedResult": "accept",
+      "expectedResult": "reject",
       "validationMode": "evaluation",
       "evaluationContext": {
         "now": "2026-06-01T00:01:00.000Z",
@@ -15389,7 +15392,7 @@
           "status": "active"
         }
       },
-      "expectedReceiptOutcome": "accepted-with-warnings",
+      "expectedReceiptOutcome": "rejected",
       "expectedSignatureCheck": "valid",
       "expectedFreshnessCheck": "fresh",
       "expectedWarningsContain": [
@@ -15397,7 +15400,7 @@
       ],
       "expectedRevocationStatus": "unchecked",
       "expectedResolverCalls": 0,
-      "reason": "The policy requires manifest-instance status and lists status.example. The locator https://user@status.example/ names that host, but it carries userinfo, and a locator with userinfo matches no listed host: no resolver call, revocationStatus unchecked and the warning um:reason:status:unchecked (EXT-OPT Section O2.1).",
+      "reason": "The policy requires manifest-instance status and lists status.example. The locator https://user@status.example/ names that host, but it carries userinfo, and a locator with userinfo matches no listed host: no resolver call, revocationStatus unchecked and the warning um:reason:status:unchecked (EXT-OPT Section O2.1). Required manifest status was not established. Reject before projection (Base §1.6.6, EXT-OPT O2.4).",
       "category": "status",
       "specVersion": "0.6",
       "conformanceLevel": "extended",
@@ -15430,7 +15433,8 @@
             "requirement": "Verify stage item 3: revocation status is resolved only if signature.statusRef is present, the evaluator implements revocation-aware verification, the relying policy requires manifest-instance status, and the policy's authority list names that locator's host; a locator taken from the manifest alone is never fetched, and an evaluator that does not resolve the locator records unchecked (EXT-OPT Section O2.1)"
           }
         }
-      ]
+      ],
+      "expectedFacetStatusCount": 0
     },
     {
       "filename": "valid/bilateral-pinned-did-route-identified.json",

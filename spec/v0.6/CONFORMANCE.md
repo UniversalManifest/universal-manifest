@@ -361,7 +361,7 @@ These signed controls are in the candidate index, and the index holds each one's
 
 ### 5.6 v0.6.0 index
 
-The v0.6.0 index is `conformance/v0.6/expected.json`. It is final at SHA-256 `afdd43e9b43bc1ebcf2102ab2d09460467d279f3bef7a3b0a55f4492a990f7a0`.
+The v0.6 index is `conformance/v0.6/expected.json`. As corrected in release v0.6.2, it is final at SHA-256 `31874c2b9322b86b285da12a90f0be5469ae53036961a35256f0c69f43039c2d`. In releases v0.6.0 and v0.6.1 its SHA-256 was `afdd43e9b43bc1ebcf2102ab2d09460467d279f3bef7a3b0a55f4492a990f7a0`. Release v0.6.2 corrects four entries, which expected `accepted-with-warnings` and now expect `rejected`: `valid/status-ref-host-not-listed.jsonld`, `valid/status-ref-http-locator.jsonld`, `valid/status-ref-userinfo-locator.jsonld` and `valid/status-ref-userinfo-listed-host.jsonld`. In each, the relying policy requires manifest-instance status and none is established, so the manifest is rejected for use ([Base §1.6.6](core.md#revocation-aware-verification-extension), [EXT-OPT §O2.4](ext-opt.md#o24-error-handling)). No rule and no fixture file changes.
 
 - **Sealed cases.** An entry for a sealed document ([Base §2.5](core.md#sealed-documents)) carries `sealed: {kid, keyFile}`. The runner reads the named key file, whose path is relative to `conformance/v0.6/`, and passes the key to the adapter as input. The key files are public test material, marked NEVER FOR REAL DATA, and MUST NOT protect real data.
 - **Version separation.** Each version's entry point refuses the other version's manifests. A v0.6 document that names the v0.5 context is rejected with `um:reason:structure:malformed`.

@@ -454,10 +454,13 @@ export type UmSealedFacetResultV06 =
 export function checkSealedFacetV06(input: UmSealedFacetCheckV06, jcs: Jcs, parse: Parse): UmSealedFacetResultV06 {
   const fail = (check: 1 | 2 | 3 | 4 | 5, message: string): UmSealedFacetResultV06 => ({ ok: false, check, message })
   let descriptor: unknown
+  let signingInput: Buffer | undefined
   try {
     const textValue = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(input.plaintext)
     descriptor = parse(textValue)
     if (jcs(descriptor) !== textValue) return fail(1, 'the plaintext is not the JCS bytes of the sealed-facet descriptor')
+    // Built here, so that a descriptor nested as deeply as `jcs` can just go fails check 1 and never throws below.
+    if (isObj(descriptor)) signingInput = Buffer.from(sealedFacetDescriptorSigningInputV06(descriptor, jcs), 'utf8')
   } catch {
     return fail(1, 'the plaintext is not one I-JSON value')
   }
@@ -471,12 +474,13 @@ export function checkSealedFacetV06(input: UmSealedFacetCheckV06, jcs: Jcs, pars
   if (input.targetPresentation && !signed) return fail(1, 'a target presentation descriptor carries audience and descriptorSignature')
   if (signed && input.recipientCount !== 1) return fail(1, 'audience and descriptorSignature are absent when the JWE has more than one recipient')
   if (signed && d.audience !== input.kid) return fail(1, 'audience is not the kid under which the recipient decrypted')
-  const signingInput = Buffer.from(sealedFacetDescriptorSigningInputV06(d, jcs), 'utf8')
+  if (!signingInput) return fail(1, 'a sealed-facet descriptor is a JSON object')
+  const message = signingInput
   const signature = d.descriptorSignature as Obj | undefined
   let pin: UmPinV06 | undefined
   const verifiesUnder = (algorithm: unknown, spki: unknown) => signature !== undefined && signature.algorithm === algorithm
     && (signature.publicKeySpkiB64 === undefined || signature.publicKeySpkiB64 === spki)
-    && profileSignatureVerifiesV06(algorithm, spki, signingInput, signature.value)
+    && profileSignatureVerifiesV06(algorithm, spki, message, signature.value)
   // Key authorization: a current pin whose signingKey is exactly the key and whose subject is exactly the descriptor's.
   const authorizedPin = (algorithm: unknown, spki: unknown) => pinsForSubjectV06(input.pins, d.subject)
     .find((p) => p.record.signingKey.algorithm === algorithm && p.record.signingKey.publicKeySpkiB64 === spki)
@@ -505,7 +509,7 @@ export function checkSealedFacetV06(input: UmSealedFacetCheckV06, jcs: Jcs, pars
   const pq = d.postQuantumSignature as Obj | undefined
   const pinnedPq = pin?.record.postQuantumSignature?.publicKeySpkiB64
   if (pq !== undefined && pinnedPq !== undefined && (pq.algorithm !== 'ML-DSA-65' || pq.canonicalization !== 'JCS-RFC8785'
-      || pq.publicKeySpkiB64 !== pinnedPq || !mlDsaVerifies(pinnedPq, signingInput, pq.value)))
+      || pq.publicKeySpkiB64 !== pinnedPq || !mlDsaVerifies(pinnedPq, message, pq.value)))
     return fail(5, 'postQuantumSignature does not verify under the pinned post-quantum key')
   return { ok: true, descriptor: d, facet, ...(pin ? { pin } : {}) }
 }
@@ -595,9 +599,14 @@ export function exchangeFrameDecodeV06(frame: Buffer, jcs: Jcs, parse: Parse): O
   if (frame.length < 8 + domain.length || frame.readUInt32BE(0) !== domain.length || !frame.subarray(4, 4 + domain.length).equals(domain)) return undefined
   const bodyBytes = frame.subarray(8 + domain.length)
   if (frame.readUInt32BE(4 + domain.length) !== bodyBytes.length) return undefined
-  let body: unknown
-  try { body = parse(new TextDecoder('utf-8', { fatal: true }).decode(bodyBytes)) } catch { return undefined }
-  return isObj(body) && jcs(body) === bodyBytes.toString('utf8') ? body : undefined
+  // The body is outside input that a receiver reads before any signature check. One that JCS cannot write, such as a body
+  // nested deeper than the recursion of `jcs` can go, is no frame body: undefined, never a throw.
+  try {
+    const body = parse(new TextDecoder('utf-8', { fatal: true }).decode(bodyBytes))
+    return isObj(body) && jcs(body) === bodyBytes.toString('utf8') ? body : undefined
+  } catch {
+    return undefined
+  }
 }
 
 /** EXT-EX EX.1: the frame `uint32be(len) || domain || uint32be(len) || JCS(body)` under `um:exchange-contribution`. */
@@ -643,21 +652,56 @@ export interface UmExchangeReceiverResultV06 {
   senderPin?: string
 }
 
-const EXCHANGE_BODY_MEMBERS = ['revision', 'input', 'signatureProfile', 'authorityBindingDigests', 'requiredEvidenceDigests']
-const EXCHANGE_INPUT_MEMBERS = ['format', 'formatVersion', 'exchangeBinding', 'permissionTuple', 'payload', 'issuedAt', 'expiresAt']
-const EXCHANGE_BINDING_REQUIRED = ['method', 'version', 'kind', 'sender', 'audience', 'sessionId', 'exchangeId', 'messageId']
 const EXCHANGE_CONTEXT_INITIATION = ['format', 'formatVersion', 'expectedInput', 'trustPolicy', 'now', 'timeInputRef', 'initialTrustInputRef',
   'requiredAuthorityBindings', 'requiredEvidenceDigests', 'phase']
 
-/** The members of the decoded `exchangeBody` this receiver reads, with their closed shapes. */
-function exchangeBodyShapeHolds(body: Obj): boolean {
-  const input = body.input
-  const binding = isObj(input) ? input.exchangeBinding : undefined
-  return has(body, EXCHANGE_BODY_MEMBERS) && only(body, EXCHANGE_BODY_MEMBERS) && body.revision === 1 && isObj(body.signatureProfile)
-    && Array.isArray(body.authorityBindingDigests) && Array.isArray(body.requiredEvidenceDigests)
-    && isObj(input) && has(input, EXCHANGE_INPUT_MEMBERS) && only(input, EXCHANGE_INPUT_MEMBERS) && input.format === EXCHANGE_FRAME_DOMAIN_V06
-    && input.formatVersion === 1 && isObj(binding) && has(binding, EXCHANGE_BINDING_REQUIRED) && only(binding, [...EXCHANGE_BINDING_REQUIRED, 'requestHash'])
-    && isObj(input.payload) && typeof input.payload.kind === 'string'
+type Rule = (value: unknown) => boolean
+const oneOf = (...values: unknown[]): Rule => (v) => values.includes(v)
+const every = (rule: Rule, least = 0): Rule => (v) => Array.isArray(v) && v.length >= least && v.every(rule)
+/** A closed object: each member of `members` is present, each other member is in `optional`, and every value meets its rule. */
+const closed = (members: Record<string, Rule>, optional: Record<string, Rule> = {}): Rule => (v) => isObj(v) && has(v, Object.keys(members))
+  && Object.keys(v).every((k) => (Object.hasOwn(members, k) ? members[k](v[k]) : Object.hasOwn(optional, k) && optional[k](v[k])))
+const dateTime: Rule = (v) => typeof v === 'string' && isRfc3339DateTimeV05(v)
+const digest43: Rule = (v) => typeof v === 'string' && /^[A-Za-z0-9_-]{43}$/.test(v)
+const count: Rule = (v) => Number.isSafeInteger(v) && (v as number) >= 0
+const exchangeRole = oneOf('sender', 'recipient', 'issuer', 'holder', 'subject', 'resourceController', 'receiptAuthor')
+
+const EXCHANGE_BINDING = { method: text, version: count, sender: text, audience: text, sessionId: text, exchangeId: text, messageId: text }
+const EXCHANGE_TUPLE = closed({ recipient: text, action: text, purpose: text, usePolicy: text,
+  resource: closed({ kind: oneOf('facet', 'external'), ref: text, controllerRef: text, mappingRef: text }),
+  retention: closed({ recordExpiresAt: dateTime, receiptExpiresAt: dateTime }), conditions: every(closed({ ref: text, method: text, value: text })),
+  validity: closed({ notBefore: dateTime, expiresAt: dateTime }) })
+const permission = (kind: string, decision: string) => closed({ kind: oneOf(kind), requestRef: text, permissionRef: text, grantor: text, decision: oneOf(decision) })
+const EXCHANGE_PAYLOADS: Rule[] = [
+  closed({ kind: oneOf('request'), query: every(text, 1), requiredRoles: every(exchangeRole), optionalRequestRefs: every(text), resourceMappingRef: text }),
+  permission('grant', 'granted'), permission('denial', 'denied'),
+  closed({ kind: oneOf('status'), permissionRef: text, targetRef: text, authorityRef: text, state: oneOf('active', 'withdrawn', 'denied', 'unknown'),
+    updatedAt: dateTime, expiresAt: dateTime }, { cursor: text, orderingProfileRef: text }),
+  closed({ kind: oneOf('withdrawal'), permissionRef: text, effectiveOrder: closed({ sourceRef: text, lineageRef: text, position: count }) }),
+  closed({ kind: oneOf('receipt'), requestRef: text, permissionRef: text, authorRef: text, receiptRef: text, receiptContentHash: digest43 }),
+  closed({ kind: oneOf('presentation'), presentationRef: text, presentationType: oneOf('UniversalManifestTargetPresentation'),
+    profile: oneOf('um:profile:presentation:target-core', 'um:profile:presentation:target-high-privacy'), profileVersion: oneOf(0), descriptorMode: oneOf('hpke-sealed-v0'),
+    subjectMode: oneOf('attribute-only', 'proof-bound', 'encrypted-intentional-disclosure'), mechanism: oneOf('um:method:holder-bound-bbs') }),
+]
+const EXCHANGE_EVIDENCE = { ref: text, role: (v: unknown) => v === null || exchangeRole(v), method: text, version: text, parametersDigest: digest43,
+  evidenceKind: (v: unknown) => exchangeRole(v) || oneOf('source-authority', 'condition', 'excluded-proof')(v), byteDefinition: closed({ id: text, version: text }) }
+const signatureProfile = (id: string, algorithm: string, inputMapping: string, keyEncoding: string) => closed({ id: oneOf(id), version: oneOf(1),
+  algorithm: oneOf(algorithm), inputMapping: oneOf(inputMapping), keyEncoding: oneOf(keyEncoding) })
+const EXCHANGE_PROFILES = [signatureProfile('um:exchange-signature:ed25519', 'Ed25519', 'plain-Ed25519(frameBytes)', 'raw-Ed25519-32'),
+  signatureProfile('um:exchange-signature:es256', 'ES256', 'ECDSA-P256-SHA256(frameBytes)', 'SEC1-uncompressed-P256-65')]
+const EXCHANGE_BODY = closed({ revision: oneOf(1),
+  input: closed({ format: oneOf(EXCHANGE_FRAME_DOMAIN_V06), formatVersion: oneOf(1), permissionTuple: EXCHANGE_TUPLE, issuedAt: dateTime, expiresAt: dateTime,
+    exchangeBinding: (v) => closed({ ...EXCHANGE_BINDING, kind: oneOf('request') })(v)
+      || closed({ ...EXCHANGE_BINDING, kind: oneOf('presentation', 'grant', 'denial', 'status', 'withdrawal', 'receipt'), requestHash: digest43 })(v),
+    payload: (v) => EXCHANGE_PAYLOADS.some((rule) => rule(v)) }),
+  signatureProfile: (v) => EXCHANGE_PROFILES.some((rule) => rule(v)),
+  authorityBindingDigests: every(closed({ role: exchangeRole, actorRef: text, keyRef: text, bindingDigest: digest43 })),
+  requiredEvidenceDigests: every((v) => closed({ ...EXCHANGE_EVIDENCE, phase: oneOf('pre-frame'), statementDigest: digest43, canonicalEvidenceDigest: digest43 })(v)
+    || closed({ ...EXCHANGE_EVIDENCE, phase: oneOf('frame-bound'), statementTemplateDigest: digest43, bindsTo: oneOf('current-target-frame') })(v)) })
+
+/** Whether a decoded frame body meets `$defs/exchangeBody` of the v0.6 schema with every definition that it reaches (EXT-EX EX.0 and EX.1). */
+export function exchangeBodyShapeHolds(body: unknown): boolean {
+  return EXCHANGE_BODY(body)
 }
 
 /** EX.6: the graph names each reference once, and has no self-reference, no unresolved dependency and no cycle. */
@@ -771,6 +815,26 @@ export function pinnedWriteSigningInputV06(domain: string, write: Obj, jcs: Jcs)
 }
 
 /**
+ * {@link pinnedWriteSigningInputV06} for a message that came from outside: undefined when it has no JCS form, such as one
+ * nested deeper than the recursion of `jcs` can go. No signature verifies over it, so the caller refuses the message.
+ */
+export function receivedSigningInputV06(domain: string, message: Obj, jcs: Jcs): Uint8Array | undefined {
+  try { return pinnedWriteSigningInputV06(domain, message, jcs) } catch { return undefined }
+}
+
+/** Whether `value` nests more than `limit` containers, itself included. The walk is iterative, so it cannot exhaust the stack. */
+export function nestsDeeperThanV06(value: unknown, limit: number): boolean {
+  const stack: Array<[unknown, number]> = [[value, 1]]
+  while (stack.length > 0) {
+    const [item, depth] = stack.pop() as [unknown, number]
+    if (!item || typeof item !== 'object') continue
+    if (depth > limit) return true
+    for (const child of Object.values(item)) stack.push([child, depth + 1])
+  }
+  return false
+}
+
+/**
  * Base Section 3.1.3.1, "Writes": a holder commits a write that names a value it recorded with a pin only when the write
  * carries a signature under that pin's signing key over its complete canonical contents and context, and that pin is
  * current. `required` names the members the deployment's write carries for its context (at least the target `@id`, the
@@ -781,7 +845,8 @@ export function pinnedWriteVerifiesV06(write: unknown, domain: string, required:
   pins: readonly UmPinV06[], jcs: Jcs): boolean {
   if (!isObj(write) || !text(domain) || (RESERVED_SIGNING_DOMAINS_V06 as readonly string[]).includes(domain)) return false
   if (required.length === 0 || !has(write, required)) return false
-  return pinnedSignatureVerifiesV06(write.signature, pinnedWriteSigningInputV06(domain, write, jcs), recordDigest, pins, jcs)
+  const input = receivedSigningInputV06(domain, write, jcs)
+  return input !== undefined && pinnedSignatureVerifiesV06(write.signature, input, recordDigest, pins, jcs)
 }
 
 /**

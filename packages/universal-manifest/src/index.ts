@@ -1556,6 +1556,10 @@ export function evaluateUniversalManifestV03(
   value: unknown,
   context: UmEvaluationContext = {}
 ): UmEvaluationResult {
+  return evaluateV03Internal(value, context)
+}
+
+function evaluateV03Internal(value: unknown, context: UmEvaluationContext, v06?: UmEvaluationContextV06): UmEvaluationResult {
   const now = context.now ?? new Date()
   const warnings: UmReceiptWarning[] = []
 
@@ -1586,6 +1590,7 @@ export function evaluateUniversalManifestV03(
   let freshnessCheck: UmFreshnessCheck = 'expired'
   try {
     assertUniversalManifestV03(value)
+    if (v06) for (const consent of value.consents ?? []) assertConditionsV06(consent)
     signatureCheck = 'valid'
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err)
@@ -1693,6 +1698,17 @@ export function evaluateUniversalManifestV03(
           'Verify stage: signature.statusRef present but evaluator does not implement revocation resolution',
       })
     }
+  }
+
+  // The v0.6 entry point also accepts v0.3 documents. Stop before projection in that path too.
+  const cause = v06 && requiredStatusMissingV06(manifest.signature.statusRef, revocationStatus, v06)
+  if (cause !== undefined) return {
+    receipt: {
+      '@type': 'um:Receipt', manifestId, outcome: 'rejected', signatureCheck, freshnessCheck,
+      facetStatuses: [], revocationStatus: 'unchecked',
+      ...(context.omitProcessedAt ? {} : { processedAt: nowIso(now) }),
+      warnings: [requiredStatusWarningV06(cause)],
+    }, manifest,
   }
 
   // Stage 3: Project — for the reference evaluator, the projected set is the
@@ -3317,7 +3333,10 @@ function assertUniversalManifestCurrent(value: unknown, version: CurrentVersion,
   // Consents (same as v0.3)
   if (obj.consents !== undefined) {
     if (!Array.isArray(obj.consents)) throw new Error('consents must be an array')
-    for (const consent of obj.consents) assertConsentV03(consent)
+    for (const consent of obj.consents) {
+      assertConsentV03(consent)
+      if (version === '0.6') assertConditionsV06(consent)
+    }
   }
 
   // Pointers (same as v0.3)
@@ -4161,7 +4180,8 @@ function consentStatusOf(consent: UmConsentV04, context: Pick<UmEvaluationContex
     return { status: 'condition-violated', denial: 'consent validity window has not begun (before grantedAt)' }
   // Section 1.4.4: a facet governed by a condition the evaluator cannot recognize or enforce MUST NOT be processed
   // (fail closed). This reference evaluator implements no condition vocabulary.
-  if (Array.isArray(consentObj.conditions) && consentObj.conditions.length > 0)
+  // A value that is not a list cannot be enforced either.
+  if (consentObj.conditions !== undefined && !(Array.isArray(consentObj.conditions) && consentObj.conditions.length === 0))
     return { status: 'condition-violated', denial: 'consent carries conditions this evaluator cannot enforce (fail closed, Section 1.4.4)' }
   if (version !== '0.4'
     ? !Array.isArray(context.intendedScope) || context.intendedScope.length === 0
@@ -4382,9 +4402,11 @@ function scopeItemReferencesV06(receipt: UmReceiptV06, doc: Record<string, unkno
     return map
   }
   const facets = positions('facets'), consents = positions('consents'), claims = positions('claims')
+  // A facet's `name` is the holder's own label, so it is not copied (Base Section 3.3.1, "No copied correlators").
+  const withoutName = ({ name: _name, ...entry }: UmReceiptFacetStatus): UmReceiptFacetStatus => entry
   // A target presentation's not-projected entry keeps its request-item reference (Base Section 3.3.1, "Item references").
   receipt.facetStatuses = receipt.facetStatuses.flatMap((entry) => entry.status === 'not-projected' ? [entry]
-    : facets.has(entry.facetId) ? [{ ...entry, facetId: facets.get(entry.facetId) as string }] : [])
+    : facets.has(entry.facetId) ? [withoutName({ ...entry, facetId: facets.get(entry.facetId) as string })] : [])
   if (receipt.consentStatuses) receipt.consentStatuses = receipt.consentStatuses.flatMap((entry) =>
     facets.has(entry.facetId) && consents.has(entry.consentRef)
       ? [{ ...entry, facetId: facets.get(entry.facetId) as string, consentRef: consents.get(entry.consentRef) as string }] : [])
@@ -4880,9 +4902,46 @@ export function knownCounterpartRefusalV06(mutual: UmMutualAuthenticationV06, co
     : `the ${counterpart} proved control of a key only; without a current pin for that key it is not an authenticated intended counterpart, and an intermediary may hold it (EXT-OPT Section O4.1)`
 }
 
+// Base Sections 1.4.4 and 3.1.5: a malformed consent entry rejects the manifest.
+function assertConditionsV06({ conditions }: UmConsentV03): void {
+  if (conditions !== undefined && !(Array.isArray(conditions) && conditions.every((c) => typeof c === 'string')))
+    throw new Error('consent.conditions must be an array of strings')
+}
+
 /** The v0.6 warning for a `signature.statusRef` the relying policy does not let the evaluator resolve. Rust `evaluate.rs` uses the same text. */
 const STATUS_REF_NOT_RESOLVED_V06 = 'Verify stage: signature.statusRef not resolved: the relying policy does not require manifest-instance '
   + 'status or does not name the locator\'s host (Base Section 3.1.2)'
+
+/**
+ * Base Section 1.6.6, EXT-OPT Section O2.4: why the relying policy's required manifest-instance status is not
+ * established, or `undefined` when it is, or when the policy requires none. Only `active`, `suspended` and `revoked`
+ * are a status. Each cause has its own text, so a caller can tell them apart.
+ */
+function requiredStatusMissingV06(statusRef: string | undefined, status: unknown, context: UmEvaluationContextV06): string | undefined {
+  const policy = context.relyingPolicy
+  if (policy?.manifestInstanceStatus !== true || isManifestStatusV06(status)) return undefined
+  if (!statusRef) return 'the manifest carries no signature.statusRef'
+  if (!manifestStatusResolutionPermittedV06(statusRef, policy)) return 'the policy does not permit the locator in signature.statusRef'
+  if (!context.resolveRevocation) return 'this evaluator has no status resolver'
+  return 'the status resolver gave no status'
+}
+
+function isManifestStatusV06(status: unknown): status is UmRevocationStatus {
+  return status === 'active' || status === 'suspended' || status === 'revoked'
+}
+
+/** The caller's status resolver under a policy that requires status: a throw, or an answer that is no status, is `unchecked`. */
+function resolveManifestStatusV06(context: UmEvaluationContextV06, statusRef: string, cursor?: string): UmRevocationStatus {
+  try {
+    const status: unknown = context.resolveRevocation?.(statusRef, cursor)
+    return isManifestStatusV06(status) ? status : 'unchecked'
+  } catch {
+    return 'unchecked'
+  }
+}
+
+const requiredStatusWarningV06 = (cause: string): UmReceiptWarning => ({ code: 'um:reason:status:unchecked',
+  message: `Verify stage: the relying policy requires manifest-instance status and none was established: ${cause} (Base Section 1.6.6, EXT-OPT Section O2.4)` })
 
 const POST_QUANTUM_NOT_VERIFIED_V06: UmReceiptWarning = {
   code: 'um:reason:crypto:post-quantum-not-verified',
@@ -5197,7 +5256,12 @@ function evaluateUniversalManifestV04Internal(
   // absent/unknown. The declared requiredTrustTier still governs the outcome
   // per Section 6.4.5 (a Tier-1+ manifest floor is unsatisfiable at Tier 0).
   if (obj.manifestVersion === '0.3') {
-    const v03Result = evaluateUniversalManifestV03(value, { ...context, maxSupportedTrustTier: 0 })
+    // Under a v0.6 policy that requires status, the v0.6 status rules apply to a v0.3 manifest too (Base Section 1.2.1).
+    const v06 = version === '0.6' ? context as UmEvaluationContextV06 : undefined
+    const statusRequired = v06?.relyingPolicy?.manifestInstanceStatus === true
+    const v03Result = evaluateV03Internal(value, { ...context, maxSupportedTrustTier: 0,
+      ...(v06 && statusRequired && context.resolveRevocation ? { resolveRevocation: (statusRef: string, cursor?: string) =>
+        manifestStatusResolutionPermittedV06(statusRef, v06.relyingPolicy) ? resolveManifestStatusV06(v06, statusRef, cursor) : 'unchecked' } : {}) }, v06)
     const receipt = v03Result.receipt
     receipt.holderBindingStatus = 'absent'
     receipt.presentationProofStatus = 'absent'
@@ -5383,10 +5447,12 @@ function evaluateUniversalManifestV04Internal(
     if (version === '0.6' && !manifestStatusResolutionPermittedV06(manifest.signature.statusRef, (context as UmEvaluationContextV06).relyingPolicy)) {
       warnings.push({ code: 'um:reason:status:unchecked', message: STATUS_REF_NOT_RESOLVED_V06 })
     } else if (context.resolveRevocation) {
-      revocationStatus = context.resolveRevocation(
-        manifest.signature.statusRef,
-        manifest.signature.revocationCursor
-      )
+      revocationStatus = version === '0.6'
+        ? resolveManifestStatusV06(context as UmEvaluationContextV06, manifest.signature.statusRef, manifest.signature.revocationCursor)
+        : context.resolveRevocation(
+          manifest.signature.statusRef,
+          manifest.signature.revocationCursor
+        )
       if (revocationStatus === 'revoked') {
         return {
           receipt: {
@@ -5420,6 +5486,27 @@ function evaluateUniversalManifestV04Internal(
         message:
           'Verify stage: signature.statusRef present but evaluator does not implement revocation resolution',
       })
+    }
+  }
+  // One check for every cause, before any later stage can act on a facet: a policy that requires status and an
+  // unestablished one reject the manifest for use. statusRef is unsigned, so its absence is a cause as well.
+  const statusMissing = version === '0.6'
+    ? requiredStatusMissingV06(manifest.signature.statusRef, revocationStatus, context as UmEvaluationContextV06) : undefined
+  if (statusMissing !== undefined) {
+    return {
+      receipt: {
+        '@type': 'um:Receipt',
+        manifestId,
+        outcome: 'rejected',
+        signatureCheck,
+        freshnessCheck,
+        keyRefResolution,
+        facetStatuses: [],
+        revocationStatus,
+        ...(context.omitProcessedAt ? {} : { processedAt: nowIso(now) }),
+        warnings: [requiredStatusWarningV06(statusMissing), ...warnings.filter((w) => w.code !== 'um:reason:status:unchecked')],
+      },
+      manifest,
     }
   }
 
