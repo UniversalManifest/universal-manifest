@@ -200,7 +200,11 @@ export interface UmHolderWriteInputV06 {
   members: readonly string[]
 }
 
-/** The user's decisions for one message: request approval and stable-target approval. Both default to approved. */
+/**
+ * The user's decisions for one message. `request` is approved unless it is false. `stableTargets` is approved only when it is
+ * true (Base Section 3.1.3.1, "Approval": the holder gets the user's approval before it mints or includes a stable target):
+ * without an answer the holder returns the question in `prompts` and uses a fresh `@id`.
+ */
 export interface UmHolderApprovalsV06 {
   request?: boolean
   stableTargets?: boolean
@@ -739,7 +743,7 @@ export class UmHolderV06 {
         checks.push(C.stableTarget)
         if (label(kind) !== null/*<test*/ && this.offersStableTarget(item.stableTarget as string, digest, kind)/*test>*/) {
           prompts.push({ prompt: 'approve-stable-target', party: pin.localName, label: label(kind), links: true })
-          approved = approvals.stableTargets !== false
+          approved = approvals.stableTargets === true
         }
       }
       let source: Item | undefined

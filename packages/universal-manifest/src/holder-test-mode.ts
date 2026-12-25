@@ -400,6 +400,15 @@ export function inspectHolderV06(holder: UmHolderV06): Obj {
 }
 
 /**
+ * The decisions of a script step. A step that names none about stable targets means that the test user approved, as the
+ * published v0.6 index has it. The holder itself takes no answer as no approval.
+ */
+function scriptedApprovals(approvals: { request?: boolean; stableTargets?: boolean } = {}): { request?: boolean; stableTargets: boolean } {
+  const { stableTargets = true, ...rest } = approvals
+  return { ...rest, stableTargets: stableTargets === true }
+}
+
+/**
  * Run a script in every world with the same seed. Each world starts from its container and the harness's pins, and
  * runs every step. A step's draws come from that step's seeded stream and are logged by the harness.
  */
@@ -427,7 +436,7 @@ export function runHolderScriptV06(script: UmHolderScriptV06, harness: UmHolderH
       let result: UmHolderStepV06
       // A harness action may name the worlds it applies to; the other worlds record no step.
       if (!('message' in step) && step.only !== undefined && !step.only.includes(world.name)) result = { response: 'none', outbound: null, prompts: [], checks: [] }
-      else if ('message' in step) result = holder.handle(holderStepMessageV06(script, world.name, index), step.now, step.approvals ?? {})
+      else if ('message' in step) result = holder.handle(holderStepMessageV06(script, world.name, index), step.now, scriptedApprovals(step.approvals))
       else if ('pair' in step) {
         if (!Object.hasOwn(harness.records, step.pair.recordFile)) throw new Error(`the harness holds no record ${step.pair.recordFile}`)
         const record = harness.records[step.pair.recordFile]

@@ -1667,11 +1667,17 @@ function evaluateV03Internal(value: unknown, context: UmEvaluationContext, v06?:
   // Revocation status (informational; outcome impact depends on policy).
   let revocationStatus: UmRevocationStatus = 'unchecked'
   if (manifest.signature.statusRef) {
-    if (context.resolveRevocation) {
-      revocationStatus = context.resolveRevocation(
-        manifest.signature.statusRef,
-        manifest.signature.revocationCursor
-      )
+    // In a v0.6 evaluation the v0.6 rule holds for a v0.3 manifest too (Base Sections 1.2.1 and 3.1.2 verify stage item 3): the
+    // locator is resolved only when the relying policy requires manifest-instance status and names its host.
+    if (v06 && !manifestStatusResolutionPermittedV06(manifest.signature.statusRef, v06.relyingPolicy)) {
+      warnings.push({ code: 'um:reason:status:unchecked', message: STATUS_REF_NOT_RESOLVED_V06 })
+    } else if (context.resolveRevocation) {
+      revocationStatus = v06
+        ? resolveManifestStatusV06(v06, manifest.signature.statusRef, manifest.signature.revocationCursor)
+        : context.resolveRevocation(
+          manifest.signature.statusRef,
+          manifest.signature.revocationCursor
+        )
       if (revocationStatus === 'revoked') {
         return {
           receipt: {
@@ -5256,12 +5262,9 @@ function evaluateUniversalManifestV04Internal(
   // absent/unknown. The declared requiredTrustTier still governs the outcome
   // per Section 6.4.5 (a Tier-1+ manifest floor is unsatisfiable at Tier 0).
   if (obj.manifestVersion === '0.3') {
-    // Under a v0.6 policy that requires status, the v0.6 status rules apply to a v0.3 manifest too (Base Section 1.2.1).
-    const v06 = version === '0.6' ? context as UmEvaluationContextV06 : undefined
-    const statusRequired = v06?.relyingPolicy?.manifestInstanceStatus === true
-    const v03Result = evaluateV03Internal(value, { ...context, maxSupportedTrustTier: 0,
-      ...(v06 && statusRequired && context.resolveRevocation ? { resolveRevocation: (statusRef: string, cursor?: string) =>
-        manifestStatusResolutionPermittedV06(statusRef, v06.relyingPolicy) ? resolveManifestStatusV06(v06, statusRef, cursor) : 'unchecked' } : {}) }, v06)
+    // In a v0.6 evaluation the v0.6 status rules apply to a v0.3 manifest too (Base Section 1.2.1).
+    const v03Result = evaluateV03Internal(value, { ...context, maxSupportedTrustTier: 0 },
+      version === '0.6' ? context as UmEvaluationContextV06 : undefined)
     const receipt = v03Result.receipt
     receipt.holderBindingStatus = 'absent'
     receipt.presentationProofStatus = 'absent'

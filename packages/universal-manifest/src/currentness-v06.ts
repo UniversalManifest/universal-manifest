@@ -308,10 +308,9 @@ const sameHandles = (a: UmFixedHandlesV06, b: UmFixedHandlesV06) =>
 /**
  * EXT-OPT Section O2.7.4 for one credential. `nowNs` is the verifier clock reading and `declared` its J45
  * declaration: `N = [now − Uv, now + Uv]` is known only when the declaration is complete and exact and its
- * uncertainty is at most `Uv`. `supplier` is asked for issuer state only when the class is `issuer-state`,
- * the policy accepts the `statusRef` method and the credential presents a pointer (EXT-T1 Section T1.5.2
- * step 4.4), or at an early stop when the policy accepts the `issuer-state` class and the `statusRef` method
- * and the credential presents a pointer; otherwise it is never called.
+ * uncertainty is at most `Uv`. `supplier` is asked for issuer state only when the policy requires the
+ * `issuer-state` class for the purpose and accepts the `statusRef` method, and the credential presents a pointer
+ * (EXT-T1 Section T1.5.2 step 4.4); otherwise it is never called.
  */
 export function evaluateCurrentnessV06(
   evidence: UmCredentialEvidenceV06,
@@ -342,11 +341,13 @@ export function evaluateCurrentnessV06(
   }
   const list = (value: unknown) => Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : []
   // Section O2.7.4: the evaluator may stop after class-not-accepted or immediate-revocation-unsupported, but it
-  // still records an established revocation or suspension. The source is asked only under step 4.4: the policy
-  // accepts the issuer-state class for the purpose and the statusRef method, and the credential presents a pointer.
+  // still records an established revocation or suspension. The source is asked only under step 4.4: the policy requires
+  // the issuer-state class, which it does when every class it accepts for the purpose is `issuer-state`, and accepts the
+  // statusRef method, and the credential presents a pointer.
+  const issuerStateRequired = accepted.length > 0 && accepted.every((c) => c === ISSUER_STATE_V06)
   const stopEarly = (reason: UmCurrentnessReasonV06) => {
     reasons.add(reason)
-    if (accepted.includes(ISSUER_STATE_V06) && policy.statusMethod === STATUS_METHOD_STATUS_REF_V06 && supplier
+    if (issuerStateRequired && policy.statusMethod === STATUS_METHOD_STATUS_REF_V06 && supplier
         && typeof evidence.statusRef === 'string' && typeof evidence.issuer === 'string' && typeof evidence.credentialId === 'string') {
       statusDereferenced = true
       const record = supplier.issuerState({ authority: evidence.issuer, target: evidence.credentialId, pointer: evidence.statusRef })
@@ -417,7 +418,7 @@ export function evaluateCurrentnessV06(
 
   // Check 11 and the issuer-state source (step 4.4): consulted only here.
   let record: UmIssuerStateRecordV06 | undefined
-  if (issuerState && methodUsable && supplier && typeof evidence.statusRef === 'string'
+  if (issuerState && issuerStateRequired && methodUsable && supplier && typeof evidence.statusRef === 'string'
       && typeof evidence.issuer === 'string' && typeof evidence.credentialId === 'string') {
     statusDereferenced = true
     record = supplier.issuerState({ authority: evidence.issuer, target: evidence.credentialId, pointer: evidence.statusRef })
